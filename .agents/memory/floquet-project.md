@@ -87,3 +87,23 @@ truth for the measurement matrices. `MeasurementLayer.__post_init__` canonicalis
 `rowspace_basis`, and detectors are *record-basis-dependent* — so build the spacetime schedule from
 `protocol.layers[t].measurements` (canonical), NOT from the raw matrices. Building from raw matrices
 gives a different record basis → different Δ rowspace → spurious `DELTA_NOT_DERIVED_FROM_SCHEDULE`.
+
+## Theta is unexercised by Bacon-Shor (exercised by the 3-qubit toy)
+**Rule:** On the 3x3 Bacon-Shor target `Theta == 0` (rank 0), so `Lambda_total` equals the
+pure residual-Pauli `Lambda` and the Theta record-dependence path is NOT exercised there. The
+`make_three_qubit_floquet_toy` example DOES exercise it (Theta rank 1, `Theta·Omega != 0`,
+`Lambda_total` differs from pauli-only on ~9 fault columns).
+
+**Why:** The flagged "Theta term" correctness point is implemented and correct, but the flagship
+demonstration gives no empirical evidence it works — a reviewer asking "where does Theta matter?"
+has only the toy. A worked example whose certified distance depends on Theta is needed for
+credibility.
+
+**How to apply:** When building examples, don't cite Bacon-Shor as Theta evidence; use the toy or
+construct a Theta-material schedule.
+
+## Soundness obligation is enforced EXACTLY (audited)
+**Rule:** The verifier's `bad_fault_for_claimed_distance` is literally the contrapositive of
+`ker Delta ∩ W_{<d} ⊆ B` (Lemma D.9). On Bacon-Shor it is tight: no bad fault of weight <3 AND a
+bad fault of weight exactly 3 exists, so the checker is neither weaker nor stronger than claimed.
+Independent harness: `audit_soundness_checks.py` (21 checks). Report: `AUDIT_soundness_and_gap.md`.
