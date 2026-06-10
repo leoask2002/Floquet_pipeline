@@ -1,1 +1,2 @@
 - [Floquet proof-carrying project](floquet-project.md) — novelty must be the proof-carrying checker + quotient certificate, NOT the Floquet distance definition (Blackwell–Haah already own that).
+- [Floquet prior-art citations](floquet-citations.md) — verified arXiv IDs + attribution boundary; full audit in `sota_novelty_audit.md`.
