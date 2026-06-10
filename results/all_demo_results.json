@@ -1,0 +1,806 @@
+{
+  "demos": {
+    "benign_quotient_comparison": {
+      "benign": {
+        "B": [
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "N": 4,
+        "R_B": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "rank": 1
+      },
+      "comparison": {
+        "bad_fault_under_3": {
+          "checked_patterns": 10,
+          "details": {},
+          "distance": 3,
+          "elapsed_sec": 7.963180541992188e-05,
+          "name": "bad_fault_under_3",
+          "status": "UNSAT_BY_EXHAUSTION",
+          "witness": null
+        },
+        "benign_quotient_distance": {
+          "checked_patterns": 13,
+          "details": {},
+          "distance": 3,
+          "elapsed_sec": 9.131431579589844e-05,
+          "name": "benign_quotient_distance",
+          "status": "FOUND",
+          "witness": "1011"
+        },
+        "detector_logical_distance": {
+          "checked_patterns": 13,
+          "details": {},
+          "distance": 3,
+          "elapsed_sec": 9.417533874511719e-05,
+          "name": "detector_logical_distance",
+          "status": "FOUND",
+          "witness": "1011"
+        },
+        "naive_kernel_distance": {
+          "checked_patterns": 5,
+          "details": {},
+          "distance": 2,
+          "elapsed_sec": 4.220008850097656e-05,
+          "name": "naive_kernel_distance",
+          "status": "FOUND",
+          "witness": "1100"
+        }
+      },
+      "maps": {
+        "Delta": [
+          [
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        "Lambda": [
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "detector_labels": [
+          "D0",
+          "D1"
+        ],
+        "logical_labels": [
+          "L0"
+        ]
+      }
+    },
+    "five_qubit_static": {
+      "metadata": {
+        "direct_static_distance": 3
+      },
+      "verification": {
+        "accepted": false,
+        "issues": [
+          {
+            "code": "DISTANCE_COUNTEREXAMPLE",
+            "details": {
+              "weight": 1,
+              "witness": "000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "message": "Found low-weight detector-invisible non-benign fault.",
+            "severity": "ERROR"
+          }
+        ],
+        "results": {
+          "bad_fault_check": {
+            "checked_patterns": 31,
+            "details": {},
+            "distance": 1,
+            "elapsed_sec": 0.0009715557098388672,
+            "name": "bad_fault_under_3",
+            "status": "FOUND",
+            "witness": "000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "closed_periodic": true,
+          "protocol": {
+            "S0": {
+              "generators": [
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1,
+                  0,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "name": "S0",
+              "paulis": [
+                "YZIZY",
+                "IXZZX",
+                "ZZXIX",
+                "ZIZYY"
+              ],
+              "rank": 4
+            },
+            "T": 1,
+            "closed_periodic": true,
+            "layers": [
+              {
+                "measurements": [
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    1,
+                    1,
+                    1,
+                    0,
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1,
+                    0,
+                    1,
+                    1,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    1,
+                    1,
+                    1,
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                ],
+                "name": "measure_S",
+                "paulis": [
+                  "YZIZY",
+                  "IXZZX",
+                  "ZZXIX",
+                  "ZIZYY"
+                ],
+                "rank": 4,
+                "time_index": 0
+              }
+            ],
+            "logical_frames": [],
+            "n": 5,
+            "name": "static_5qubit_as_floquet",
+            "rank_profile": [
+              4,
+              4
+            ],
+            "stabilizers": [
+              {
+                "generators": [
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    1,
+                    1,
+                    1,
+                    0,
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1,
+                    0,
+                    1,
+                    1,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    1,
+                    1,
+                    1,
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                ],
+                "name": "S0",
+                "paulis": [
+                  "YZIZY",
+                  "IXZZX",
+                  "ZZXIX",
+                  "ZIZYY"
+                ],
+                "rank": 4
+              },
+              {
+                "generators": [
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    1,
+                    1,
+                    1,
+                    0,
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1,
+                    0,
+                    1,
+                    1,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    1,
+                    1,
+                    1,
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                ],
+                "name": "S1",
+                "paulis": [
+                  "YZIZY",
+                  "IXZZX",
+                  "ZZXIX",
+                  "ZIZYY"
+                ],
+                "rank": 4
+              }
+            ],
+            "transport_witnesses": []
+          },
+          "rank_profile": [
+            4,
+            4
+          ]
+        }
+      }
+    },
+    "repetition_detector": {
+      "metadata": {
+        "bad_fault_under_3": {
+          "checked_patterns": 6,
+          "details": {},
+          "distance": 3,
+          "elapsed_sec": 5.1975250244140625e-05,
+          "name": "bad_fault_under_3",
+          "status": "UNSAT_BY_EXHAUSTION",
+          "witness": null
+        },
+        "benign_quotient_distance": {
+          "checked_patterns": 7,
+          "details": {},
+          "distance": 3,
+          "elapsed_sec": 5.1021575927734375e-05,
+          "name": "benign_quotient_distance",
+          "status": "FOUND",
+          "witness": "111"
+        },
+        "detector_logical_distance": {
+          "checked_patterns": 7,
+          "details": {},
+          "distance": 3,
+          "elapsed_sec": 8.440017700195312e-05,
+          "name": "detector_logical_distance",
+          "status": "FOUND",
+          "witness": "111"
+        },
+        "naive_kernel_distance": {
+          "checked_patterns": 7,
+          "details": {},
+          "distance": 3,
+          "elapsed_sec": 5.435943603515625e-05,
+          "name": "naive_kernel_distance",
+          "status": "FOUND",
+          "witness": "111"
+        }
+      },
+      "verification": {
+        "accepted": true,
+        "issues": [],
+        "results": {
+          "bad_fault_check": {
+            "checked_patterns": 6,
+            "details": {},
+            "distance": 3,
+            "elapsed_sec": 4.9114227294921875e-05,
+            "name": "bad_fault_under_3",
+            "status": "UNSAT_BY_EXHAUSTION",
+            "witness": null
+          },
+          "closed_periodic": true,
+          "protocol": {
+            "S0": {
+              "generators": [
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              "name": "S0",
+              "paulis": [
+                "ZIZ",
+                "IZZ"
+              ],
+              "rank": 2
+            },
+            "T": 1,
+            "closed_periodic": true,
+            "layers": [
+              {
+                "measurements": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    1
+                  ]
+                ],
+                "name": "measure_repetition",
+                "paulis": [
+                  "ZIZ",
+                  "IZZ"
+                ],
+                "rank": 2,
+                "time_index": 0
+              }
+            ],
+            "logical_frames": [],
+            "n": 3,
+            "name": "repetition_detector_sanity",
+            "rank_profile": [
+              2,
+              2
+            ],
+            "stabilizers": [
+              {
+                "generators": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    1
+                  ]
+                ],
+                "name": "S0",
+                "paulis": [
+                  "ZIZ",
+                  "IZZ"
+                ],
+                "rank": 2
+              },
+              {
+                "generators": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    1
+                  ]
+                ],
+                "name": "S1",
+                "paulis": [
+                  "ZIZ",
+                  "IZZ"
+                ],
+                "rank": 2
+              }
+            ],
+            "transport_witnesses": []
+          },
+          "rank_profile": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    "three_qubit_floquet_toy": {
+      "metadata": {
+        "closed_periodic": true,
+        "rank_profile": [
+          2,
+          2,
+          2
+        ]
+      },
+      "verification": {
+        "accepted": true,
+        "issues": [
+          {
+            "code": "NO_FAULT_CERTIFICATE",
+            "details": {},
+            "message": "No fault maps / benign subspace supplied; only algebraic protocol checks were performed.",
+            "severity": "WARNING"
+          }
+        ],
+        "results": {
+          "closed_periodic": true,
+          "protocol": {
+            "S0": {
+              "generators": [
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              "name": "S0",
+              "paulis": [
+                "ZIZ",
+                "IZZ"
+              ],
+              "rank": 2
+            },
+            "T": 2,
+            "closed_periodic": true,
+            "layers": [
+              {
+                "measurements": [
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    1
+                  ]
+                ],
+                "name": "M0=<X1,Z2Z3>",
+                "paulis": [
+                  "XII",
+                  "IZZ"
+                ],
+                "rank": 2,
+                "time_index": 0
+              },
+              {
+                "measurements": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    1
+                  ]
+                ],
+                "name": "M1=<Z1Z2,Z2Z3>",
+                "paulis": [
+                  "ZIZ",
+                  "IZZ"
+                ],
+                "rank": 2,
+                "time_index": 1
+              }
+            ],
+            "logical_frames": [],
+            "n": 3,
+            "name": "three_qubit_floquet_toy",
+            "rank_profile": [
+              2,
+              2,
+              2
+            ],
+            "stabilizers": [
+              {
+                "generators": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    1
+                  ]
+                ],
+                "name": "S0",
+                "paulis": [
+                  "ZIZ",
+                  "IZZ"
+                ],
+                "rank": 2
+              },
+              {
+                "generators": [
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    1
+                  ]
+                ],
+                "name": "S1",
+                "paulis": [
+                  "XII",
+                  "IZZ"
+                ],
+                "rank": 2
+              },
+              {
+                "generators": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    1
+                  ]
+                ],
+                "name": "S2",
+                "paulis": [
+                  "ZIZ",
+                  "IZZ"
+                ],
+                "rank": 2
+              }
+            ],
+            "transport_witnesses": []
+          },
+          "rank_profile": [
+            2,
+            2,
+            2
+          ]
+        }
+      }
+    }
+  },
+  "environment": {
+    "numpy": "2.4.6",
+    "optional_dependencies": {
+      "pymatching": {
+        "available": false,
+        "version": null
+      },
+      "pysat": {
+        "available": false,
+        "version": null
+      },
+      "stim": {
+        "available": false,
+        "version": null
+      },
+      "z3": {
+        "available": true,
+        "version": null
+      }
+    },
+    "python": "3.11.14 (main, Oct  9 2025, 16:16:55) [GCC 15.2.0]"
+  }
+}
