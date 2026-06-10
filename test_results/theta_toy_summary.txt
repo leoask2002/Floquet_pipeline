@@ -1,0 +1,26 @@
+========================================================================
+Theta-load-bearing Floquet toy: proof-carrying certification summary
+========================================================================
+target            : theta_toy_floquet
+geometry          : n=4 qubits, L=5 layers, 68 spacetime faults, 8 records
+detectors         : 6 (rank Delta = 6); rank Lambda_total = 2, rank Lambda_pauli = 2
+Theta nonzero     : True   (record-dependent logical branch present)
+ISG rank profile  : [3, 3, 3, 3, 3, 3]  (k = n - rank; time-dependent)
+------------------------------------------------------------------------
+Central phenomenon (Theta is load-bearing for soundness):
+  true distance (with Theta)        d_with_Theta  = 1
+  Theta-blind distance (Pauli-only) d_Theta_blind = 2
+  => STRICT (<) separation: omitting Theta OVER-CERTIFIES the distance.
+------------------------------------------------------------------------
+Explicit Theta-routed witness e* (a single undetected measflip):
+  fault            : Mflip@t3,m0  (|e*| = 1)
+  flips record     : #5 = ZZII @ layer L3
+  Delta e*         : [0, 0, 0, 0, 0, 0]        (undetected)
+  Lambda_pauli e*  : [0, 0]        (Theta-blind: benign)
+  Lambda_total e*  : [0, 1]        (truly harmful -> via Theta)
+------------------------------------------------------------------------
+VERIFIER (honest claim d=1)   accepted : True
+VERIFIER (inflated claim d=2) accepted : False  (must be False)
+  [ERROR] DISTANCE_COUNTEREXAMPLE: Found low-weight detector-invisible non-benign fault.
+========================================================================
+Reproduce: python theta_toy_floquet.py

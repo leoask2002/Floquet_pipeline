@@ -202,12 +202,22 @@ to one of these:
 - **R5 — "By construction" already covers it.** Mitigation: explicit contrast with
   Rodatz–Peham–Kissinger (algebraic certificate vs. ZX derivation; verification-with-witness vs.
   derivational correctness).
-- **R6 — Single example is a Floquetified static code.** Bacon–Shor's Floquetification risks looking
-  like a static code in disguise. Mitigation: add (or clearly argue) an example with genuinely
-  time-dependent `S_t` flow, so the spacetime machinery is load-bearing.
-- **R7 — No machine-checkable artifact yet.** Brute-force + in-process z3 `UNSAT` is not a
-  *proof-carrying* artifact a third party can re-check. The word "proof-carrying" obligates an
-  exportable DRAT/LRAT (or Lean) certificate; otherwise the title overclaims.
+- **R6 — Single example is a Floquetified static code. [CLOSED]** Bacon–Shor's Floquetification risks
+  looking like a static code in disguise. Mitigation (DONE): `theta_toy_floquet.py` adds an n=4
+  [[4,1,2]] target whose ISG genuinely changes across the period (rank profile [3,3,3,3,3,3] with the
+  3rd check alternating `Z1Z2`↔`X2X3` measured alone). `Θ` is nonzero (rank 1) and *load-bearing*:
+  the true (Θ-aware) distance is **1** while the Θ-blind distance is **2**, so dropping `Θ`
+  over-certifies. Witness `e* = Mflip@t3,m0` has `Δe*=0`, `Λ_pauli e*=0`, `Λ_total e*=[0,1]`. Verifier
+  accepts d=1 and rejects d=2 (`DISTANCE_COUNTEREXAMPLE`). Negative tests: `test_theta_negative.py`.
+- **R7 — No machine-checkable artifact yet. [CLOSED]** Brute-force + in-process z3 `UNSAT` is not a
+  *proof-carrying* artifact a third party can re-check. Mitigation (DONE): `drat_artifact.py` emits an
+  exportable **DRAT** UNSAT certificate for the bad-fault CNF (Tseitin XOR chains for `Δe=0`; parity
+  vars + OR for `e∉B`; Sinz at-most-(d−1) cardinality) via cadical; the checker re-emits its *own*
+  canonical CNF from the re-derived `Δ`/`R_B` and re-runs `drat-trim`, gating on `s VERIFIED`
+  (`UNSAT_DRAT_VERIFIED`, else `DRAT_NOT_VERIFIED`). The certificate carries `π_d` in
+  `FloquetCertificate.pi_d`. Brute force stays authoritative; DRAT is an independently re-checkable
+  witness. Negative tests: `test_drat_artifact.py` (corrupt/truncated/wrong-distance proofs rejected;
+  over-claim yields a real SAT counterexample).
 
 ---
 
@@ -220,14 +230,15 @@ aim at the novelty, not duplicated work:
    from `cert.protocol + frames + transport` and require equality, recording `max_pauli_slot` /
    `ideal_readout` as *checked* fields. Add a negative test feeding a fabricated-but-self-consistent
    `Δ/Λ/B` on a distance-1 schedule and require REJECT. *This is what makes claim-rows 7–9 real.*
-2. **An exportable, third-party-checkable proof artifact (R7).** At minimum a DRAT/LRAT UNSAT
-   certificate for the bad-fault CNF (eventually Lean). Without it the title "proof-carrying"
-   overclaims relative to Lean-QEC.
+2. **An exportable, third-party-checkable proof artifact (R7). [DONE]** DRAT UNSAT certificate for the
+   bad-fault CNF, emitted by `drat_artifact.py` and independently re-checked by `drat-trim` against the
+   checker's own re-emitted CNF (`UNSAT_DRAT_VERIFIED`). Lean remains future work.
 3. **The tightness payoff, audited (R4).** Document and defend `naive ker Δ (2) < ker Δ / B (3) =
    detector_logical (3)` with the `Θ` derivation made explicit, so the quotient is demonstrably
    non-vacuous and non-circular.
-4. **A genuinely time-dependent example (R6).** One protocol where `S_t` actually changes across the
-   period (not a static code in Floquet clothing), certified end-to-end.
+4. **A genuinely time-dependent example (R6). [DONE]** The n=4 [[4,1,2]] `theta_toy_floquet.py` target:
+   `S_t` changes across the period, `Θ`≠0 and load-bearing (true d=1 < Θ-blind d=2), certified
+   end-to-end with negative tests.
 5. **Explicit comparison table vs. Lean-QEC and "Fault Tolerance by Construction" (R2, R5).** State,
    per prior tool, exactly what our framework certifies that theirs does not (spacetime quotient,
    record-dependent `Θ`, time-boundary closures) — this *is* the contribution paragraph.

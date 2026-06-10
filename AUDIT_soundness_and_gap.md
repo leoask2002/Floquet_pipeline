@@ -162,11 +162,11 @@ flip-vector arithmetic of the soundness proof relies on.
 |---|---|---|---|
 | A | Binary-symplectic foundation, stabilizer update `S' = (S∩M^⊥)+M` | **Implemented** | — (verified isotropy/rank). |
 | B | Logical-frame transport `S_t^⊥/S_t ≅ S_{t+1}^⊥/S_{t+1}` | **Implemented** | — (linear transport-witness solver). |
-| C | Certificate object (fields below) | **Partial** | Bounded-inference `η_t`, period action `A` (optional), UNSAT artifact `π_d`. |
+| C | Certificate object (fields below) | **Partial** | Bounded-inference `η_t`, period action `A` (optional); UNSAT artifact `π_d` now emitted/verified (DRAT, §E). |
 | D | Soundness theorem + checker | **Implemented** | Assumption D.4 now enforced (checker re-derives `Δ/Λ` and validates closure fields, §1.3); decoder corollary D.12 not realized. |
-| E | SAT/SMT encoding + **proof artifacts** | **Partial** | z3 SAT/UNSAT works; **no machine-checkable proof artifact** (DRAT/LRAT) emitted/verified. |
+| E | SAT/SMT encoding + **proof artifacts** | **Implemented** | z3 SAT/UNSAT works; **exportable DRAT UNSAT artifact** now emitted (`drat_artifact.py`) and independently re-checked by `drat-trim` against the checker's re-emitted CNF (`UNSAT_DRAT_VERIFIED`). Lean deferred. |
 | F | Checker / **synthesis** | **Partial** | Checker complete; **no enumeration / CEGIS synthesis loop**. |
-| G | Worked examples | **Partial** | Bacon-Shor (nontrivial) + negative schedule done; **static-stabilizer reduction `ker Δ/B → S^⊥/S` missing**; a Θ-material example missing. |
+| G | Worked examples | **Partial** | Bacon-Shor (nontrivial) + negative schedule + Θ-material n=4 [[4,1,2]] example (`theta_toy_floquet.py`, true d=1 < Θ-blind d=2) done; **static-stabilizer reduction `ker Δ/B → S^⊥/S` still missing**. |
 | H | Prototype implementation | **Implemented** | Runs small examples end-to-end; not scaled. |
 
 ### 4.2 Certificate fields
@@ -185,7 +185,7 @@ flip-vector arithmetic of the soundness proof relies on.
 | `F` | finite fault model | **Implemented** (`SpacetimeFaultModel`). |
 | `B, R_B` | benign subspace + parity check | **Implemented** (`validate_parity_check`). |
 | `d` | claimed distance | **Implemented**. |
-| `π_d` | UNSAT proof artifact | **Missing** (UNSAT computed, but no externally-checkable proof object). |
+| `π_d` | UNSAT proof artifact | **Implemented** (DRAT text in `FloquetCertificate.pi_d`; checker re-emits its own CNF and re-runs `drat-trim`, gating on `s VERIFIED`). |
 
 ---
 
@@ -206,11 +206,20 @@ flip-vector arithmetic of the soundness proof relies on.
    (§1.3.)
 2. **Scope the distance as conditional on ideal time-boundary closure.** (§3.1.)
 
+**Resolved since the original audit (was future work):**
+
+- **Machine-checkable UNSAT artifact `π_d` — CLOSED (Category E).** `drat_artifact.py` emits an
+  exportable DRAT UNSAT certificate for the bad-fault CNF; the checker re-emits its own canonical CNF
+  and re-runs `drat-trim`, gating on `s VERIFIED`. Negative tests in `test_drat_artifact.py`. Lean
+  remains future work.
+- **A worked example that actually exercises `Θ` — CLOSED (Category G).** The n=4 [[4,1,2]]
+  `theta_toy_floquet.py` target has time-dependent `S_t`, `Θ`≠0 and load-bearing (true d=1 < Θ-blind
+  d=2). Negative tests in `test_theta_negative.py`.
+
 **Legitimate future work (not prototype-blocking):**
 
-- Machine-checkable UNSAT artifact `π_d` (DRAT/LRAT; eventually Lean) — Category E.
-- A worked example that actually exercises `Θ` (so the Θ path is empirically demonstrated) and a
-  static-stabilizer reduction example `ker Δ/B → S^⊥/S` — Category G.
+- Lean (or other proof-assistant) certificate for the bad-fault obligation, beyond DRAT — Category E.
+- A static-stabilizer reduction example `ker Δ/B → S^⊥/S` — Category G.
 - Bounded-inference witnesses `η_t` (Lemma D.6) for the Blackwell–Haah completeness link, and
   supplying/checking the period action `A` for Bacon-Shor — Categories C/D.
 - Synthesis / CEGIS loop and weighted fault model `w` — Categories F / certificate `w`.

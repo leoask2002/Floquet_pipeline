@@ -1084,6 +1084,26 @@ class DistanceEngine:
         return result
 
     @staticmethod
+    def bad_fault_drat(
+        maps: LinearFaultMaps,
+        benign: BenignSubspace,
+        d: int,
+        proof_drat: Optional[str] = None,
+    ) -> Any:
+        """DRAT-checked bad-fault decision (proof-carrying backend).
+
+        Delegates to drat_artifact: re-emits the canonical CNF for
+        { Delta e = 0, e notin B, |e| < d } and either re-verifies a supplied DRAT
+        refutation (proof-carrying check) or self-solves with cadical. Returns a
+        drat_artifact.DratResult (has .status and .to_dict()); status is one of
+        UNSAT_DRAT_VERIFIED / DRAT_NOT_VERIFIED / UNSAT_VERIFIED / SAT / UNAVAILABLE.
+        Lazy import avoids a module-load cycle (drat_artifact imports this module).
+        """
+        from drat_artifact import bad_fault_drat as _bfd
+
+        return _bfd(maps, benign, d, proof_drat=proof_drat)
+
+    @staticmethod
     def compare_all(maps: LinearFaultMaps, benign: BenignSubspace, claimed_d: Optional[int] = None) -> dict[str, Any]:
         results = [
             DistanceEngine.naive_kernel_distance(maps),
@@ -1224,6 +1244,11 @@ class FloquetCertificate:
     spacetime_maps: bool = False
     max_pauli_slot: Optional[int] = None
     ideal_readout: bool = False
+    # Proof-carrying UNSAT artifact for the bad-fault formula at claimed_distance:
+    # a DRAT refutation (text) emitted by the UNTRUSTED generator. When present the
+    # checker re-emits the canonical CNF from its OWN re-derived Delta/R_B and
+    # re-verifies pi_d with drat-trim (the generator's CNF is never trusted).
+    pi_d: Optional[str] = None
 
 
 @dataclass
@@ -1411,6 +1436,30 @@ class FloquetVerifier:
                         witness=bad.witness_bitstring(),
                         weight=bad.distance,
                     )
+
+                # Proof-carrying check: re-verify the supplied DRAT refutation pi_d.
+                # The checker re-emits its OWN canonical CNF from the (re-derived)
+                # Delta/R_B and re-runs drat-trim; the generator's CNF is never
+                # trusted. This is the transferable UNSAT proof of the bad-fault
+                # formula and runs IN ADDITION to the brute-force search above.
+                if cert.pi_d is not None:
+                    drat = DistanceEngine.bad_fault_drat(
+                        maps, benign, cert.claimed_distance, proof_drat=cert.pi_d
+                    )
+                    report.results["bad_fault_drat"] = drat.to_dict()
+                    if drat.status == "UNAVAILABLE":
+                        report.warn(
+                            "DRAT_UNAVAILABLE",
+                            "A DRAT proof pi_d was supplied but the cadical/drat-trim "
+                            "toolchain is unavailable; pi_d was NOT re-checked.",
+                        )
+                    elif drat.status != "UNSAT_DRAT_VERIFIED":
+                        report.fail(
+                            "DRAT_NOT_VERIFIED",
+                            "Supplied UNSAT proof pi_d did not re-verify under the "
+                            "checker's canonical CNF for the claimed distance.",
+                            drat_status=drat.status,
+                        )
         else:
             report.warn(
                 "NO_FAULT_CERTIFICATE",

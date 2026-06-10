@@ -1,0 +1,1064 @@
+{
+  "target": "theta_toy_floquet",
+  "summary": {
+    "n": 4,
+    "L": 5,
+    "N_faults": 68,
+    "n_records": 8,
+    "n_detectors": 6,
+    "rank_Delta": 6,
+    "rank_Lambda": 2,
+    "rank_B_stab": 15,
+    "rank_B_max": 60,
+    "rank_profile": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "rank_Lambda_pauli": 2,
+    "rank_B_pauli": 60,
+    "theta_nonzero": true
+  },
+  "true_distance": 1,
+  "theta_blind_distance": 2,
+  "theta_load_bearing": true,
+  "witness": {
+    "column": 65,
+    "label": "Mflip@t3,m0",
+    "weight": 1,
+    "record_index": 5,
+    "record_layer": 3,
+    "record_generator": "ZZII",
+    "bitstring": "00000000000000000000000000000000000000000000000000000000000000000100",
+    "delta_syndrome": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lambda_pauli_effect": [
+      0,
+      0
+    ],
+    "lambda_total_effect": [
+      0,
+      1
+    ]
+  },
+  "distances": {
+    "true_naive_kernel": {
+      "name": "naive_kernel_distance",
+      "distance": 1,
+      "witness": "00000000000000000000000000000000000000000000000000000000000000100000",
+      "status": "FOUND",
+      "checked_patterns": 63,
+      "elapsed_sec": 0.0004260540008544922,
+      "details": {}
+    },
+    "true_detector_logical": {
+      "name": "detector_logical_distance",
+      "distance": 1,
+      "witness": "00000000000000000000000000000000000000000000000000000000000000000100",
+      "status": "FOUND",
+      "checked_patterns": 66,
+      "elapsed_sec": 0.00045371055603027344,
+      "details": {}
+    },
+    "true_benign_quotient_Bmax": {
+      "name": "benign_quotient_distance",
+      "distance": 1,
+      "witness": "00000000000000000000000000000000000000000000000000000000000000000100",
+      "status": "FOUND",
+      "checked_patterns": 66,
+      "elapsed_sec": 0.0004448890686035156,
+      "details": {}
+    },
+    "true_bad_fault_at_claimed": {
+      "name": "bad_fault_under_1",
+      "distance": 1,
+      "witness": null,
+      "status": "UNSAT_BY_EXHAUSTION",
+      "checked_patterns": 0,
+      "elapsed_sec": 4.76837158203125e-07,
+      "details": {}
+    },
+    "true_bad_fault_at_inflated": {
+      "name": "bad_fault_under_2",
+      "distance": 1,
+      "witness": "00000000000000000000000000000000000000000000000000000000000000000100",
+      "status": "FOUND",
+      "checked_patterns": 66,
+      "elapsed_sec": 0.0005474090576171875,
+      "details": {}
+    },
+    "blind_detector_logical": {
+      "name": "detector_logical_distance",
+      "distance": 2,
+      "witness": "10010000000000000000000000000000000000000000000000000000000000000000",
+      "status": "FOUND",
+      "checked_patterns": 71,
+      "elapsed_sec": 0.0004794597625732422,
+      "details": {}
+    },
+    "blind_bad_fault_at_inflated": {
+      "name": "bad_fault_under_2",
+      "distance": 2,
+      "witness": null,
+      "status": "UNSAT_BY_EXHAUSTION",
+      "checked_patterns": 68,
+      "elapsed_sec": 0.0005548000335693359,
+      "details": {}
+    }
+  },
+  "verifier_honest_claim": {
+    "claimed_distance": 1,
+    "report": {
+      "accepted": true,
+      "issues": [],
+      "results": {
+        "maps_verified": true,
+        "bad_fault_check": {
+          "name": "bad_fault_under_1",
+          "distance": 1,
+          "witness": null,
+          "status": "UNSAT_BY_EXHAUSTION",
+          "checked_patterns": 0,
+          "elapsed_sec": 7.152557373046875e-07,
+          "details": {}
+        },
+        "rank_profile": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "closed_periodic": true,
+        "protocol": {
+          "name": "theta_toy_floquet",
+          "n": 4,
+          "T": 5,
+          "S0": {
+            "name": "S0",
+            "rank": 3,
+            "generators": [
+              [
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1
+              ]
+            ],
+            "paulis": [
+              "XXXX",
+              "ZZII",
+              "IIZZ"
+            ]
+          },
+          "layers": [
+            {
+              "name": "M0",
+              "time_index": 0,
+              "rank": 2,
+              "measurements": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "paulis": [
+                "XXXX",
+                "ZZZZ"
+              ]
+            },
+            {
+              "name": "M1",
+              "time_index": 1,
+              "rank": 1,
+              "measurements": [
+                [
+                  0,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "paulis": [
+                "IXXI"
+              ]
+            },
+            {
+              "name": "M2",
+              "time_index": 2,
+              "rank": 2,
+              "measurements": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "paulis": [
+                "XXXX",
+                "ZZZZ"
+              ]
+            },
+            {
+              "name": "M3",
+              "time_index": 3,
+              "rank": 1,
+              "measurements": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "paulis": [
+                "ZZII"
+              ]
+            },
+            {
+              "name": "M4",
+              "time_index": 4,
+              "rank": 2,
+              "measurements": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "paulis": [
+                "XXXX",
+                "ZZZZ"
+              ]
+            }
+          ],
+          "stabilizers": [
+            {
+              "name": "S0",
+              "rank": 3,
+              "generators": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              "paulis": [
+                "XXXX",
+                "ZZII",
+                "IIZZ"
+              ]
+            },
+            {
+              "name": "S1",
+              "rank": 3,
+              "generators": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              "paulis": [
+                "XXXX",
+                "ZZII",
+                "IIZZ"
+              ]
+            },
+            {
+              "name": "S2",
+              "rank": 3,
+              "generators": [
+                [
+                  1,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "paulis": [
+                "XIIX",
+                "IXXI",
+                "ZZZZ"
+              ]
+            },
+            {
+              "name": "S3",
+              "rank": 3,
+              "generators": [
+                [
+                  1,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "paulis": [
+                "XIIX",
+                "IXXI",
+                "ZZZZ"
+              ]
+            },
+            {
+              "name": "S4",
+              "rank": 3,
+              "generators": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              "paulis": [
+                "XXXX",
+                "ZZII",
+                "IIZZ"
+              ]
+            },
+            {
+              "name": "S5",
+              "rank": 3,
+              "generators": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              "paulis": [
+                "XXXX",
+                "ZZII",
+                "IIZZ"
+              ]
+            }
+          ],
+          "closed_periodic": true,
+          "rank_profile": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "logical_frames": [],
+          "transport_witnesses": []
+        }
+      }
+    }
+  },
+  "verifier_inflated_claim": {
+    "claimed_distance": 2,
+    "report": {
+      "accepted": false,
+      "issues": [
+        {
+          "severity": "ERROR",
+          "code": "DISTANCE_COUNTEREXAMPLE",
+          "message": "Found low-weight detector-invisible non-benign fault.",
+          "details": {
+            "witness": "00000000000000000000000000000000000000000000000000000000000000000100",
+            "weight": 1
+          }
+        }
+      ],
+      "results": {
+        "maps_verified": true,
+        "bad_fault_check": {
+          "name": "bad_fault_under_2",
+          "distance": 1,
+          "witness": "00000000000000000000000000000000000000000000000000000000000000000100",
+          "status": "FOUND",
+          "checked_patterns": 66,
+          "elapsed_sec": 0.0005571842193603516,
+          "details": {}
+        },
+        "rank_profile": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "closed_periodic": true,
+        "protocol": {
+          "name": "theta_toy_floquet",
+          "n": 4,
+          "T": 5,
+          "S0": {
+            "name": "S0",
+            "rank": 3,
+            "generators": [
+              [
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1
+              ]
+            ],
+            "paulis": [
+              "XXXX",
+              "ZZII",
+              "IIZZ"
+            ]
+          },
+          "layers": [
+            {
+              "name": "M0",
+              "time_index": 0,
+              "rank": 2,
+              "measurements": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "paulis": [
+                "XXXX",
+                "ZZZZ"
+              ]
+            },
+            {
+              "name": "M1",
+              "time_index": 1,
+              "rank": 1,
+              "measurements": [
+                [
+                  0,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "paulis": [
+                "IXXI"
+              ]
+            },
+            {
+              "name": "M2",
+              "time_index": 2,
+              "rank": 2,
+              "measurements": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "paulis": [
+                "XXXX",
+                "ZZZZ"
+              ]
+            },
+            {
+              "name": "M3",
+              "time_index": 3,
+              "rank": 1,
+              "measurements": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "paulis": [
+                "ZZII"
+              ]
+            },
+            {
+              "name": "M4",
+              "time_index": 4,
+              "rank": 2,
+              "measurements": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "paulis": [
+                "XXXX",
+                "ZZZZ"
+              ]
+            }
+          ],
+          "stabilizers": [
+            {
+              "name": "S0",
+              "rank": 3,
+              "generators": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              "paulis": [
+                "XXXX",
+                "ZZII",
+                "IIZZ"
+              ]
+            },
+            {
+              "name": "S1",
+              "rank": 3,
+              "generators": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              "paulis": [
+                "XXXX",
+                "ZZII",
+                "IIZZ"
+              ]
+            },
+            {
+              "name": "S2",
+              "rank": 3,
+              "generators": [
+                [
+                  1,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "paulis": [
+                "XIIX",
+                "IXXI",
+                "ZZZZ"
+              ]
+            },
+            {
+              "name": "S3",
+              "rank": 3,
+              "generators": [
+                [
+                  1,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "paulis": [
+                "XIIX",
+                "IXXI",
+                "ZZZZ"
+              ]
+            },
+            {
+              "name": "S4",
+              "rank": 3,
+              "generators": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              "paulis": [
+                "XXXX",
+                "ZZII",
+                "IIZZ"
+              ]
+            },
+            {
+              "name": "S5",
+              "rank": 3,
+              "generators": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              "paulis": [
+                "XXXX",
+                "ZZII",
+                "IIZZ"
+              ]
+            }
+          ],
+          "closed_periodic": true,
+          "rank_profile": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "logical_frames": [],
+          "transport_witnesses": []
+        }
+      }
+    }
+  }
+}

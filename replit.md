@@ -34,15 +34,33 @@ low-weight bad-fault formula).
   `naive_kernel = 2 < benign_quotient(B_max) = detector_logical = 3`; low-weight bad-fault is
   UNSAT by brute force AND z3; verifier ACCEPTS at claimed_distance=3. `B_stab` (rank 40) ⊆
   `B_max` (rank 141) reported as a sound-but-incomplete structured witness.
+- `theta_toy_floquet.py` — SECOND target: genuinely time-dependent n=4 [[4,1,2]] Floquet code
+  (closes R6). ISG changes across the period (rank profile [3,3,3,3,3,3]; 3rd check alternates
+  `Z1Z2`↔`X2X3` measured alone → free record absorbed into `Zbar` via transport → `Θ`≠0, rank 1).
+  RESULT (periods=1, n=4, L=5, N=68 faults, 8 records, 6 detectors): `Θ` is LOAD-BEARING —
+  true (Θ-aware) distance = 1 < Θ-blind distance = 2, so dropping `Θ` OVER-certifies. Witness
+  `e* = Mflip@t3,m0` (free `ZZII@L3` record): `Δe*=0`, `Λ_pauli e*=0`, `Λ_total e*=[0,1]`. Verifier
+  ACCEPTS d=1, REJECTS d=2 (`DISTANCE_COUNTEREXAMPLE`). Closure: sealed terminal Pauli slot +
+  realistic noisy readout (`ideal_readout=False`). Artifacts: `test_results/theta_toy_floquet.json`
+  + `theta_toy_summary.csv`/`.txt`. Negative tests: `test_theta_negative.py` (5 tests).
+- `drat_artifact.py` — exportable DRAT UNSAT proof for the bad-fault formula (closes R7; makes
+  "proof-carrying" literal). Hand-rolled CNF: Tseitin XOR chains for `Δe=0`; parity vars
+  `y_j ↔ R_B[j]·e` + `OR(y_j)` for `e∉B`; Sinz sequential at-most-(d−1) cardinality. cadical
+  emits DRAT; `drat-trim -I` re-checks, gating on `s VERIFIED`. SAT models decoded + re-checked
+  exactly over GF(2). `python drat_artifact.py` self-test cross-checks vs brute force on all demo
+  targets. Negative tests: `test_drat_artifact.py` (5 tests).
 - Tests: `test_floquet_spacetime.py` (4 phase tests) + `test_bacon_shor_negative.py` (6 soundness
   tests: corrupt Δ / benign / transport / logical-frame, and an unsealed-boundary weight-1 fault —
   all correctly rejected; baseline accepts).
 - `test_results/bacon_shor_floquet.json` + `bacon_shor_summary.csv` + `bacon_shor_summary.txt` —
   committed certification bundle (full JSON record, naive-vs-quotient distance CSV, human-readable
   summary). Regenerate by running `python bacon_shor_floquet.py`.
-- `run_all.py` — single-command runner: Phase 1–4 tests, negative/soundness tests, the four pipeline
-  demos, the depth-bearing Bacon–Shor example, and the publication figures; regenerates all artifacts
-  and exits nonzero on any failure (doubles as CI). Run with `python run_all.py`.
+- `run_all.py` — single-command runner: Phase 1–4 tests, Bacon–Shor negative/soundness tests, the
+  Θ negative tests, the DRAT proof-carrying tests, the four pipeline demos, the depth-bearing
+  Bacon–Shor example, the time-dependent Θ example, the DRAT cross-check self-test, and the
+  publication figures; regenerates all artifacts and exits nonzero on any failure (doubles as CI).
+  The two DRAT steps self-skip (reported OK) if cadical/drat-trim are not on PATH. Run with
+  `python run_all.py`.
 - `figures/make_figures.py` — paper figures, derived LIVE from the Bacon–Shor certificate maps
   (distances/dims/spectrum computed at runtime; the two witness supports `[0,3]`/`[0,9,18]` are the only
   literals and are self-asserted against the live Δ/Λ — undetected + correctly benign/harmful — so the
@@ -84,6 +102,24 @@ low-weight bad-fault formula).
 - CAVEAT: a certificate with `claimed_distance=None` runs NO distance check, and `accepted=True`
   then carries no distance claim — read `results["maps_verified"]` and the presence of a
   `bad_fault_check` result, not bare `accepted`, before treating an accept as a certified distance.
+- PROOF-CARRYING (π_d): a certificate may carry an exportable DRAT UNSAT proof in
+  `FloquetCertificate.pi_d`. After the (authoritative) brute-force bad-fault search, the checker
+  re-emits its OWN canonical CNF from the re-derived `Δ`/`R_B` and re-runs `drat-trim`:
+  `UNSAT_DRAT_VERIFIED` on success, `DRAT_NOT_VERIFIED` on any mismatch/corruption, and warning
+  `DRAT_UNAVAILABLE` if cadical/drat-trim are absent (brute force still certifies). The DRAT proof
+  is an independent re-checkable witness, NOT a replacement for the brute-force/z3 decision.
+
+## Manuscript (paper/)
+- `paper/main.tex` — PRX Quantum (REVTeX 4.2 `aps,prxquantum,reprint`) SKELETON: structure,
+  equations, the 4 figures (wired from `../figures/` via `\graphicspath`), and 3 tables
+  (lemma-obligation, comparison-vs-prior-art, results) are WIRED; narrative prose is STUBBED via
+  `\stub{...}`/`\TODO{...}` editorial macros. `paper/refs.bib` — 12 refs (some author/venue fields
+  marked TODO; forward-dated arXiv IDs flagged). `paper/notes.md` — Markdown companion: section→source
+  map, numbers-of-record, bib items to verify, prose fill-in priorities, and the compile caveat.
+- COMPILE CAVEAT: NO TeX toolchain is installed (pdflatex/tlmgr absent); main.tex ships UNCOMPILED.
+  Structurally sanity-checked (balanced envs/braces, all `\ref`→`\label`, all figures present, all
+  `\cite`→bib key). To build where revtex4-2 exists: `cd paper && pdflatex main && bibtex main &&
+  pdflatex main && pdflatex main`.
 
 ## Key references (literature basis)
 Hastings–Haah (dynamically generated logical qubits); Blackwell–Haah (Floquet code distance via
@@ -95,8 +131,13 @@ Higgott–Gidney (sparse blossom / PyMatching); Lean-QEC / Veri-QEC / VOQC (mach
 - Python present with `numpy` (2.4.x), `z3-solver`, and `matplotlib` (3.10.x, for `figures/`) installed.
   `stim`, `pymatching`, `python-sat` are DEFERRED (not installed) per locked scope. uv-managed
   (pyproject.toml + uv.lock); use package-management tooling (`uv add ...`) to add more.
+- SAT/DRAT toolchain on PATH: `cadical` (2.1.3, emits DRAT) + `drat-trim` (re-checks, `-I` flag),
+  installed via nix package-management. `drat_artifact.py` degrades gracefully (`UNAVAILABLE`) if
+  absent. NO TeX toolchain (pdflatex/tlmgr absent) — `paper/main.tex` ships uncompiled by design.
 - No workflow configured (these are batch scripts, not a server). Run targets directly, e.g.
-  `python bacon_shor_floquet.py`, `python test_floquet_spacetime.py`, `python test_bacon_shor_negative.py`.
+  `python bacon_shor_floquet.py`, `python theta_toy_floquet.py`, `python drat_artifact.py`,
+  `python test_floquet_spacetime.py`, `python test_bacon_shor_negative.py`,
+  `python test_theta_negative.py`, `python test_drat_artifact.py`, or `python run_all.py` (all).
 
 ## User preferences
 - Wants compact-but-fully-rigorous mathematics; no more detail than needed, no omissions.

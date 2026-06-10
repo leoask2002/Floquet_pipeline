@@ -11,12 +11,23 @@ It executes, in order:
      (test_floquet_spacetime.py).
   2. Negative / soundness tests for the Bacon-Shor certificate checker
      (test_bacon_shor_negative.py).
-  3. The four built-in pipeline demos (proof_carrying_floquet_full_pipeline.py),
+  3. Theta negative / soundness tests for the time-dependent worked example
+     (test_theta_negative.py).
+  4. DRAT proof-carrying tests for the bad-fault UNSAT certificate
+     (test_drat_artifact.py) -- skipped with a notice if cadical/drat-trim
+     are not on PATH.
+  5. The four built-in pipeline demos (proof_carrying_floquet_full_pipeline.py),
      writing results/all_demo_results.json and results/summary.csv.
-  4. The depth-bearing worked example: the 3x3 Floquetified Bacon-Shor schedule
+  6. The depth-bearing worked example: the 3x3 Floquetified Bacon-Shor schedule
      (bacon_shor_floquet.py), writing the committed results bundle
      test_results/bacon_shor_floquet.json (+ .csv + .txt summary).
-  5. The publication figures (figures/make_figures.py), regenerating the four
+  7. The time-dependent (Theta) worked example: the n=4 [[4,1,2]] Floquet target
+     (theta_toy_floquet.py), writing test_results/theta_toy_floquet.json
+     (+ .csv + .txt summary).
+  8. The DRAT cross-check self-test (drat_artifact.py): SAT/UNSAT decisions
+     cross-checked vs brute force with drat-trim VERIFIED -- skipped with a
+     notice if cadical/drat-trim are not on PATH.
+  9. The publication figures (figures/make_figures.py), regenerating the four
      paper PDFs/PNGs into figures/ from the same certificate data.
 
 Usage:
@@ -70,6 +81,33 @@ def step_negative_tests() -> None:
     t.test_unsealed_boundary_weight1_fault_rejected()
 
 
+def step_theta_negative() -> None:
+    import test_theta_negative as t
+
+    t.test_baseline_accepts_honest_claim()
+    t.test_theta_is_nonzero_and_load_bearing()
+    t.test_theta_routed_witness_properties()
+    t.test_true_checker_rejects_inflated_claim()
+    t.test_theta_blind_checker_overcertifies()
+
+
+def step_drat_tests() -> None:
+    from drat_artifact import tools_available
+
+    if not tools_available():
+        print("  [SKIP] cadical/drat-trim not on PATH; DRAT proof-carrying "
+              "tests skipped (brute force remains authoritative)")
+        return
+    import test_drat_artifact as t
+
+    t.test_honest_pi_d_accepted()
+    t.test_corrupted_drat_rejected()
+    t.test_truncated_drat_rejected()
+    t.test_wrong_distance_proof_rejected()
+    t.test_overclaim_sat_counterexample()
+    print("  all 5 DRAT proof-carrying tests passed")
+
+
 def step_pipeline_demos() -> None:
     from proof_carrying_floquet_full_pipeline import run_all_demos
 
@@ -115,6 +153,54 @@ def step_bacon_shor() -> None:
     )
 
 
+def step_theta_example() -> None:
+    from theta_toy_floquet import (
+        run as run_theta,
+        write_csv_summary,
+        write_summary,
+        render_summary,
+    )
+
+    os.makedirs("test_results", exist_ok=True)
+    res = run_theta(
+        periods=1,
+        claimed_distance=1,
+        json_path="test_results/theta_toy_floquet.json",
+    )
+    write_csv_summary(res, "test_results/theta_toy_summary.csv")
+    write_summary(res, "test_results/theta_toy_summary.txt")
+    print(render_summary(res))
+    print(
+        "  wrote test_results/theta_toy_floquet.json, "
+        "test_results/theta_toy_summary.csv, test_results/theta_toy_summary.txt"
+    )
+
+    # Hard assertions: this example must exercise Theta end-to-end.
+    assert res["summary"].get("theta_nonzero"), "Theta is zero (not time-dependent)"
+    assert res["theta_load_bearing"], (
+        f"Theta not load-bearing: true={res['true_distance']} "
+        f"blind={res['theta_blind_distance']}"
+    )
+    assert res["verifier_honest_claim"]["report"]["accepted"], (
+        "verifier rejected the honest Theta claim"
+    )
+    assert not res["verifier_inflated_claim"]["report"]["accepted"], (
+        "verifier accepted the Theta-blind inflated claim"
+    )
+
+
+def step_drat_crosscheck() -> None:
+    from drat_artifact import tools_available, main as drat_main
+
+    if not tools_available():
+        print("  [SKIP] cadical/drat-trim not on PATH; DRAT cross-check "
+              "skipped (brute force remains authoritative)")
+        return
+    rc = drat_main()
+    if rc != 0:
+        raise RuntimeError(f"drat_artifact cross-check returned nonzero exit code {rc}")
+
+
 def step_figures() -> None:
     from figures.make_figures import main as make_figures
 
@@ -135,8 +221,12 @@ def main() -> int:
     steps = [
         ("Phase 1-4 intrinsic-construction tests", step_phase_tests),
         ("Negative / soundness tests (Bacon-Shor checker)", step_negative_tests),
+        ("Theta negative / soundness tests (time-dependent example)", step_theta_negative),
+        ("DRAT proof-carrying tests (bad-fault UNSAT certificate)", step_drat_tests),
         ("Pipeline demos (four built-in examples)", step_pipeline_demos),
         ("Depth-bearing worked example: 3x3 Floquet Bacon-Shor", step_bacon_shor),
+        ("Time-dependent (Theta) worked example: n=4 [[4,1,2]]", step_theta_example),
+        ("DRAT cross-check self-test (vs brute force, drat-trim VERIFIED)", step_drat_crosscheck),
         ("Publication figures (four paper PDFs/PNGs)", step_figures),
     ]
     results = [(title, _run_step(title, fn)) for title, fn in steps]

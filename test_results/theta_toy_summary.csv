@@ -1,0 +1,8 @@
+metric,distance,status,checked_patterns,elapsed_sec
+true_naive_kernel,1,FOUND,63,0.0004260540008544922
+true_detector_logical,1,FOUND,66,0.00045371055603027344
+true_benign_quotient_Bmax,1,FOUND,66,0.0004448890686035156
+true_bad_fault_at_claimed,1,UNSAT_BY_EXHAUSTION,0,4.76837158203125e-07
+true_bad_fault_at_inflated,1,FOUND,66,0.0005474090576171875
+blind_detector_logical,2,FOUND,71,0.0004794597625732422
+blind_bad_fault_at_inflated,2,UNSAT_BY_EXHAUSTION,68,0.0005548000335693359

@@ -1,0 +1,442 @@
+% =====================================================================
+%  Proof-Carrying Certification of Fault-Tolerant Floquet QEC Protocols
+%  PRX Quantum manuscript SKELETON.
+%
+%  STATUS: structure, equations, tables, and figures are WIRED; narrative
+%  prose is STUBBED (see \stub{...} markers). See paper/notes.md for the
+%  section-by-section fill-in plan and the compile caveat.
+%
+%  Build:  pdflatex main ; bibtex main ; pdflatex main ; pdflatex main
+%  (REVTeX 4.2 + a TeX distribution with revtex4-2 and the figures in ../figures/.)
+% =====================================================================
+\documentclass[
+  aps,
+  prxquantum,
+  reprint,
+  superscriptaddress,
+  amsmath,amssymb,
+  floatfix,
+  longbibliography
+]{revtex4-2}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{bm}
+
+\graphicspath{{../figures/}{figures/}}
+
+% --- editorial markers (remove before submission) ---------------------
+\newcommand{\stub}[1]{\textcolor{gray}{\small[\textsf{STUB:} #1]}}
+\newcommand{\TODO}[1]{\textcolor{red}{\small[\textsf{TODO:} #1]}}
+
+% --- math shorthands --------------------------------------------------
+\newcommand{\GF}{\mathbb{F}_2}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\Bspace}{\mathcal{B}}
+\newcommand{\Delm}{\Delta}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\Om}{\Omega}
+\newcommand{\Th}{\Theta}
+\newcommand{\ws}[1]{W_{<#1}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Stab}{S}
+\newcommand{\Meas}{M}
+\newcommand{\Rb}{R_{\Bspace}}
+
+% --- theorem environments ---------------------------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\begin{document}
+
+\title{Proof-Carrying Certification of Fault-Tolerant Floquet\\
+       Quantum Error-Correcting Protocols}
+
+\author{\TODO{Author Name}}
+\affiliation{\TODO{Affiliation}}
+
+\date{\today}
+
+\begin{abstract}
+\stub{One paragraph. State the contribution: a proof-carrying certification
+framework for finite Floquet (periodic Pauli-measurement) QEC protocols that
+lifts SAT-backed, machine-checked distance certification from the static
+stabilizer quotient $S^\perp/S$ to the Floquet spacetime quotient
+$\ker\Delta/\Bspace$. An untrusted generator proposes a schedule and a
+certificate (including a machine-checkable DRAT UNSAT proof); a small trusted
+checker re-derives the detector map $\Delta$ and the record-dependent logical
+map $\Lambda$ from the schedule, re-emits its own canonical CNF, and re-checks
+the DRAT proof that no detector-invisible, non-benign fault of weight below the
+claimed distance exists. Headline evidence: on a
+$3\times3$ Floquetified Bacon--Shor code the benign quotient distance ($3$) is
+strictly larger than the naive detector-kernel distance ($2$); a genuinely
+time-dependent $[[4,1,2]]$ example shows the record-dependent term $\Theta$ is
+load-bearing. State explicitly what is \emph{not} claimed (no new distance
+notion, fault model, or decoder).}
+\end{abstract}
+
+\maketitle
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+% =====================================================================
+\stub{Motivate the ``trust gap'': solver-based distance claims for QEC codes are
+unverified; Lean-QEC closed this for \emph{static} stabilizer codes. Floquet /
+dynamical codes have no analogous proof-carrying story even though their distance
+(Blackwell--Haah) is the subtler spacetime quantity. Frame the contribution as an
+\emph{integration}: certificate object + trusted checker + exportable proof, over
+the spacetime quotient $\ker\Delta/\Bspace$.}
+
+\stub{Contribution list (bulleted): (i) certificate object for periodic
+measurement protocols; (ii) trusted checker that \emph{re-derives}
+$\Omega,\Delta,\Theta,\Lambda,\Bspace$ from the schedule rather than trusting the
+generator, validating the boundary closures; (iii) exportable DRAT UNSAT
+artifact $\pi_d$ for the bad-fault formula; (iv) two worked examples, including a
+$\Theta$-load-bearing one.}
+
+\stub{Explicit non-claims paragraph (attribution boundary): the distance
+definition is Blackwell--Haah~\cite{BlackwellHaah2025}; the detector-error-model
+language is Derks~et~al.~\cite{Derks2025DEM} and Stim~\cite{Gidney2021Stim};
+SAT-backed machine-checked \emph{static} distance is
+Lean-QEC~\cite{LeanQEC2026}.}
+
+% =====================================================================
+\section{Setting: Floquet measurement protocols over $\GF$}\label{sec:setting}
+% =====================================================================
+\stub{Binary-symplectic Paulis $V_n=\GF^{2n}$, the symplectic form $\lambda$,
+isotropic subspaces as stabilizer groups. Keep compact; cite
+Gottesman~\cite{Gottesman1997}.}
+
+A finite Floquet protocol is a periodic schedule of instantaneous stabilizer
+groups $\Stab_t$, measurement layers $\Meas_t$, and logical frames $L_t$, with the
+ideal measurement-update law
+\begin{equation}\label{eq:isg-update}
+  \Stab_{t+1} \;=\; (\Stab_t \cap \Meas_t^{\perp}) + \Meas_t ,
+\end{equation}
+and a rank-preserving logical-frame transport
+$\Stab_t^{\perp}/\Stab_t \cong \Stab_{t+1}^{\perp}/\Stab_{t+1}$ certified by
+witnesses $\Gamma=(C_t,Q_t)$.
+\stub{State the rank profile / preserved-$k$ condition; point to
+Hastings--Haah~\cite{HastingsHaah2021} for the code family and
+Fu--Gottesman~\cite{FuGottesman2025} for syndrome accessibility / bounded
+inference.}
+
+% =====================================================================
+\section{The spacetime construction}\label{sec:construction}
+% =====================================================================
+
+\subsection{Fault model and weight}\label{sec:faultmodel}
+\stub{Finite set of elementary spacetime Pauli fault mechanisms
+$\F=\{f_1,\dots,f_N\}$; a fault pattern is $e\in\GF^N$ with Hamming weight
+$|e|$. $Y$ is its own weight-1 column (so distance counting cannot inflate a
+single $Y$ to weight~2).}
+
+\subsection{Fault $\to$ record map $\Om$}\label{sec:omega}
+\stub{Record $r$ flips under Pauli fault $f$ iff $f$ anticommutes with the
+measured generator of $r$ and the record's layer is at or after the fault slot;
+measurement-flip faults flip their own record. This defines $\Om$ over $\GF$.}
+
+\subsection{Detector map $\Delm=D\,\Om$}\label{sec:delta}
+\stub{A measured generator already fixed by known augmented stabilizers emits a
+detector equal to predicted-record XOR new-record. $D$ is the record$\to$detector
+matrix; the detector map is the GF(2) product}
+\begin{equation}\label{eq:delta}
+  \Delm \;=\; D\,\Om \;:\; \GF^N \to \GF^m .
+\end{equation}
+
+\subsection{Logical map $\Lam$ and the record-dependent term $\Th$}\label{sec:lambda}
+The induced logical action is the residual-Pauli pairing plus a term that depends
+on the measurement \emph{records} through the logical-frame transport:
+\begin{equation}\label{eq:lambda}
+  \Lam_{\mathrm{total}}\,e \;=\; \lambda\big(L_{\mathrm{final}},\,P(e)\big)
+                              \;+\; \Th\,\Om\,e ,
+  \qquad
+  \Th[i] = \sum_t \big(C_t[i]\,\rho_t + Q_t[i]\,\rho_{t+1}\big).
+\end{equation}
+\stub{Stress: omitting $\Th$ misclassifies harmful measurement-flip faults as
+benign. $\Th\equiv0$ on Floquetified Bacon--Shor (so that example does not
+exercise it); $\Th\neq0$ and material on the $[[4,1,2]]$ example of
+Sec.~\ref{sec:theta-example}.}
+
+\subsection{Benign subspace $\Bspace$ and parity check $\Rb$}\label{sec:benign}
+A subspace $\Bspace\subseteq\GF^N$ is admissibly benign iff every generator is
+detector-invisible and logically harmless,
+\begin{equation}\label{eq:benign-sound}
+  \Bspace \;\subseteq\; \ker\Delm \,\cap\, \ker\Lam ,
+\end{equation}
+with parity-check matrix $\Rb$ satisfying $\ker \Rb=\Bspace$ (so $e\in\Bspace
+\Leftrightarrow \Rb e=0$). We use the structured insertion subspace
+$\Bspace_{\mathrm{stab}}$ (data-only stabilizer insertions; sound but incomplete)
+and the maximal $\Bspace_{\max}=\ker\Delm\cap\ker\Lam$.
+\stub{State plainly the $\Bspace=\Bspace_{\max}$ tautology: with
+$\Bspace_{\max}=\ker\Delm\cap\ker\Lam$ the soundness check~\eqref{eq:benign-sound}
+is automatic, so the non-circular content lives in (i) the intrinsic derivation
+of $\Lam$ incl.\ $\Th$ and (ii) the separate low-weight UNSAT. The
+$\Bspace_{\mathrm{stab}}\subsetneq\Bspace_{\max}$ (rank $40\subsetneq141$) gap is
+why the structured witness under-counts ($2$ vs $3$).}
+
+% =====================================================================
+\section{Certificate object and soundness}\label{sec:cert}
+% =====================================================================
+
+\begin{definition}[Floquet certificate]\label{def:cert}
+\begin{equation*}
+  \mathrm{FloquetCert}=\big(n,T,k,\{\Stab_t\},\{\Meas_t\},\{L_t\},
+    \Gamma, A, w, \eta_t, D, \Delm, \Lam, \F, \Bspace, \Rb, d, \pi_d\big).
+\end{equation*}
+\end{definition}
+\stub{Walk the fields in one compact paragraph; note $A$ (period action),
+$\eta_t$ (bounded-inference witnesses) are optional/future, and $\pi_d$ is the
+exportable UNSAT proof.}
+
+The soundness obligation the checker discharges is the spacetime analogue of the
+static $S^\perp/S$ distance condition:
+\begin{equation}\label{eq:obligation}
+  \ker\Delm \,\cap\, \ws{d} \;\subseteq\; \Bspace
+  \quad\Longleftrightarrow\quad
+  \neg\,\exists\,e:\; |e|<d,\;\; \Delm e=0,\;\; \Rb e\neq 0 .
+\end{equation}
+
+\begin{theorem}[Soundness]\label{thm:soundness}
+\stub{If $\textsc{Verify}(S,\mathrm{FloquetCert})=\textsc{Accept}$ then
+$d_{\mathrm{cert}}(S)\ge d$ in the finite Pauli spacetime fault model, conditional
+on ideal time-boundary closures (ideal final readout and no post-readout Pauli
+slot). Proof is the lemma chain of Table~\ref{tab:lemmas}.}
+\end{theorem}
+
+\stub{Proof sketch paragraph: cite the per-lemma enforcement of
+Table~\ref{tab:lemmas}; the distance gate is \emph{literally} the contrapositive
+of \eqref{eq:obligation}.}
+
+% ---- Lemma / obligation table (WIRED) --------------------------------
+\begin{table*}[t]
+\caption{The soundness lemma chain and the exact obligation the trusted checker
+enforces for each. Error codes are the checker's rejection reasons.}
+\label{tab:lemmas}
+\begin{ruledtabular}
+\begin{tabular}{p{0.06\textwidth} p{0.46\textwidth} p{0.40\textwidth}}
+Lemma & Statement & Checker enforcement (rejection code) \\
+\hline
+D.2     & $\Stab_t$ isotropic, $\rank=n-k$ $\Rightarrow$ $k$ logicals preserved
+        & \textbf{Yes} --- \texttt{is\_isotropic} + \texttt{RANK\_PROFILE\_INVALID} \\
+D.3     & Valid logical frame $\Rightarrow$ symplectic basis of $\Stab_t^\perp/\Stab_t$
+        & \textbf{Yes} --- \texttt{INVALID\_LOGICAL\_FRAME} \\
+D.4/D.5 & Transport witnesses $\Rightarrow$ canonical transport; $A\in\Sp(2k)$
+        & \textbf{Partial} --- \texttt{TRANSPORT\_*}; $A$ checked only if supplied \\
+D.7     & $\Delm\Bspace^{\!\top}=0\wedge\Lam\Bspace^{\!\top}=0\Rightarrow\Bspace\subseteq\ker\Delm\cap\ker\Lam$
+        & \textbf{Yes} --- \texttt{BENIGN\_DETECTED}, \texttt{BENIGN\_LOGICAL} \\
+D.8     & $\Bspace\Rb^{\!\top}=0\wedge\rank\Rb=N-\rank\Bspace\Rightarrow\ker\Rb=\Bspace$
+        & \textbf{Yes} --- \texttt{RB\_INVALID} \\
+D.9     & UNSAT of $(|e|<d\wedge\Delm e=0\wedge\Rb e\neq0)\Rightarrow$ \eqref{eq:obligation}
+        & \textbf{Yes} --- brute force / z3 / \textbf{DRAT} (\texttt{DISTANCE\_COUNTEREXAMPLE}, \texttt{DRAT\_NOT\_VERIFIED}) \\
+D.12    & correction up to $\lfloor(d-1)/2\rfloor$ by min-weight decoding
+        & Not implemented (corollary of Thm.~\ref{thm:soundness}, not a checker step) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{Time-boundary closures}\label{sec:closures}
+\stub{Two closures are independently load-bearing: (i) ideal final readout, else a
+data error just before readout is masked by a measflip (spurious weight-2 logical);
+(ii) a post-readout Pauli cap $\texttt{max\_pauli\_slot}=L-1$, else a post-readout
+logical Pauli is undetected and harmful (spurious weight-1). The checker
+\emph{validates} both declared fields against the schedule
+(\texttt{CLOSURE\_PAULI\_SLOT\_UNSOUND}, \texttt{CLOSURE\_READOUT\_NOT\_IDEAL}),
+so a closure that shrinks the fault model cannot inflate the distance. Scope the
+certified distance as conditional on these closures.}
+
+% =====================================================================
+\section{The proof-carrying pipeline}\label{sec:pipeline}
+% =====================================================================
+
+\begin{figure}[t]
+  \includegraphics[width=\columnwidth]{fig3_pipeline.pdf}
+  \caption{Untrusted-generator / trusted-checker certificate flow. The generator
+  (heuristics, SAT/SMT, Stim, ML, or manual) proposes a schedule and a
+  certificate including the UNSAT proof $\pi_d$; the trusted checker re-derives the
+  spacetime maps from the schedule and re-verifies $\pi_d$. \stub{tighten caption.}}
+  \label{fig:pipeline}
+\end{figure}
+
+\subsection{Untrusted generator, trusted checker}\label{sec:trust}
+\stub{The generator's correctness is irrelevant to soundness. The checker
+re-derives $\Om,\Delm,\Th,\Lam,\Bspace$ from $\mathrm{protocol}+\text{frames}+
+\text{transport}$ and requires exact GF(2) equality with any supplied maps
+(\texttt{DELTA\_/LAMBDA\_NOT\_DERIVED\_FROM\_SCHEDULE}); a bare \texttt{accepted}
+must be read together with \texttt{maps\_verified}.}
+
+\subsection{The bad-fault CNF}\label{sec:cnf}
+\stub{Encode \eqref{eq:obligation} as SAT: $\Delm e=0$ via Tseitin XOR
+chains~\cite{Tseitin1968}; $e\notin\Bspace$ as $\bigvee_j y_j$ with
+$y_j\leftrightarrow(\Rb)_j\!\cdot e$; $|e|\le d-1$ via a Sinz sequential
+at-most-$k$ counter~\cite{Sinz2005}. UNSAT $\Leftrightarrow$ distance $\ge d$.}
+
+\subsection{The DRAT proof artifact $\pi_d$}\label{sec:drat}
+\stub{The (untrusted) generator runs CaDiCaL~\cite{BiereCaDiCaL} to emit a DRAT
+refutation $\pi_d$; the trusted checker re-emits its \emph{own} canonical CNF from
+the re-derived $\Delm,\Rb$ and re-checks $\pi_d$ with
+drat-trim~\cite{WetzlerHeuleHunt2014DRAT}, gating on \texttt{s VERIFIED}. The
+generator's CNF is never trusted, so a proof for a different formula (e.g.\ a
+different claimed distance, hence a different Sinz counter) fails to verify. This
+is what makes ``proof-carrying'' literal rather than aspirational; contrast with
+the in-process-only UNSAT of prior solver-based claims.}
+
+% =====================================================================
+\section{Worked examples}\label{sec:examples}
+% =====================================================================
+
+% ---- Results table (WIRED) -------------------------------------------
+\begin{table*}[t]
+\caption{Certified worked examples. ``naive'' is $\mathrm{dist}(\ker\Delm)$;
+``quotient'' is $\mathrm{dist}(\ker\Delm/\Bspace_{\max})$. The Bacon--Shor row is
+the tightness payoff ($2<3$); the toy row shows $\Th$ is load-bearing (omitting it
+\emph{over}-certifies $1\to2$).}
+\label{tab:results}
+\begin{ruledtabular}
+\begin{tabular}{l c c c c c c l}
+Target & $n$ & $L$ & $N$ faults & detectors & naive & quotient & note \\
+\hline
+$3\times3$ Floquet Bacon--Shor & $9$ & $5$ & $159$ & $16$ & $2$ & $3$
+  & $\Th\equiv0$; $\rank\Bspace_{\mathrm{stab}}{=}40\subsetneq\rank\Bspace_{\max}{=}141$ \\
+$[[4,1,2]]$ $\Th$-toy & $4$ & $5$ & $68$ & $6$ & --- & $1$
+  & $\Th\neq0$; $\Th$-blind distance $=2>1$ (over-certifies) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{Floquetified Bacon--Shor: the tightness payoff}\label{sec:bacon-shor}
+\stub{Describe the $3\times3$ Floquetified Bacon--Shor~\cite{Bacon2006} schedule
+(2 periods, $L=5$, ideal closure). Headline:
+$\mathrm{dist}(\ker\Delm)=2 < \mathrm{dist}(\ker\Delm/\Bspace_{\max})=3=
+\text{detector-logical}$, UNSAT below $3$ by brute force, z3, and DRAT; verifier
+accepts $d=3$. This is the evidence that the quotient \emph{matters}.}
+
+\begin{figure*}[t]
+  \includegraphics[width=0.9\textwidth]{fig1_propagation.pdf}
+  \caption{The two distance witnesses on the $3\times3$ grid: a weight-2 benign
+  gauge pair (in $\Bspace_{\max}$, harmless) versus a weight-3 logical
+  $\bar X$ (the first harmful undetected fault). \stub{tighten caption.}}
+  \label{fig:propagation}
+\end{figure*}
+
+\begin{figure}[t]
+  \includegraphics[width=\columnwidth]{fig2_spectrum.pdf}
+  \caption{Spacetime weight spectrum: undetected faults per weight, split
+  benign vs.\ harmful via $\Lam e$ ($\Bspace_{\max}=\ker\Delm\cap\ker\Lam$, so an
+  undetected $e$ is benign iff $\Lam e=0$). Benign begin at $w{=}2$; the first
+  harmful fault is at $w{=}3$. \stub{tighten caption.}}
+  \label{fig:spectrum}
+\end{figure}
+
+\begin{figure}[t]
+  \includegraphics[width=\columnwidth]{fig4_structure.pdf}
+  \caption{Spy plots of $\Delm$ ($16\times159$) and $\Lam$ ($2\times159$) and the
+  filtration $\GF^{159}\supset\ker\Delm\,(143)\supset\Bspace_{\max}\,(141)$, with
+  quotient dimension $2$. \stub{tighten caption.}}
+  \label{fig:structure}
+\end{figure}
+
+\subsection{A $\Th$-load-bearing $[[4,1,2]]$ example}\label{sec:theta-example}
+\stub{Describe the genuinely time-dependent $[[4,1,2]]$ schedule whose third check
+alternates $Z_1Z_2 \leftrightarrow X_2X_3$ (each measured alone $\Rightarrow$ a
+free record), with $\bar Z$ absorbing $Z_1Z_2$ via transport $\Rightarrow$
+$\Th\neq0$. Witness $e^\star$: a single measflip on the bulk free $Z_1Z_2$
+record, with $\Delm e^\star=0$, $\Lam_{\mathrm{pauli}}e^\star=0$ (looks benign),
+but $\Lam_{\mathrm{total}}e^\star=[0,1]$ (truly harmful via $\Th\Om$). True
+distance $1$; $\Th$-blind distance $2$ $\Rightarrow$ dropping $\Th$
+over-certifies. The verifier accepts $d=1$ and rejects $d=2$
+(\texttt{DISTANCE\_COUNTEREXAMPLE}). This closes the ``Floquetified static code in
+disguise'' objection (R6).}
+
+% =====================================================================
+\section{Related work and novelty}\label{sec:related}
+% =====================================================================
+\stub{One paragraph leading with the integration delta, then the attribution
+boundary. Use Table~\ref{tab:comparison}. Pre-empt the four reviewer objections:
+(R2) ``just Lean-QEC for Floquet'' --- foreground the $S^\perp/S\to\ker\Delm/\Bspace$
+lift, $\Th$, and closures; (R3) ``just Blackwell--Haah'' --- we certify, not
+redefine; (R4) circularity --- the $\Bspace_{\max}$ tautology is offset by the
+$\Lam$/$\Th$ derivation and the UNSAT; (R5) ``by construction already covers it''
+--- algebraic certificate vs.\ ZX rewrite~\cite{Rodatz2026FTbyConstruction}.
+Place the machine-checked-QEC family (Lean-QEC~\cite{LeanQEC2026},
+Veri-QEC~\cite{VeriQEC2025}, VOQC~\cite{VOQC2021}) as the static-code lineage we
+extend.}
+
+% ---- Comparison table (WIRED) ----------------------------------------
+\begin{table*}[t]
+\caption{Positioning against the closest prior art. ``Spacetime/dynamical'' = the
+certified object is a dynamical schedule rather than a single-time stabilizer
+group; ``$\Th$'' = the record-dependent logical term is modeled; ``closures'' =
+time-boundary closures are validated.}
+\label{tab:comparison}
+\begin{ruledtabular}
+\begin{tabular}{l p{0.27\textwidth} p{0.20\textwidth} c c c}
+Framework & Certified object & Proof artifact & Spacetime/dyn. & $\Th$ & closures \\
+\hline
+\textbf{This work}
+  & spacetime quotient $\ker\Delm/\Bspace$
+  & DRAT UNSAT (re-checked)
+  & Yes & Yes & Yes \\
+Lean-QEC~\cite{LeanQEC2026}
+  & static $S^\perp/S$ distance
+  & Lean + SAT
+  & No & --- & --- \\
+Veri-QEC~\cite{VeriQEC2025}
+  & QEC programs / conditions
+  & symbolic / formal
+  & No & No & No \\
+Blackwell--Haah~\cite{BlackwellHaah2025}
+  & Floquet distance (defines it)
+  & none (analysis)
+  & Yes & implicit & analysis \\
+FT-by-Construction~\cite{Rodatz2026FTbyConstruction}
+  & FT circuits via ZX rewrites
+  & derivational (by constr.)
+  & Yes & --- & --- \\
+Stim / DEM~\cite{Gidney2021Stim,Derks2025DEM}
+  & detector error model
+  & none (untrusted gen.)
+  & Yes & No & No \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+% =====================================================================
+\section{Scope, limitations, and future work}\label{sec:scope}
+% =====================================================================
+\stub{Scope statement: distance is certified \emph{conditional on} the finite
+Pauli spacetime fault model and ideal time-boundary closures (pre-empts the
+``arbitrary CPTP / threshold?'' objection). Limitations: $\Bspace_{\max}$
+tautology; period action $A$ and bounded-inference witnesses $\eta_t$ not yet
+checked for Bacon--Shor; no decoder corollary realized; not scaled. Future work:
+CEGIS-style synthesis; weighted fault model; Lean back-end; completeness vs.\
+Blackwell--Haah $\Bspace_{\mathrm{BH}}$; Stim as an audited generator;
+PyMatching~\cite{HiggottGidney2023} only for empirical logical-error-rate plots
+(orthogonal to certification).}
+
+% =====================================================================
+\section*{Data and code availability}\label{sec:data}
+% =====================================================================
+\stub{All maps, certificates, proofs, and figures are reproducible from the
+artifact repository: \texttt{bacon\_shor\_floquet.py},
+\texttt{theta\_toy\_floquet.py}, \texttt{drat\_artifact.py},
+\texttt{proof\_carrying\_floquet\_full\_pipeline.py}, with committed records under
+\texttt{test\_results/} and figures regenerated by \texttt{figures/make\_figures.py}.
+A single command \texttt{python run\_all.py} regenerates every artifact and acts
+as CI.}
+
+\begin{acknowledgments}
+\stub{Acknowledgments.}
+\end{acknowledgments}
+
+\bibliography{refs}
+
+\end{document}
