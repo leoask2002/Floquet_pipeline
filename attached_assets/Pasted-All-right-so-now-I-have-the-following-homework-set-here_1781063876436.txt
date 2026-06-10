@@ -1,0 +1,5653 @@
+All right, so now I have the following homework set here, on which I need some solutions. I only therefore to provide detailed, fully accurate, and explained solutions that would be compact in the sense that there is no more detail than needed, but will include all the details necessary to make it fully mathematically correct and rigorous. Provide solutions for every single answer and every single question of this set in a way that will be perfect, so that I know what to compare with my exact solutions. Give me back the LaTeX code that I can copy and paste in Overleaf and the compiled PDF.
+
+I’m extracting and reading the full problem set now, then I’ll solve each problem carefully and package the finished work as copyable LaTeX plus a compiled PDF.
+
+I’m checking each step for the right level of rigor before formatting, especially the last part of Problem 1 and the counting in Problem 2.
+
+Thought for 38m 1s
+
+I prepared the full LaTeX source and the compiled PDF for the uploaded homework set .
+
+LaTeX source: phys430_ps1_solutions.tex
+
+Compiled PDF: phys430_ps1_solutions.pdf
+
+I also flagged one genuine ambiguity in the sheet: in Problem 1, the projector-rank question literally states cross-commutation only between pairs 1 and 2, so the sharp bound is 4 under the text as written; the PDF includes a brief remark explaining that the bound would become 8 under the stronger all-pairs-commute reading.
+
+2025-26-Phys430-ps2.pdf
+PDF
+All right, now continue ahead and provide a fully picture-perfect solutions set with LaTeX code and compiled PDF that make sure that all the mathematical rigor, the necessary detail, and the explanations are in place. Ideally, do not overextend them, but make sure that the fully mathematical rigor is preserved all along the way, while at the same time, you remain close to the content of the course and you don't go overly outside of it.
+
+I’ll prepare a polished, Overleaf-ready PS2 solution set by first checking the problem statements and algebra/combinatorics carefully, then writing compact but rigorous LaTeX, compiling it, and sanity-checking the PDF.
+
+I’ve now fixed the main technical setup: Problem 1 will use the CSS vector-space formulation, encoding “supported on A” as a subspace F
+A
+	​
+
+⊆F
+2
+n
+	​
+
+ and proving the cleaning statement via a short dimension identity. For Problem 2, I’m also making the Steane-code qubit ordering explicit by adopting the standard Hamming parity-check convention.
+
+I’ve also pinned down the Steane-noise analysis: under that convention, the only syndrome degeneracy is between the correlated error pair and one single-qubit error, so the recovery can be stated cleanly by maximum likelihood.
+
+Thought for 20m 58s
+
+Prepared the full PS2 solution set for the uploaded homework sheet , including the optional discussion in Problem 2 and the state-fidelity vs. entanglement-fidelity distinction.
+
+LaTeX source: phys430_ps2_solutions.tex
+
+Compiled PDF: phys430_ps2_solutions.pdf
+
+2025-26-Phys430-ps3.pdf
+PDF
+Alright, now here is the next sheet that you have to provide picture-perfect solutions and everything else needed to make sure that their presentation looks perfectly clear, rigorous, and correct
+
+I’m opening the new sheet and following the same workflow as before: extract the problems, solve them carefully in a compact but fully rigorous style, then package everything as polished LaTeX with a compiled PDF.
+
+I’m verifying the exact problem statements directly from the PDF before drafting, and if any wording turns out to be ambiguous, I’ll address that explicitly in the writeup.
+
+I’ve now parsed the three problems: the first centers on stabilizer measurement probabilities, the second on a cleaning-lemma/transversal-commutator no-go, and the third on a dephased mixture of T and ZT.
+
+Thought for 41m 6s
+
+Done.
+
+LaTeX source: phys430_ps3_solutions.tex
+
+Compiled PDF: phys430_ps3_solutions.pdf
+
+I’ll prepare this as an early project proposal, not a final report, with a tentative focus on combinatorial optimization for fault-tolerant circuit design. It will map course-relevant literature directions, include references, and provide Overleaf-ready LaTeX plus a compiled PDF.
+
+The strongest candidate branches are detector-error-model design, flag/flag-sharing extraction, qLDPC syndrome-extraction compilation, lattice-surgery routing, and Floquet/spacetime-distance formulations.
+
+Thought for 12m 6s
+
+Done — I prepared a 4-page, single-column, 11pt proposal-style report with LaTeX source and compiled PDF. It frames the project around combinatorial optimization for fault-tolerant syndrome extraction and logical-measurement circuit design, while leaving room to choose the final direction later.
+
+The report is built around current literature on detector error models, automated SAT-based circuit synthesis, syndrome-extraction optimization, qLDPC surgery, surface-code scheduling, and Floquet-code distance. The central framing uses detector error models because recent work explicitly treats them as a way to capture fault tolerance at the circuit level and apply it to syndrome-extraction circuits, measurement schedules, and fault-tolerant procedures. It also includes newer 2025-2026 directions such as SAT-based CSS state-preparation synthesis, SMT/qLDPC syndrome-extraction compilation, left-right syndrome-extraction circuits, qLDPC surgery, and Floquet spacetime distance.
+
+LaTeX source: phys430_project_proposal.tex
+
+Compiled PDF: phys430_project_proposal.pdf
+
+A note: some older uploaded homework files from previous turns have expired on the system side, but I did not need them for this proposal because the course/project instructions were included directly in your message.
+
+I’ll now focus the project into a final-style four-page report on Floquet/dynamical codes for fault-tolerant circuit design, integrating course themes, combinatorial optimization, and current references.
+
+I’ve narrowed the backbone to spacetime distance plus detector error models, with dynamic honeycomb, hyperbolic/Floquet variants, and syndrome-extraction optimization as supporting examples.
+
+Thought for 11m 21s
+
+Done — I made the revised report exactly four pages, single-column, centered on Floquet/dynamical-code fault-tolerant circuit design and integrated the relevant literature around honeycomb/Floquet codes, detector error models, dynamical-code distance, and automated syndrome-extraction optimization. The framing now chooses the Floquet direction clearly rather than presenting it as only one option.
+
+LaTeX source: phys430_floquet_project_report.tex
+
+Compiled PDF: phys430_floquet_project_report.pdf
+
+I verified that the PDF compiles cleanly to 4 pages. Some older uploaded homework files are no longer accessible in this session, but they were not needed for this report because the project instructions were included in your message.
+
+2025-26-Phys430-ps4.pdf
+PDF
+All right, so now here is the next homework set for which I want you to provide picture-perfect solutions, where they are fully mathematically correct, fully mathematically rigorous, physically outstanding, and zero errors, loops, or possible omissions at any place. You should, of course, check and validate everything once you solve it, meaning that once you provide a solution, you should also validate it yourself and provide some validation sequence, so you check that everything is correct. You should use terms that are used in the literature and that are standard, and you should not over-expand, meaning that you should make them in appropriate length and complexity. Again, nothing should be omitted and it should be picture-perfect solutions.
+
+I’ll extract the PS4 statement precisely, solve each part rigorously but compactly, then compile an Overleaf-ready PDF with a concise validation section checking the derivations and consistency.
+
+Thought for 19m 48s
+
+Done — I prepared the full PS4 solution package with rigorous derivations, compact explanations, correction tables, polynomial-method verification, and a validation section.
+
+LaTeX source: phys430_ps4_solutions.tex
+
+Compiled PDF: phys430_ps4_solutions.pdf
+
+I also rendered and checked the compiled PDF; it compiles cleanly to 4 pages with no visible layout issues.
+
+All right, now automating the synthesis of fault-tolerant flocoin materials and trying to identify the different measures that would be relevant for particular scenarios with respect to flocoin methods would be great and a topic that would be of interest. Therefore, I want to break down all the different topics that are relevant to that, what is the state of the art in that direction, and what would be possible directions of improvement, as well as possible topics, or let's say checkpoints and milestones that could be achieved so that such a topic work is done.
+Great, now with all this in mind, go ahead and make the next category analysis for Category C. Break it down completely, keep in mind the final product that we need, everything that you have analyzed so far, and go ahead and make it a rigorous and detailed Category C breakdown.
+Perfect, now go ahead and create the next category that you just mentioned, the formal soundness theorem, the proof, and whatever else is necessary to continue the next category development, one step closer to the final comprehensive result.
+
+I’ll now build Category D as the manuscript’s proof core: formal theorem statements, exact assumptions, proof structure, decoder corollary, and theorem limitations.
+
+I’ll make the acceptance theorem model-relative, so the proof certifies finite Pauli spacetime fault models only. I’ll also separate main conclusions from corollaries like weighted faults and SAT certificates.
+
+Thought for 5m 53s
+Category D — Formal Soundness Theorem and Proof Core
+
+Category C defined the certificate object
+
+FloquetCert
+S
+	​
+
+=(n,T,k,S
+t
+	​
+
+,M
+t
+	​
+
+,L
+t
+	​
+
+,Γ,A,w,η
+t
+	​
+
+,D,Δ,Λ,F,B,R
+B
+	​
+
+,d,π
+d
+	​
+
+).
+
+Category D proves what that certificate means. This is the manuscript’s central theorem layer.
+
+The goal is to prove:
+
+Verify(S,FloquetCert
+S
+	​
+
+)=ACCEPT⟹S is soundly certified as a finite Floquet fault-tolerant protocol of distance at least d.
+	​
+
+
+The proof is conditional on the specified finite Pauli fault model. It does not claim arbitrary CPTP noise, asymptotic threshold, or efficient universal synthesis. It proves finite, exact, model-relative fault-distance certification.
+
+The literature basis is the following. Floquet codes are measurement-defined protocols rather than fixed stabilizer subspaces; Hastings–Haah introduced dynamically generated logical qubits by periodic Pauli measurements, and Fu–Gottesman formalized the idea that dynamical-code distance depends on syndrome accessibility through the measurement sequence. Blackwell–Haah define the distance of bounded-inference Floquet codes as the minimal weight of an undetectable non-benign spacetime Pauli error, with benign errors forming a binary subspace that generalizes stabilizers. Detector error models provide the circuit-level language for fault-to-detector and fault-to-logical maps, while the computational hardness of decoding and distance problems motivates solver-generated certificates rather than universal efficient synthesis promises.
+
+D.0. What Category D proves
+
+Category D proves four things.
+
+First, it proves that the accepted certificate preserves logical information:
+
+dim(S
+t
+	​
+
+)=n−kfor all t,
+
+and the logical quotient
+
+S
+t
+⊥
+	​
+
+/S
+t
+	​
+
+
+is transported consistently through the measurement layers.
+
+Second, it proves that one period implements the certified logical action
+
+A∈Sp(2k,F
+2
+	​
+
+).
+
+Third, it proves that the certificate’s distance condition
+
+kerΔ∩W
+<d
+	​
+
+⊆B
+
+really excludes all low-weight undetected non-benign spacetime faults.
+
+Fourth, it proves the standard correction corollary: any fault pattern of weight at most
+
+⌊
+2
+d−1
+	​
+
+⌋
+
+is correctable by a minimum-weight syndrome decoder, in the abstract finite Pauli fault model.
+
+D.1. Semantic assumptions
+
+A soundness theorem must explicitly separate what is proved by the checker from what is assumed about the model.
+
+Assumption D.1 — Binary Pauli semantics
+
+The physical Pauli operators are represented modulo phase by
+
+V
+n
+	​
+
+=F
+2
+2n
+	​
+
+,
+
+with symplectic form
+
+λ(p,q)=pJ
+n
+	​
+
+q
+⊤
+.
+
+A row-span matrix X represents the subspace
+
+⟨X⟩⊆V
+n
+	​
+
+.
+
+A stabilizer subspace is an isotropic subspace
+
+S⊆S
+⊥
+.
+
+This is the standard binary stabilizer setting.
+
+Assumption D.2 — Measurement-layer semantics
+
+Each measurement layer M
+t
+	​
+
+ is interpreted as simultaneous measurement of a commuting Pauli subspace
+
+⟨M
+t
+	​
+
+⟩⊆V
+n
+	​
+
+,⟨M
+t
+	​
+
+⟩⊆⟨M
+t
+	​
+
+⟩
+⊥
+.
+
+Given an instantaneous stabilizer subspace S
+t
+	​
+
+, the post-measurement stabilizer subspace is
+
+S
+t+1
+	​
+
+=(S
+t
+	​
+
+∩M
+t
+⊥
+	​
+
+)+M
+t
+	​
+
+.
+	​
+
+
+This is the ideal Pauli-measurement update rule modulo measurement signs.
+
+Assumption D.3 — Finite Pauli fault model
+
+The certificate is relative to a finite set of elementary spacetime Pauli fault mechanisms
+
+F={f
+1
+	​
+
+,…,f
+N
+	​
+
+}.
+
+A fault pattern is
+
+e∈F
+2
+N
+	​
+
+.
+
+The weight is initially the Hamming weight
+
+∣e∣=#{i:e
+i
+	​
+
+=1}.
+
+A weighted version is possible, but the manuscript should first state and prove everything for Hamming weight.
+
+Assumption D.4 — Detector and logical maps are semantically correct
+
+The detector map
+
+Δ:F
+2
+N
+	​
+
+→F
+2
+m
+	​
+
+
+is assumed, after verification, to equal the true map from elementary fault patterns to detector flips.
+
+The logical map
+
+Λ:F
+2
+N
+	​
+
+→F
+2
+2k
+	​
+
+
+is assumed, after verification, to equal the true map from elementary fault patterns to induced logical Pauli actions in the certified logical frame.
+
+In an implementation, these maps can be generated by an untrusted tool, but the checker must either recompute them or verify proof objects for them. The soundness theorem assumes that the checker has accepted them only if they are correct.
+
+Assumption D.5 — Benign-subspace soundness
+
+The certified benign subspace is
+
+B=⟨B⟩⊆F
+2
+N
+	​
+
+.
+
+For soundness, the required condition is
+
+B⊆kerΔ∩kerΛ.
+	​
+
+
+Thus every certified benign fault pattern is both detector-invisible and logically harmless.
+
+If B is the full Blackwell–Haah benign subspace, then the quotient
+
+kerΔ/B
+
+matches the intrinsic Floquet-distance quotient. But the soundness theorem does not require full completeness of B. It only requires that every element declared benign is actually harmless.
+
+Assumption D.6 — Trusted proof of UNSAT
+
+The distance proof artifact π
+d
+	​
+
+ is assumed to be checked by a trusted proof checker or SAT/SMT proof verifier.
+
+The checked statement is unsatisfiability of
+
+∃e∈F
+2
+N
+	​
+
+:∣e∣<d,Δe=0,R
+B
+	​
+
+e
+
+=0.
+
+Since
+
+R
+B
+	​
+
+e=0⟺e∈B,
+
+this is exactly the statement
+
+kerΔ∩W
+<d
+	​
+
+⊆B.
+D.2. Verified certificate
+
+We now define the precise predicate used in the theorem.
+
+Definition D.1 — Valid Floquet certificate
+
+A certificate
+
+FloquetCert
+S
+	​
+
+
+is valid if the verifier checks all of the following.
+
+Protocol obligations
+S
+t
+	​
+
+J
+n
+	​
+
+S
+t
+⊤
+	​
+
+=0,
+M
+t
+	​
+
+J
+n
+	​
+
+M
+t
+⊤
+	​
+
+=0,
+⟨S
+t+1
+	​
+
+⟩=(⟨S
+t
+	​
+
+⟩∩⟨M
+t
+	​
+
+⟩
+⊥
+)+⟨M
+t
+	​
+
+⟩,
+rank(S
+t
+	​
+
+)=n−k∀t,
+
+and, in the closed periodic case,
+
+⟨S
+T
+	​
+
+⟩=⟨S
+0
+	​
+
+⟩.
+Logical-frame obligations
+L
+t
+	​
+
+J
+n
+	​
+
+S
+t
+⊤
+	​
+
+=0,
+rank(
+S
+t
+	​
+
+L
+t
+	​
+
+	​
+
+)=n+k,
+L
+t
+	​
+
+J
+n
+	​
+
+L
+t
+⊤
+	​
+
+=J
+k
+	​
+
+,
+
+and the layer transport witnesses C
+t
+	​
+
+,Q
+t
+	​
+
+ satisfy
+
+(L
+t
+	​
+
++C
+t
+	​
+
+S
+t
+	​
+
+)J
+n
+	​
+
+M
+t
+⊤
+	​
+
+=0,
+L
+t+1
+	​
+
++L
+t
+	​
+
++C
+t
+	​
+
+S
+t
+	​
+
++Q
+t
+	​
+
+S
+t+1
+	​
+
+=0.
+
+The period action satisfies
+
+AJ
+k
+	​
+
+A
+⊤
+=J
+k
+	​
+
+,
+
+and there exists P such that
+
+L
+T
+	​
+
+=AL
+0
+	​
+
++PS
+0
+	​
+
+.
+Bounded-inference obligations
+
+For every t, the certificate provides inference witnesses showing
+
+S
+t
+	​
+
+⊆I
+t
+	​
+
+(w),
+
+meaning that every instantaneous stabilizer is inferable from measurement outcomes in a window of length w.
+
+Fault-map obligations
+
+The detector and logical maps are correct for the specified elementary fault model:
+
+Δ:F
+2
+N
+	​
+
+→F
+2
+m
+	​
+
+,
+Λ:F
+2
+N
+	​
+
+→F
+2
+2k
+	​
+
+.
+Benign-subspace obligations
+ΔB
+⊤
+=0,
+ΛB
+⊤
+=0.
+
+Thus
+
+B⊆kerΔ∩kerΛ.
+Benign parity-check obligations
+BR
+B
+⊤
+	​
+
+=0,
+rank(R
+B
+	​
+
+)=N−rank(B).
+
+Thus
+
+kerR
+B
+	​
+
+=B.
+Distance obligation
+
+The formula
+
+∃e:∣e∣<d,Δe=0,R
+B
+	​
+
+e
+
+=0
+
+is certified UNSAT.
+
+D.3. Lemma: protocol validity and logical-qubit preservation
+Lemma D.2 — Valid protocol obligations preserve k logical qubits
+
+If the protocol obligations in Definition D.1 hold, then each instantaneous stabilizer subspace
+
+S
+t
+	​
+
+=⟨S
+t
+	​
+
+⟩
+
+is isotropic and encodes exactly
+
+k=n−dimS
+t
+	​
+
+
+logical qubits. Moreover,
+
+k
+
+is independent of time.
+
+Proof
+
+The condition
+
+S
+t
+	​
+
+J
+n
+	​
+
+S
+t
+⊤
+	​
+
+=0
+
+implies
+
+S
+t
+	​
+
+⊆S
+t
+⊥
+	​
+
+.
+
+Thus each S
+t
+	​
+
+ is an isotropic stabilizer subspace.
+
+The verifier also checks
+
+rank(S
+t
+	​
+
+)=n−k.
+
+Therefore
+
+dimS
+t
+	​
+
+=n−k.
+
+The corresponding logical Pauli quotient is
+
+S
+t
+⊥
+	​
+
+/S
+t
+	​
+
+.
+
+Its dimension is
+
+dim(S
+t
+⊥
+	​
+
+/S
+t
+	​
+
+)=(2n−dimS
+t
+	​
+
+)−dimS
+t
+	​
+
+=2n−2(n−k)=2k.
+
+Thus S
+t
+	​
+
+ encodes k logical qubits at every t. Since the same k is verified for every t, the number of logical qubits is preserved.
+
+■
+D.4. Lemma: logical-frame validity
+Lemma D.3 — Valid logical-frame obligations give a basis of S
+t
+⊥
+	​
+
+/S
+t
+	​
+
+
+Assume the logical-frame obligations hold at time t. Then the rows of
+
+L
+t
+	​
+
+
+define a symplectic basis of the logical Pauli quotient
+
+S
+t
+⊥
+	​
+
+/S
+t
+	​
+
+.
+Proof
+
+The condition
+
+L
+t
+	​
+
+J
+n
+	​
+
+S
+t
+⊤
+	​
+
+=0
+
+says
+
+⟨L
+t
+	​
+
+⟩⊆S
+t
+⊥
+	​
+
+.
+
+Thus every row of L
+t
+	​
+
+ defines a class in
+
+S
+t
+⊥
+	​
+
+/S
+t
+	​
+
+.
+
+The rank condition
+
+rank(
+S
+t
+	​
+
+L
+t
+	​
+
+	​
+
+)=n+k
+
+says that the 2k rows of L
+t
+	​
+
+ are independent modulo S
+t
+	​
+
+, because
+
+rank(S
+t
+	​
+
+)=n−k.
+
+Hence the rows of L
+t
+	​
+
+ define 2k independent classes in the 2k-dimensional quotient
+
+S
+t
+⊥
+	​
+
+/S
+t
+	​
+
+.
+
+Therefore they form a basis.
+
+Finally,
+
+L
+t
+	​
+
+J
+n
+	​
+
+L
+t
+⊤
+	​
+
+=J
+k
+	​
+
+
+says that this basis has the canonical symplectic commutation relations. Hence it is a logical Pauli frame.
+
+■
+D.5. Lemma: layer transport soundness
+
+The key point is to show that the transport witnesses C
+t
+	​
+
+,Q
+t
+	​
+
+ really implement the canonical logical transport map from Category B.
+
+Lemma D.4 — Transport witnesses certify logical transport
+
+Assume the protocol obligations and logical-frame obligations hold at time t. Suppose the certificate contains matrices C
+t
+	​
+
+,Q
+t
+	​
+
+ satisfying
+
+(L
+t
+	​
+
++C
+t
+	​
+
+S
+t
+	​
+
+)J
+n
+	​
+
+M
+t
+⊤
+	​
+
+=0
+
+and
+
+L
+t+1
+	​
+
++L
+t
+	​
+
++C
+t
+	​
+
+S
+t
+	​
+
++Q
+t
+	​
+
+S
+t+1
+	​
+
+=0.
+
+Then
+
+L
+t+1
+	​
+
+
+represents the image of L
+t
+	​
+
+ under the canonical measurement-induced map
+
+Φ
+S
+t
+	​
+
+,M
+t
+	​
+
+	​
+
+:S
+t
+⊥
+	​
+
+/S
+t
+	​
+
+→S
+t+1
+⊥
+	​
+
+/S
+t+1
+	​
+
+.
+Proof
+
+Let ℓ be a row of L
+t
+	​
+
+. The corresponding row of C
+t
+	​
+
+S
+t
+	​
+
+ is some element
+
+s∈S
+t
+	​
+
+.
+
+The first equation says that
+
+ℓ+s∈M
+t
+⊥
+	​
+
+.
+
+By the definition of the canonical transport map,
+
+Φ
+S
+t
+	​
+
+,M
+t
+	​
+
+	​
+
+([ℓ]
+S
+t
+	​
+
+	​
+
+)=[ℓ+s]
+S
+t+1
+	​
+
+	​
+
+.
+
+The second equation says that the corresponding row ℓ
+′
+ of L
+t+1
+	​
+
+ satisfies
+
+ℓ
+′
+=ℓ+s+q
+
+for some
+
+q∈S
+t+1
+	​
+
+.
+
+Therefore
+
+[ℓ
+′
+]
+S
+t+1
+	​
+
+	​
+
+=[ℓ+s]
+S
+t+1
+	​
+
+	​
+
+.
+
+Thus ℓ
+′
+ represents exactly the transported logical class.
+
+Applying this row by row proves the claim for the whole logical frame.
+
+■
+D.6. Lemma: period logical action soundness
+Lemma D.5 — Valid period-action obligations certify the logical Clifford action
+
+Assume the protocol is closed periodic:
+
+S
+T
+	​
+
+=S
+0
+	​
+
+.
+
+If the logical-frame transport obligations hold for all t, and if the period-action obligation
+
+L
+T
+	​
+
+=AL
+0
+	​
+
++PS
+0
+	​
+
+
+holds with
+
+AJ
+k
+	​
+
+A
+⊤
+=J
+k
+	​
+
+,
+
+then one period of the protocol induces the logical symplectic action
+
+A∈Sp(2k,F
+2
+	​
+
+).
+Proof
+
+By Lemma D.4, each layer maps the logical frame according to the canonical transport map
+
+Φ
+S
+t
+	​
+
+,M
+t
+	​
+
+	​
+
+.
+
+Composing over one period gives
+
+Φ
+S
+	​
+
+=Φ
+S
+T−1
+	​
+
+,M
+T−1
+	​
+
+	​
+
+∘⋯∘Φ
+S
+0
+	​
+
+,M
+0
+	​
+
+	​
+
+.
+
+Since
+
+S
+T
+	​
+
+=S
+0
+	​
+
+,
+
+this is an automorphism of
+
+S
+0
+⊥
+	​
+
+/S
+0
+	​
+
+.
+
+The equality
+
+L
+T
+	​
+
+=AL
+0
+	​
+
++PS
+0
+	​
+
+
+says precisely that, in the initial logical basis L
+0
+	​
+
+, the period map is represented by A.
+
+The condition
+
+AJ
+k
+	​
+
+A
+⊤
+=J
+k
+	​
+
+
+says that A preserves the logical symplectic form. Therefore
+
+A∈Sp(2k,F
+2
+	​
+
+).
+
+Thus one period implements the certified logical Clifford action A at the logical Pauli level.
+
+■
+D.7. Lemma: bounded-inference soundness
+
+Bounded inference is not mathematically needed to prove the finite detector-distance implication once Δ,Λ,B are already trusted. However, it is needed to connect the certificate to Floquet-code semantics and to the Blackwell–Haah bounded-inference setting.
+
+Lemma D.6 — Bounded-inference obligations certify syndrome accessibility
+
+If the bounded-inference obligations hold with window w, then every instantaneous stabilizer generator in S
+t
+	​
+
+ has an eigenvalue inferable from measurement outcomes in the interval
+
+[t−w,t].
+Proof
+
+The bounded-inference witness η
+t
+	​
+
+ assigns to every generator row s
+j
+	​
+
+(t) of S
+t
+	​
+
+ a measurement-record parity supported in
+
+[t−w,t].
+
+The checker verifies, using the signed-stabilizer update or an equivalent certified inference map, that this parity equals the ideal eigenvalue of s
+j
+	​
+
+(t).
+
+Therefore every generator of S
+t
+	​
+
+ is inferable from measurement data in the stated bounded window.
+
+Since every element of S
+t
+	​
+
+ is a binary linear combination of the generators, every stabilizer in S
+t
+	​
+
+ is also inferable from the corresponding linear combination of the witnessed parities.
+
+■
+D.8. Lemma: benign-subspace soundness
+Lemma D.7 — Valid benign obligations imply benign faults are harmless
+
+If
+
+ΔB
+⊤
+=0
+
+and
+
+ΛB
+⊤
+=0,
+
+then every
+
+b∈B=⟨B⟩
+
+is detector-invisible and logically harmless:
+
+Δb=0,Λb=0.
+Proof
+
+Every element b∈B can be written as
+
+b=αB
+
+for some binary row vector α. Equivalently, in column-vector convention,
+
+b
+⊤
+=B
+⊤
+α
+⊤
+.
+
+Then
+
+Δb
+⊤
+=ΔB
+⊤
+α
+⊤
+=0.
+
+Similarly,
+
+Λb
+⊤
+=ΛB
+⊤
+α
+⊤
+=0.
+
+Thus
+
+b∈kerΔ∩kerΛ.
+■
+D.9. Lemma: parity-check soundness for the benign subspace
+Lemma D.8 — Valid R
+B
+	​
+
+ obligations imply kerR
+B
+	​
+
+=B
+
+Let
+
+B=⟨B⟩⊆F
+2
+N
+	​
+
+.
+
+If
+
+BR
+B
+⊤
+	​
+
+=0
+
+and
+
+rank(R
+B
+	​
+
+)=N−rank(B),
+
+then
+
+kerR
+B
+	​
+
+=B.
+	​
+
+Proof
+
+The equation
+
+BR
+B
+⊤
+	​
+
+=0
+
+says every row of B lies in
+
+kerR
+B
+	​
+
+.
+
+Therefore
+
+B⊆kerR
+B
+	​
+
+.
+
+Next,
+
+dimkerR
+B
+	​
+
+=N−rank(R
+B
+	​
+
+)=N−(N−rank(B))=rank(B)=dimB.
+
+Since B⊆kerR
+B
+	​
+
+ and the two subspaces have equal dimension,
+
+kerR
+B
+	​
+
+=B.
+■
+D.10. Lemma: UNSAT distance certificate implies quotient inclusion
+Lemma D.9 — UNSAT bad-fault formula proves distance inclusion
+
+Assume
+
+kerR
+B
+	​
+
+=B.
+
+If the formula
+
+∃e∈F
+2
+N
+	​
+
+:∣e∣<d,Δe=0,R
+B
+	​
+
+e
+
+=0
+
+is unsatisfiable, then
+
+kerΔ∩W
+<d
+	​
+
+⊆B.
+	​
+
+Proof
+
+Let
+
+e∈kerΔ∩W
+<d
+	​
+
+.
+
+Then
+
+Δe=0
+
+and
+
+∣e∣<d.
+
+Suppose, for contradiction, that
+
+e∈
+/
+B.
+
+Since
+
+kerR
+B
+	​
+
+=B,
+
+we have
+
+R
+B
+	​
+
+e
+
+=0.
+
+Therefore e satisfies
+
+∣e∣<d,Δe=0,R
+B
+	​
+
+e
+
+=0.
+
+This is a satisfying assignment to the bad-fault formula, contradicting UNSAT.
+
+Hence
+
+e∈B.
+
+So
+
+kerΔ∩W
+<d
+	​
+
+⊆B.
+■
+D.11. Main theorem: certificate soundness
+
+This is the central theorem of the manuscript.
+
+Theorem D.10 — Soundness of proof-carrying Floquet certification
+
+Let
+
+S=(M
+0
+	​
+
+,…,M
+T−1
+	​
+
+)
+
+be a period-T Pauli-measurement schedule on n qubits, and let
+
+FloquetCert
+S
+	​
+
+
+be a valid certificate in the sense of Definition D.1.
+
+Then the following statements hold.
+
+The protocol preserves
+
+k
+
+logical qubits throughout the period.
+
+One period induces the certified logical Clifford action
+
+A∈Sp(2k,F
+2
+	​
+
+).
+
+Every fault pattern e∈F
+2
+N
+	​
+
+ with
+
+∣e∣<d
+
+and
+
+Δe=0
+
+is benign:
+
+e∈B.
+
+Every such fault pattern is logically harmless:
+
+Λe=0.
+
+Therefore the certified detector/Floquet fault distance satisfies
+
+d
+cert
+	​
+
+≥d,
+
+where
+
+d
+cert
+	​
+
+=min{∣e∣:Δe=0, e∈
+/
+B}.
+
+The detector-level logical fault distance satisfies
+
+d
+det
+	​
+
+≥d,
+
+where
+
+d
+det
+	​
+
+=min{∣e∣:Δe=0, Λe
+
+=0}.
+Proof
+
+By Lemma D.2, the protocol obligations imply that each S
+t
+	​
+
+ is an isotropic stabilizer subspace of rank n−k. Hence each S
+t
+	​
+
+ defines a k-logical-qubit stabilizer subspace, and k is preserved through the protocol. This proves statement 1.
+
+By Lemma D.3, each L
+t
+	​
+
+ is a symplectic basis of the logical Pauli quotient
+
+S
+t
+⊥
+	​
+
+/S
+t
+	​
+
+.
+
+By Lemma D.4, the transport witnesses certify that L
+t+1
+	​
+
+ is the image of L
+t
+	​
+
+ under the canonical measurement-induced logical transport map. By Lemma D.5, the period-action obligation therefore certifies that one period acts on the logical Pauli space by
+
+A∈Sp(2k,F
+2
+	​
+
+).
+
+This proves statement 2.
+
+By Lemma D.8, the parity-check matrix R
+B
+	​
+
+ satisfies
+
+kerR
+B
+	​
+
+=B.
+
+By Lemma D.9, the UNSAT distance certificate implies
+
+kerΔ∩W
+<d
+	​
+
+⊆B.
+
+Therefore, if
+
+∣e∣<d
+
+and
+
+Δe=0,
+
+then
+
+e∈B.
+
+This proves statement 3.
+
+By Lemma D.7,
+
+B⊆kerΛ.
+
+Thus
+
+e∈B⟹Λe=0.
+
+So every undetected fault of weight less than d is logically harmless. This proves statement 4.
+
+Statement 5 follows directly from statement 3 and the definition
+
+d
+cert
+	​
+
+=min{∣e∣:Δe=0, e∈
+/
+B}.
+
+There is no such e with ∣e∣<d, so
+
+d
+cert
+	​
+
+≥d.
+
+For statement 6, suppose for contradiction that
+
+d
+det
+	​
+
+<d.
+
+Then there exists e such that
+
+∣e∣<d,Δe=0,Λe
+
+=0.
+
+By statement 3,
+
+e∈B.
+
+By statement 4,
+
+Λe=0,
+
+contradiction. Hence
+
+d
+det
+	​
+
+≥d.
+■
+D.12. Decoder corollary
+
+The soundness theorem gives a distance lower bound. The next result is the correction guarantee.
+
+Definition D.11 — Minimum-weight syndrome decoder in the fault space
+
+A minimum-weight syndrome decoder is a map
+
+Dec:F
+2
+m
+	​
+
+→F
+2
+N
+	​
+
+
+such that, for every detector syndrome σ, the output
+
+r=Dec(σ)
+
+satisfies
+
+Δr=σ
+
+and has minimum Hamming weight among all r
+′
+ with
+
+Δr
+′
+=σ.
+
+The decoder is understood as returning a Pauli-frame correction or logical-frame update associated with the estimated fault pattern r. The theorem is an abstract fault-model correction statement; it does not assert that the recovery is physically local unless a separate recovery-realization theorem is supplied.
+
+Corollary D.12 — Correction up to half the certified distance
+
+Assume the hypotheses of Theorem D.10. Let
+
+t=⌊
+2
+d−1
+	​
+
+⌋.
+
+Then every fault pattern
+
+e∈F
+2
+N
+	​
+
+
+with
+
+∣e∣≤t
+
+is corrected by a minimum-weight syndrome decoder, in the sense that the decoder’s correction has the same logical action as the true fault:
+
+Λr=Λe.
+
+Thus applying the recovery corresponding to r cancels the logical effect of e.
+
+Proof
+
+Let
+
+e∈F
+2
+N
+	​
+
+
+be the true fault pattern, with
+
+∣e∣≤t.
+
+The observed detector syndrome is
+
+σ=Δe.
+
+Let
+
+r=Dec(σ)
+
+be the minimum-weight decoder output. Then
+
+Δr=σ=Δe.
+
+Therefore
+
+Δ(e+r)=0.
+
+Because r is minimum weight among all fault patterns with syndrome σ, and e itself is one such pattern, we have
+
+∣r∣≤∣e∣≤t.
+
+Hence
+
+∣e+r∣≤∣e∣+∣r∣≤2t.
+
+Since
+
+t=⌊
+2
+d−1
+	​
+
+⌋,
+
+we have
+
+2t<d.
+
+Thus
+
+∣e+r∣<d
+
+and
+
+Δ(e+r)=0.
+
+By Theorem D.10,
+
+e+r∈B.
+
+Since
+
+B⊆kerΛ,
+
+we have
+
+Λ(e+r)=0.
+
+Linearity of Λ gives
+
+Λe+Λr=0,
+
+so
+
+Λe=Λr.
+
+Therefore the decoder’s correction has exactly the same logical Pauli effect as the true fault. Applying the inverse Pauli-frame correction cancels the logical effect of the true fault.
+
+■
+D.13. Weighted-distance version
+
+The manuscript can include this as an optional generalization.
+
+Definition D.13 — Additive fault weight
+
+Let
+
+ω
+i
+	​
+
+>0
+
+be a positive weight assigned to elementary fault f
+i
+	​
+
+. Define
+
+∣e∣
+ω
+	​
+
+=
+i=1
+∑
+N
+	​
+
+ω
+i
+	​
+
+e
+i
+	​
+
+.
+
+The distance condition becomes
+
+kerΔ∩W
+<d
+ω
+	​
+
+⊆B,
+
+where
+
+W
+<d
+ω
+	​
+
+={e:∣e∣
+ω
+	​
+
+<d}.
+
+A weighted minimum decoder minimizes ∣r∣
+ω
+	​
+
+.
+
+Corollary D.14 — Weighted correction guarantee
+
+If
+
+kerΔ∩W
+<d
+ω
+	​
+
+⊆B,
+
+then a weighted minimum decoder corrects every fault pattern e satisfying
+
+∣e∣
+ω
+	​
+
+<
+2
+d
+	​
+
+.
+Proof
+
+The proof is identical to Corollary D.12, using the triangle inequality
+
+∣e+r∣
+ω
+	​
+
+≤∣e∣
+ω
+	​
+
++∣r∣
+ω
+	​
+
+.
+
+If
+
+∣e∣
+ω
+	​
+
+<
+2
+d
+	​
+
+
+and the decoder chooses r with
+
+∣r∣
+ω
+	​
+
+≤∣e∣
+ω
+	​
+
+,
+
+then
+
+∣e+r∣
+ω
+	​
+
+<d.
+
+The rest follows from the distance inclusion.
+
+■
+D.14. Static-code reduction as a theorem of soundness
+
+The manuscript should include the static reduction near the soundness theorem because it proves that the certificate framework really generalizes ordinary stabilizer-code certification.
+
+Theorem D.15 — Static stabilizer reduction
+
+Let
+
+S⊆V
+n
+	​
+
+
+be a static stabilizer subspace. Consider the degenerate periodic protocol that measures a generating set of S in every round, with perfect repeated syndrome extraction. Let the fault model consist of single data Pauli faults
+
+p∈V
+n
+	​
+
+
+between two perfect rounds.
+
+Define
+
+Δp=0⟺p∈S
+⊥
+,
+
+and take
+
+B=S.
+
+Then the proof-carrying Floquet distance condition
+
+kerΔ∩W
+<d
+	​
+
+⊆B
+
+is equivalent to the ordinary stabilizer-code distance condition
+
+S
+⊥
+∩W
+<d
+	​
+
+⊆S.
+
+Therefore the certified distance equals the ordinary stabilizer distance:
+
+d
+cert
+	​
+
+=d(S).
+Proof
+
+For a static repeated stabilizer measurement protocol, a data Pauli fault p is undetected exactly when it commutes with every stabilizer:
+
+Δp=0⟺λ(p,s)=0 ∀s∈S⟺p∈S
+⊥
+.
+
+Therefore
+
+kerΔ=S
+⊥
+.
+
+With
+
+B=S,
+
+the Floquet certificate condition becomes
+
+S
+⊥
+∩W
+<d
+	​
+
+⊆S.
+
+This is precisely the ordinary static stabilizer distance condition.
+
+Thus
+
+d
+cert
+	​
+
+=min{wt(p):p∈S
+⊥
+, p∈
+/
+S}=d(S).
+■
+D.15. Relation to Blackwell–Haah Floquet distance
+
+This subsection clarifies what the theorem proves relative to the intrinsic Floquet-code distance.
+
+Proposition D.16 — Agreement with intrinsic Floquet distance when B is complete
+
+Suppose the protocol is a bounded-inference periodic Pauli-measurement memory in the ideal measurement model. Suppose further that the certified benign subspace equals the full intrinsic benign subspace:
+
+B=B
+BH
+	​
+
+.
+
+Then
+
+d
+cert
+	​
+
+=min{∣e∣:Δe=0, e∈
+/
+B
+BH
+	​
+
+}
+
+is the intrinsic Floquet code distance in the sense of Blackwell–Haah.
+
+Proof
+
+Blackwell–Haah define the code distance of a bounded-inference Floquet code as the minimal weight of an undetectable spacetime Pauli error in the steady stage that is not benign. Their benign errors form the subspace
+
+B
+BH
+	​
+
+.
+
+The detector-invisibility condition in the certificate is
+
+Δe=0.
+
+Thus the certificate’s distance expression
+
+min{∣e∣:Δe=0, e∈
+/
+B
+BH
+	​
+
+}
+
+is exactly the same minimization. Therefore the two definitions agree.
+
+■
+
+This proposition should be stated carefully: it depends on using the same steady-stage model, the same weight function, and the same full benign subspace as Blackwell–Haah. Their paper explicitly identifies benign spacetime errors as the generalization of stabilizers and defines distance as the minimum weight of an undetectable non-benign error for bounded-inference dynamical codes.
+
+D.16. Conservative benign subspaces give lower bounds
+
+A useful practical point is that we do not need a complete benign subspace for soundness.
+
+Proposition D.17 — Conservative benign certificates are sound but may be incomplete
+
+Let
+
+B⊆B
+true
+	​
+
+⊆kerΔ∩kerΛ.
+
+If the certificate proves
+
+kerΔ∩W
+<d
+	​
+
+⊆B,
+
+then the protocol has detector-level fault distance at least d. However, if B is a strict subspace of the full benign subspace, the certificate may fail to prove the largest possible distance.
+
+Proof
+
+The first statement is exactly Theorem D.10: since
+
+B⊆kerΛ,
+
+every low-weight undetected fault is logically harmless.
+
+For the second statement, suppose there exists
+
+e∈kerΔ∩W
+<d
+	​
+
+
+such that
+
+e∈B
+true
+	​
+
+
+but
+
+e∈
+/
+B.
+
+Then e is harmless in the true model, but the conservative certificate does not recognize it as benign. The SAT condition
+
+e∈
+/
+B
+
+would produce e as a bad-fault witness, so the certificate would reject the claimed distance even though the intrinsic model may allow it.
+
+Thus conservative benign subspaces are sound but incomplete.
+
+■
+D.17. Soundness of the verifier as an algorithm
+
+We now state the algorithmic version.
+
+Theorem D.18 — Verifier soundness
+
+Assume every primitive checker used by
+
+Verify
+
+is sound:
+
+row-reduction correctly decides subspace equality and rank;
+symplectic matrix products are computed correctly;
+inference witnesses are checked correctly;
+detector and logical maps are checked correctly;
+benign-subspace membership is checked correctly;
+the UNSAT proof checker is sound.
+
+If
+
+Verify(S,FloquetCert
+S
+	​
+
+)=ACCEPT,
+
+then the conclusions of Theorem D.10 hold.
+
+Proof
+
+By definition of Verify, acceptance means all obligations in Definition D.1 have been checked and found true.
+
+By the soundness of the primitive checkers, each accepted obligation is semantically true.
+
+Therefore FloquetCert
+S
+	​
+
+ is a valid certificate in the sense of Definition D.1.
+
+Theorem D.10 applies and gives the desired conclusions.
+
+■
+D.18. What the theorem does not prove
+
+This subsection is important for the final manuscript.
+
+The soundness theorem proves:
+
+finite model-relative fault-distance certification.
+
+It does not prove the following.
+
+D.18.1. It does not prove arbitrary-noise fault tolerance
+
+The theorem is stated for a finite Pauli fault model
+
+F={f
+1
+	​
+
+,…,f
+N
+	​
+
+}.
+
+It does not automatically handle arbitrary coherent errors, leakage, non-Markovian noise, or general CPTP channels.
+
+To extend the theorem, one must provide a reduction from the physical noise model to the certified fault model.
+
+D.18.2. It does not prove a threshold
+
+The theorem proves a finite distance lower bound
+
+d
+cert
+	​
+
+≥d.
+
+A threshold theorem requires an asymptotic family, stochastic noise model, decoder analysis, and logical-failure scaling. None of that follows automatically from a single finite certificate.
+
+D.18.3. It does not prove efficient synthesis
+
+The verifier may be efficient for a given certificate, but finding the certificate may be difficult. This is expected: exact decoding and distance-related problems for quantum stabilizer codes are hard in general.
+
+The correct architecture is:
+
+untrusted, possibly hard search+trusted, checkable certificate.
+	​
+
+D.18.4. It does not prove completeness of B
+
+If the certificate uses a conservative benign subspace, the distance guarantee remains sound but may be weaker than the intrinsic Floquet distance.
+
+Completeness relative to Blackwell–Haah requires proving
+
+B=B
+BH
+	​
+
+.
+D.18.5. It does not automatically handle time boundaries
+
+Blackwell–Haah emphasize that logical failure for spacetime errors may depend on time boundary conditions. The soundness theorem above is cleanest for a specified finite spacetime region or steady periodic stage with fixed detector/logical maps. Initialization and readout require additional boundary certificates.
+
+D.19. Manuscript-ready proof summary
+
+The proof can be summarized in the paper as follows.
+
+The certificate first verifies that each measurement layer is a commuting Pauli layer and that the stabilizer update
+
+S
+t+1
+	​
+
+=(S
+t
+	​
+
+∩M
+t
+⊥
+	​
+
+)+M
+t
+	​
+
+
+is rank-preserving. Therefore the logical quotient
+
+S
+t
+⊥
+	​
+
+/S
+t
+	​
+
+
+has constant dimension 2k. The logical-frame witnesses certify that each layer transports the logical frame by the canonical symplectic map
+
+Φ
+S
+t
+	​
+
+,M
+t
+	​
+
+	​
+
+.
+
+After one period, the equality
+
+L
+T
+	​
+
+=AL
+0
+	​
+
+(modS
+0
+	​
+
+)
+
+certifies the logical action
+
+A∈Sp(2k,F
+2
+	​
+
+).
+
+The fault certificate then verifies that the benign subspace satisfies
+
+B⊆kerΔ∩kerΛ.
+
+The distance certificate proves UNSAT of
+
+∃e:∣e∣<d,Δe=0,e∈
+/
+B.
+
+Thus
+
+kerΔ∩W
+<d
+	​
+
+⊆B.
+
+Consequently, any undetected fault of weight less than d is benign and hence logically harmless. Therefore the certified fault distance is at least d.
+
+D.20. Final Category D result
+
+Category D gives the rigorous proof core.
+
+The main theorem is:
+
+FloquetCert
+S
+	​
+
+ valid⟹d
+cert
+	​
+
+(S)≥dandd
+det
+	​
+
+(S)≥d.
+	​
+
+
+The central proof obligation is:
+
+kerΔ∩W
+<d
+	​
+
+⊆B.
+	​
+
+
+The SAT/SMT form is:
+
+
+∃e:∣e∣<d,Δe=0,R
+B
+	​
+
+e
+
+=0.
+	​
+
+
+The decoder corollary is:
+
+∣e∣≤⌊
+2
+d−1
+	​
+
+⌋⟹minimum-weight decoding corrects e.
+	​
+
+
+The conceptual conclusion is:
+
+static quotient S
+⊥
+/Sis generalized toFloquet spacetime quotient kerΔ/B.
+	​
+
+
+That completes the formal soundness category and prepares the next category: SAT/SMT encoding and proof artifacts, where the bad-fault formula, XOR constraints, cardinality encodings, non-benign constraints, and proof-checking interface are made implementation-ready.
+
+Great, now I want you to analyze if there is anything left to have a contribution to the state of the art in an honest way, meaning that you should honestly evaluate if there is any contribution to the state of the art whatsoever. And if so, to let me know what exactly has been done extra until we have everything that we need for a paper to be done. If nothing else is left, let me know what we have achieved so far and how we are going to build the state of the art. If there is something else left, let me know so that we can then again give you feedback and we can proceed in making the final steps before we proceed on the composition of a manuscript.
+
+I’ll audit the novelty honestly against the closest literature, separating established ingredients from any genuine proof-carrying Floquet contribution and the remaining evidence needed for a publishable claim.
+
+Thought for 3m 31s
+
+Yes — there is a credible potential contribution to the state of the art, but it is narrower than “we solved Floquet-code synthesis.” The honest claim is:
+
+We propose a proof-carrying certificate architecture for finite Floquet QEC protocols.
+	​
+
+
+The contribution becomes real only if we finish the remaining pieces: SAT/SMT encoding, an implemented checker or at least a precise verifier algorithm, and at least one nontrivial worked example. Without those, what we have is a strong research concept and theorem skeleton, not yet a complete publishable contribution.
+
+1. Honest state-of-the-art evaluation
+
+The literature already contains the main ingredients separately.
+
+Blackwell–Haah already identify the correct intrinsic distance notion for Floquet codes: for bounded-inference periodic Pauli-measurement memories, the distance is the minimum weight of an undetectable spacetime Pauli error that is not benign, and benign errors form a binary subspace generalizing stabilizers.
+
+Detector error models already provide the circuit-level language for fault tolerance: they encode how physical faults flip detectors and logical observables, and Derks et al. explicitly argue that stabilizer formalism alone does not fully capture practical circuit-level fault tolerance.
+
+Formal QEC verification is also emerging. Lean-QEC claims end-to-end Lean 4 formalization of stabilizer-code theory with SAT-backed, machine-checked distance certificates, motivated by the trust gap in unverified solver-based distance claims.
+
+There is also a very relevant nearby line: “Fault Tolerance by Construction” uses spacetime faults, ZX calculus, and fault-equivalent rewrites to construct fault-tolerant circuits by derivation rather than merely verifying them after the fact. It explicitly contrasts itself with heuristic search and post-hoc verification, and it treats Pauli faults in spacetime as the basic fault model.
+
+So the honest conclusion is:
+
+The individual ingredients are not new. The possible contribution is their specific integration for proof-carrying Floquet protocol certification.
+	​
+
+2. What exactly is new in our direction?
+
+The new thing is the proposed certificate object and its soundness interface for Floquet protocols:
+
+FloquetCert
+S
+	​
+
+=(S
+t
+	​
+
+,L
+t
+	​
+
+,Δ,Λ,B,A,d,w).
+
+This object combines:
+
+instantaneous stabilizer evolution,
+logical-frame transport,
+bounded inference,
+detector/logical fault maps,
+benign spacetime fault quotient,
+SAT/SMT-checkable distance certificate.
+
+The conceptual step is:
+
+S
+⊥
+/S⇝kerΔ/B.
+	​
+
+
+For a static stabilizer code, harmful undetected errors are nonzero elements of
+
+S
+⊥
+/S.
+
+For a Floquet protocol, harmful spacetime faults are nonzero elements of
+
+kerΔ/B,
+
+where Δ is the fault-to-detector map and B is the benign fault subspace.
+
+The proof obligation becomes:
+
+kerΔ∩W
+<d
+	​
+
+⊆B.
+	​
+
+
+Equivalently:
+
+
+∃e:∣e∣<d,Δe=0,e∈
+/
+B.
+	​
+
+
+That is the clean contribution candidate. It is not the same as merely defining Floquet distance, because Blackwell–Haah already do that. It is not the same as merely using detector error models, because Derks et al. already do that. It is not the same as static Lean-QEC distance certification, because Lean-QEC is about stabilizer-code distance certificates. The potential new contribution is the proof-carrying bridge among these components.
+
+3. What has been achieved so far?
+
+We have achieved the following conceptual and theorem-level structure.
+
+First, we defined the manuscript identity:
+
+Proof-carrying synthesis of fault-tolerant Floquet QEC protocols.
+	​
+
+
+Second, we established the mathematical foundation:
+
+V
+n
+	​
+
+=F
+2
+2n
+	​
+
+,S
+t+1
+	​
+
+=(S
+t
+	​
+
+∩M
+t
+⊥
+	​
+
+)+M
+t
+	​
+
+.
+
+Third, we proved the key logical-transport lemma:
+
+dimS
+t+1
+	​
+
+=dimS
+t
+	​
+
+⟹S
+t
+⊥
+	​
+
+/S
+t
+	​
+
+≅S
+t+1
+⊥
+	​
+
+/S
+t+1
+	​
+
+.
+
+Fourth, we defined the certificate object:
+
+FloquetCert
+S
+	​
+
+=(n,T,k,S
+t
+	​
+
+,M
+t
+	​
+
+,L
+t
+	​
+
+,Γ,A,w,η
+t
+	​
+
+,D,Δ,Λ,F,B,R
+B
+	​
+
+,d,π
+d
+	​
+
+).
+
+Fifth, we formulated the formal soundness theorem:
+
+Verify(S,FloquetCert
+S
+	​
+
+)=ACCEPT⟹d
+cert
+	​
+
+(S)≥d.
+
+Sixth, we identified the SAT/SMT distance condition:
+
+∃e:∣e∣<d,Δe=0,R
+B
+	​
+
+e
+
+=0.
+
+If this formula is UNSAT, then
+
+kerΔ∩W
+<d
+	​
+
+⊆B.
+
+So far, this is enough for a serious proposal or theory framework, but not yet enough for a complete research-conference manuscript.
+
+4. Is this already a state-of-the-art contribution?
+
+Not yet in the strongest sense.
+
+Right now, the contribution is conceptual and formal. It becomes a state-of-the-art contribution if we complete at least one of the following:
+
+A fully specified certificate language plus proof of soundness.
+	​
+
+A complete SAT/SMT encoding and verifier algorithm.
+	​
+
+A worked example demonstrating the certificate on a nontrivial Floquet protocol.
+	​
+
+An implementation that checks certificates and produces counterexamples.
+	​
+
+A comparison showing what this framework proves that prior tools do not.
+	​
+
+
+Without at least the first three, a reviewer could say: “This is an interesting synthesis of known ideas, but where is the new result?” That would be fair.
+
+With the first three completed, the contribution becomes:
+
+A new proof-carrying formalism for finite Floquet QEC protocols, generalizing static stabilizer distance certification from S
+⊥
+/S to the spacetime quotient kerΔ/B.
+
+With an implementation and examples, the contribution becomes substantially stronger:
+
+A prototype certifier/synthesizer for Floquet QEC protocols with machine-checkable or solver-checkable distance certificates.
+
+5. What is still missing?
+
+The remaining work is not optional. To make this a real paper, we need the following.
+
+Missing 1 — Category E: SAT/SMT encoding in full detail
+
+We need to formalize exactly how the bad-fault formula is encoded:
+
+Φ
+d
+	​
+
+(e)=(∣e∣<d)∧(Δe=0)∧(R
+B
+	​
+
+e
+
+=0).
+
+This requires:
+
+Boolean variables e
+i
+	​
+
+,
+XOR constraints for Δe=0,
+XOR/disjunction constraints for R
+B
+	​
+
+e
+
+=0,
+cardinality encoding for ∣e∣<d,
+UNSAT proof format.
+
+This is essential because the proposed framework is proof-carrying. The distance claim must reduce to something checkable.
+
+Missing 2 — Category F: synthesis algorithm
+
+We need an actual synthesis workflow. At minimum:
+
+enumerate schedules→verify certificate→accept/reject.
+
+Better:
+
+CEGIS loop:S
+i
+	​
+
+→e
+bad
+	​
+
+→S
+i+1
+	​
+
+.
+
+The key is that if the SAT instance is satisfiable, the solver returns
+
+e
+bad
+	​
+
+∈kerΔ∖B,
+
+which becomes an interpretable obstruction and can guide schedule improvement.
+
+Missing 3 — Category G: worked examples
+
+This is the biggest missing piece for credibility.
+
+We need at least three examples.
+
+First, a static stabilizer reduction:
+
+kerΔ/B→S
+⊥
+/S.
+
+This proves our framework generalizes ordinary stabilizer distance.
+
+Second, a toy Floquet protocol with actual time-dependent S
+t
+	​
+
+, L
+t
+	​
+
+, Δ, B, and certified d.
+
+Third, a negative schedule where the verifier finds a bad fault:
+
+∣e∣<d,Δe=0,e∈
+/
+B.
+
+Without examples, the paper risks looking like a formalism without evidence.
+
+Missing 4 — Category H: implementation or at least executable pseudocode
+
+For a serious conference submission, a prototype checker would be highly valuable. It should perform:
+
+binary symplectic row reduction,
+stabilizer-update verification,
+logical-frame transport verification,
+benign-subspace verification,
+SAT/SMT bad-fault check.
+
+It does not need to be industrial scale. But it should verify at least small examples.
+
+Missing 5 — relation to “Fault Tolerance by Construction”
+
+This is important because that work is close in spirit. It uses spacetime faults, fault-equivalent rewrites, and ZX calculus to derive fault-tolerant circuits rather than only verifying them after the fact.
+
+We must be clear that our contribution is different:
+
+their route: graphical/ZX derivational correctness by construction,
+our route: algebraic proof-carrying certificate for Floquet measurement protocols.
+
+If we do not explain this, reviewers may say the idea is already covered by constructive fault-tolerance frameworks.
+
+Missing 6 — precise scope of B
+
+This is the most mathematically delicate point.
+
+We must decide whether B is:
+
+a conservative certified harmless subspace,
+
+or
+
+the full Blackwell–Haah benign subspace.
+
+The safest theorem is:
+
+B⊆kerΔ∩kerΛis enough for soundness.
+
+The stronger intrinsic Floquet claim requires:
+
+B=B
+BH
+	​
+
+.
+
+We should prove soundness for the conservative case and then state that equality with the Blackwell–Haah benign subspace is an additional completeness property.
+
+6. What would count as a real state-of-the-art improvement?
+
+A real improvement would be one of these, in increasing strength.
+
+Level 1 — Formal contribution
+
+A complete certificate language and soundness theorem:
+
+FloquetCert
+S
+	​
+
+ valid⇒d
+cert
+	​
+
+≥d.
+
+This is publishable if the formalism is clean and clearly fills a gap between Floquet distance and detector-model verification.
+
+Level 2 — Algorithmic contribution
+
+A verifier and SAT encoding that turns the theorem into a checkable pipeline:
+
+schedule+certificate→ACCEPT/REJECT.
+
+This is stronger and more conference-ready.
+
+Level 3 — Demonstration contribution
+
+A worked nontrivial Floquet example showing that:
+
+kerΔ
+
+contains harmless undetected faults, but after quotienting by
+
+B,
+
+the certified distance becomes correct.
+
+This would show why the benign quotient matters.
+
+Level 4 — Synthesis contribution
+
+A CEGIS or SAT-based search that actually discovers or improves a small Floquet schedule.
+
+This would be the strongest version:
+
+not only certify known schedules, but synthesize certified schedules.
+7. My honest recommendation
+
+There is a contribution, but we should not yet move directly to manuscript composition. We should first complete three final development blocks:
+
+Category E: SAT/SMT encoding and proof artifacts.
+	​
+
+Category F: synthesis/checker algorithm.
+	​
+
+Category G: worked examples and comparison.
+	​
+
+
+After those, the contribution becomes concrete enough to write as a paper.
+
+The minimum publishable claim would then be:
+
+We introduce a proof-carrying certificate formalism for finite Floquet QEC protocols, prove soundness, reduce certified spacetime distance to an UNSAT condition over low-weight non-benign undetected faults, and demonstrate the framework on static and nontrivial Floquet examples.
+
+The stronger claim, if we implement the checker, would be:
+
+We provide a prototype verifier/synthesizer for proof-carrying Floquet protocols, producing explicit certificates and counterexample faults.
+
+8. Bottom line
+
+Nothing here is empty. There is a genuine potential contribution.
+
+But the honest status is:
+
+We have a strong theorem-level framework, not yet a completed state-of-the-art result.
+	​
+
+
+The likely novel part is:
+
+proof-carrying Floquet protocol certification via kerΔ/B.
+	​
+
+
+The next thing to do is not to write the final manuscript yet. The next thing is to finish the missing technical machinery:
+
+SAT/SMT encoding+checker/synthesis algorithm+worked examples.
+	​
+
+
+Once those are in place, we can honestly claim a state-of-the-art contribution: a certificate architecture that unifies Floquet distance theory, detector error models, and proof-carrying verification for finite Floquet QEC protocols.
+
+Perfect. Then let's continue on what you just suggested, writing and finishing the missing technical machinery, everything related to what examples, everything else, without a particular simulation environment. We cannot have a simulation here, but what we can do, I mean, actually, we could even have simulations if necessary. Let me know, actually. So we could make simulations if necessary. Just let me know, because we can effectively create some quick simulations on a coding platform. But in the meantime, what I want to do is I want to check or to implement all these missing technical machinery in a sense that everything is completed end-to-end. No mistakes, no errors, nothing missing. Perfect end-to-end pipeline. That's what you should do.
+
+I’ll now build the missing end-to-end certificate pipeline: precise SAT/SMT encoding, verifier and synthesis algorithms, and worked examples. I’ll also include a small prototype path for algebraic validation.
+
+I found a compact two-qubit three-step measurement example that preserves one logical qubit while inducing a nontrivial logical Clifford, which will make the certificates concrete.
+
+Thought for 12m 37s
+
+Yes — we can do simulations, but the right first “simulation” is not Monte Carlo. For this project, the essential simulation is an exact symbolic GF(2) verifier: stabilizer updates, logical-frame transport, detector-distance search, and counterexample extraction. I created a minimal prototype that validates the core algebra on small examples:
+
+Prototype script: floquet_cert_prototype.py
+Validation output: floquet_cert_prototype_output.txt
+
+It verifies three sanity checks:
+
+[[5,1,3]] static reduction: isotropic=True, rank=4, distance=3, ok=True
+3-qubit Floquet toy: rank(S0,S1,S2)=(2,2,2), periodic=True, transport_witnesses=True, ok=True
+3-bit repetition restricted X-fault detector distance: d=3, min_faults=['111']
+
+Now I will complete the missing technical machinery end-to-end.
+
+End-to-end pipeline: final architecture
+
+The completed pipeline is:
+
+schedule→stabilizer/logical-frame verifier→bounded-inference verifier→detector/logical map verifier→benign-subspace verifier→SAT/SMT distance certificate→accepted proof-carrying Floquet protocol.
+	​
+
+
+The state-of-the-art bridge remains:
+
+S
+⊥
+/S⇝kerΔ/B.
+	​
+
+
+For static stabilizer codes, undetected harmful errors live in
+
+S
+⊥
+/S.
+
+For Floquet protocols, undetected harmful spacetime faults live in
+
+kerΔ/B,
+
+where Δ is the fault-to-detector map and B is the benign spacetime-fault subspace. This aligns with Blackwell–Haah’s result that Floquet distance is the minimum weight of an undetectable spacetime Pauli error that is not benign, with benign errors generalizing stabilizers of static Pauli codes.
+
+The missing refinement is that Δ and Λ should not be treated as unexplained black boxes. A complete certificate should either verify them directly or include raw data from which they are derived.
+
+So the final certificate should be upgraded from
+
+(S
+t
+	​
+
+,L
+t
+	​
+
+,Δ,Λ,B,A,d,w)
+
+to
+
+FloquetCert
++
+=(S
+t
+	​
+
+,M
+t
+	​
+
+,L
+t
+	​
+
+,A,w,η
+t
+	​
+
+,R,D,Ω,Δ,Θ,Λ,F,B,R
+B
+	​
+
+,d,π
+d
+	​
+
+).
+	​
+
+
+Here the new ingredients are:
+
+R=measurement-record space,
+D=detector-definition matrix,
+Ω=fault-to-raw-measurement-record map,
+Θ=fault-to-terminal/logical-Pauli representative map.
+
+Then
+
+Δ=DΩ
+	​
+
+
+and
+
+Λ=P
+L
+	​
+
+Θ,
+	​
+
+
+where P
+L
+	​
+
+ projects terminal Pauli representatives into logical coordinates relative to the certified logical frame.
+
+This addition closes a real gap: it prevents Δ and Λ from being merely asserted.
+
+Category E — SAT/SMT distance machinery
+E.1. Core distance condition
+
+The certificate claims distance at least d by proving:
+
+kerΔ∩W
+<d
+	​
+
+⊆B.
+	​
+
+
+Here
+
+W
+<d
+	​
+
+={e∈F
+2
+N
+	​
+
+:∣e∣<d}.
+
+Equivalently, no low-weight detector-invisible non-benign fault exists:
+
+
+∃e:∣e∣<d,Δe=0,e∈
+/
+B.
+	​
+
+
+Let R
+B
+	​
+
+ be a parity-check matrix for B:
+
+e∈B⟺R
+B
+	​
+
+e=0.
+
+Then the bad-fault formula is
+
+Φ
+d
+	​
+
+(e)=(∣e∣<d)∧(Δe=0)∧(R
+B
+	​
+
+e
+
+=0).
+	​
+
+
+The distance certificate is an UNSAT proof for
+
+∃e:Φ
+d
+	​
+
+(e).
+
+This mirrors modern SAT-backed stabilizer-distance verification, but replaces the static quotient by the Floquet spacetime quotient. Lean-QEC is a relevant reference point because it uses SAT-backed, machine-checked stabilizer-distance certificates to address the trust gap in unverified code-distance claims.
+
+E.2. Boolean variables
+
+The SAT/SMT instance uses one Boolean variable per elementary spacetime fault:
+
+e
+1
+	​
+
+,…,e
+N
+	​
+
+∈{0,1}.
+
+A fault pattern is
+
+e=(e
+1
+	​
+
+,…,e
+N
+	​
+
+)∈F
+2
+N
+	​
+
+.
+E.3. Detector-invisibility constraints
+
+For each detector row j,
+
+(Δe)
+j
+	​
+
+=0.
+
+If
+
+Δ
+j,∗
+	​
+
+
+is the j-th row of Δ, this is the XOR constraint
+
+i:Δ
+ji
+	​
+
+=1
+⨁
+	​
+
+e
+i
+	​
+
+=0.
+
+Thus
+
+Δe=0
+
+becomes a system of XOR clauses.
+
+E.4. Non-benign constraint
+
+The condition
+
+e∈
+/
+B
+
+is encoded as
+
+R
+B
+	​
+
+e
+
+=0.
+
+Equivalently,
+
+ℓ
+⋁
+	​
+
+(R
+B
+	​
+
+e)
+ℓ
+	​
+
+=1.
+
+Each row gives an XOR expression
+
+(R
+B
+	​
+
+e)
+ℓ
+	​
+
+=
+i:(R
+B
+	​
+
+)
+ℓi
+	​
+
+=1
+⨁
+	​
+
+e
+i
+	​
+
+.
+
+Therefore non-benignness is an OR of XORs.
+
+E.5. Weight constraint
+
+For Hamming distance,
+
+∣e∣<d
+
+means
+
+i=1
+∑
+N
+	​
+
+e
+i
+	​
+
+≤d−1.
+
+This can be encoded using any of the standard exact encodings:
+
+sequential counter,
+cardinality network,
+sorting network,
+pseudo-Boolean constraint,
+
+or native SMT integer arithmetic.
+
+For a small exact prototype, brute force enumeration is acceptable. For a paper-ready implementation, the best default is a sequential counter or cardinality network because it produces standard CNF-compatible certificates.
+
+E.6. UNSAT artifact
+
+The proof artifact π
+d
+	​
+
+ should certify that
+
+∃e:Φ
+d
+	​
+
+(e)
+
+is UNSAT.
+
+Possible proof artifacts:
+
+DRAT/LRAT proof,
+SMT proof object,
+Lean/Coq proof term,
+complete exhaustive certificate for small examples.
+
+For a first implementation, the acceptable hierarchy is:
+
+brute force for tiny examples;
+SAT solver plus independently checked proof for medium examples;
+Lean/Coq verification for the strongest version.
+
+The manuscript should claim only what is actually checked.
+
+E.7. Theorem: SAT correctness
+
+Theorem E.1. Let R
+B
+	​
+
+ satisfy
+
+kerR
+B
+	​
+
+=B.
+
+Then the following are equivalent:
+
+d
+cert
+	​
+
+≥d
+
+and
+
+∃e:∣e∣<d,Δe=0,R
+B
+	​
+
+e
+
+=0
+
+is UNSAT.
+
+Proof. By definition,
+
+d
+cert
+	​
+
+≥d
+
+means that no fault of weight <d is both detector-invisible and non-benign. Since
+
+e∈
+/
+B⟺R
+B
+	​
+
+e
+
+=0,
+
+this is exactly the negation of the displayed existential formula.
+
+■
+Category F — Checker and synthesis algorithm
+F.1. Trusted checker
+
+The checker is the trusted component.
+
+The schedule generator may be heuristic, random, SAT-based, or human-designed. The checker is what makes the output proof-carrying.
+
+untrusted generator+trusted checker.
+	​
+
+
+This is the same general philosophy as proof-carrying code and modern formal-verification pipelines. It is also the right stance because exact distance and decoding tasks are generally computationally hard; one should not promise a universal efficient synthesizer.
+
+F.2. Checker input
+
+The checker input is
+
+(S,FloquetCert
+S
++
+	​
+
+).
+
+The schedule is
+
+S=(M
+0
+	​
+
+,…,M
+T−1
+	​
+
+).
+
+The certificate is
+
+FloquetCert
++
+=(S
+t
+	​
+
+,M
+t
+	​
+
+,L
+t
+	​
+
+,A,w,η
+t
+	​
+
+,R,D,Ω,Δ,Θ,Λ,F,B,R
+B
+	​
+
+,d,π
+d
+	​
+
+).
+F.3. Checker output
+
+The checker outputs either
+
+ACCEPT
+
+or
+
+REJECT
+
+with a diagnostic.
+
+If the distance formula is SAT, the checker returns an explicit bad fault
+
+e
+bad
+	​
+
+
+such that
+
+∣e
+bad
+	​
+
+∣<d,
+Δe
+bad
+	​
+
+=0,
+e
+bad
+	​
+
+∈
+/
+B.
+
+This bad fault becomes a counterexample for synthesis.
+
+F.4. Checker algorithm
+
+The complete checker is:
+
+Verify(S,FloquetCert
++
+).
+	​
+
+Step 1 — Type and dimension checks
+
+Verify all matrix dimensions:
+
+S
+t
+	​
+
+∈F
+2
+r
+t
+	​
+
+×2n
+	​
+
+,
+M
+t
+	​
+
+∈F
+2
+m
+t
+	​
+
+×2n
+	​
+
+,
+L
+t
+	​
+
+∈F
+2
+2k×2n
+	​
+
+,
+Δ∈F
+2
+m
+det
+	​
+
+×N
+	​
+
+,
+Λ∈F
+2
+2k×N
+	​
+
+,
+B∈F
+2
+b×N
+	​
+
+,
+R
+B
+	​
+
+∈F
+2
+q×N
+	​
+
+.
+
+Reject if dimensions are inconsistent.
+
+Step 2 — Isotropy checks
+
+Verify stabilizer isotropy:
+
+S
+t
+	​
+
+J
+n
+	​
+
+S
+t
+⊤
+	​
+
+=0.
+
+Verify measurement-layer isotropy:
+
+M
+t
+	​
+
+J
+n
+	​
+
+M
+t
+⊤
+	​
+
+=0.
+
+These ensure the stabilizers and simultaneous measurements are commuting Pauli subspaces.
+
+Step 3 — Stabilizer update
+
+Compute
+
+Upd(S
+t
+	​
+
+,M
+t
+	​
+
+)=(S
+t
+	​
+
+∩M
+t
+⊥
+	​
+
+)+M
+t
+	​
+
+.
+
+Check
+
+⟨S
+t+1
+	​
+
+⟩=⟨Upd(S
+t
+	​
+
+,M
+t
+	​
+
+)⟩.
+
+Also check rank preservation:
+
+rank(S
+t
+	​
+
+)=n−k
+
+for all t.
+
+Step 4 — Logical-frame validity
+
+Check:
+
+L
+t
+	​
+
+J
+n
+	​
+
+S
+t
+⊤
+	​
+
+=0,
+rank(
+S
+t
+	​
+
+L
+t
+	​
+
+	​
+
+)=n+k,
+L
+t
+	​
+
+J
+n
+	​
+
+L
+t
+⊤
+	​
+
+=J
+k
+	​
+
+.
+
+Thus L
+t
+	​
+
+ is a symplectic logical basis for
+
+S
+t
+⊥
+	​
+
+/S
+t
+	​
+
+.
+Step 5 — Logical-frame transport
+
+For each t, check the supplied transport witnesses C
+t
+	​
+
+,Q
+t
+	​
+
+:
+
+(L
+t
+	​
+
++C
+t
+	​
+
+S
+t
+	​
+
+)J
+n
+	​
+
+M
+t
+⊤
+	​
+
+=0,
+L
+t+1
+	​
+
+=L
+t
+	​
+
++C
+t
+	​
+
+S
+t
+	​
+
++Q
+t
+	​
+
+S
+t+1
+	​
+
+.
+
+This certifies that
+
+L
+t+1
+	​
+
+=Φ
+S
+t
+	​
+
+,M
+t
+	​
+
+	​
+
+(L
+t
+	​
+
+)
+
+in the quotient.
+
+Step 6 — Period action
+
+Check:
+
+AJ
+k
+	​
+
+A
+⊤
+=J
+k
+	​
+
+.
+
+Check:
+
+L
+T
+	​
+
+=AL
+0
+	​
+
++PS
+0
+	​
+
+
+for some certificate witness P.
+
+This certifies the logical action of one period.
+
+Step 7 — Bounded inference
+
+Verify each stabilizer generator has an inference witness supported in the last w measurement layers:
+
+S
+t
+	​
+
+⊆I
+t
+	​
+
+(w).
+
+Operationally, the checker verifies that every generator of S
+t
+	​
+
+ is produced by the certified inference map
+
+η
+t
+	​
+
+:S
+t
+	​
+
+→R
+t
+	​
+
+(w).
+
+This is essential because Blackwell–Haah’s Floquet-distance theorem assumes bounded inference of instantaneous stabilizers, and Fu–Gottesman emphasize that syndrome accessibility is part of dynamical-code distance.
+
+Step 8 — Detector-definition verification
+
+Verify detector rows D are deterministic parities of measurement outcomes in the fault-free protocol.
+
+The detector rows should be generated from inference consistency relations.
+
+A generic relation has the form:
+
+r
+old
+	​
+
+⋅η
+t
+	​
+
++r
+new
+	​
+
+⋅y
+t
+	​
+
+=0
+
+in the fault-free record.
+
+Such rows form the detector-definition matrix D.
+
+Step 9 — Fault-to-record verification
+
+Verify or construct
+
+Ω:F
+2
+N
+	​
+
+→R.
+
+Here Ωe records which raw measurement outcomes are flipped by fault pattern e.
+
+Then verify
+
+Δ=DΩ.
+	​
+
+
+This is the key refinement that makes Δ traceable rather than opaque.
+
+Step 10 — Logical-map verification
+
+Verify or construct
+
+Θ:F
+2
+N
+	​
+
+→V
+n
+	​
+
+
+as the terminal Pauli representative induced by the fault pattern.
+
+Then verify
+
+Λ=P
+L
+	​
+
+Θ,
+	​
+
+
+where P
+L
+	​
+
+ converts terminal Pauli representatives into logical coordinates modulo the terminal stabilizer.
+
+In a circuit-level implementation, Stim can generate candidate detector information, but for a proof-carrying paper it should be treated as an untrusted generator unless its output is independently verified. Stim is a high-performance stabilizer-circuit simulator and detector-model generator, useful for this layer but not by itself a proof checker.
+
+Step 11 — Benign-subspace verification
+
+Check
+
+ΔB
+⊤
+=0,
+ΛB
+⊤
+=0.
+
+Thus
+
+B⊆kerΔ∩kerΛ.
+
+If claiming intrinsic Blackwell–Haah benignness, also verify each benign generator comes from an approved benign mechanism.
+
+For a conservative certificate, it is enough to prove harmlessness:
+
+B⊆kerΔ∩kerΛ.
+Step 12 — Benign parity-check verification
+
+Check
+
+BR
+B
+⊤
+	​
+
+=0,
+rank(R
+B
+	​
+
+)=N−rank(B).
+
+Therefore
+
+kerR
+B
+	​
+
+=B.
+Step 13 — Distance proof
+
+Verify UNSAT of
+
+∃e:∣e∣<d,Δe=0,R
+B
+	​
+
+e
+
+=0.
+
+If UNSAT, accept the claimed distance.
+
+If SAT, reject and return the satisfying assignment as e
+bad
+	​
+
+.
+
+F.5. Soundness of the checker
+
+If all checks pass, then:
+
+d
+cert
+	​
+
+≥d.
+	​
+
+
+The proof is exactly:
+
+kerR
+B
+	​
+
+=B,
+
+UNSAT gives
+
+kerΔ∩W
+<d
+	​
+
+⊆B,
+
+and benignness gives
+
+B⊆kerΛ.
+
+Therefore every low-weight undetected fault is logically harmless.
+
+Category F.6 — Synthesis algorithm
+
+The synthesis problem is:
+
+∃S:Verify(S,FloquetCert
+S
++
+	​
+
+)=ACCEPT.
+	​
+
+
+Equivalently:
+
+∃Ssuch thatkerΔ
+S
+	​
+
+∩W
+<d
+	​
+
+⊆B
+S
+	​
+
+.
+F.6.1. Baseline enumerative synthesis
+
+For small systems:
+
+enumerate allowed measurement layers M
+t
+	​
+
+;
+
+filter commuting layers:
+
+M
+t
+	​
+
+J
+n
+	​
+
+M
+t
+⊤
+	​
+
+=0;
+update stabilizers;
+reject if rank changes;
+compute logical transport;
+construct detectors/fault maps;
+check distance.
+
+This is enough for toy examples and correctness validation.
+
+F.6.2. SAT/SMT schedule synthesis
+
+Introduce Boolean variables
+
+x
+a,t
+	​
+
+∈{0,1}
+
+where
+
+x
+a,t
+	​
+
+=1
+
+means allowed measurement a is included in layer t.
+
+Constraints:
+
+commutation within each layer,
+hardware locality,
+parallel support constraints,
+rank preservation,
+periodicity,
+target logical action A.
+
+The hard part is that rank and quotient conditions are algebraic. For the first implementation, one should synthesize schedules by enumeration or bounded SAT, then verify by the checker.
+
+F.6.3. CEGIS synthesis
+
+The most promising synthesis architecture is counterexample-guided inductive synthesis:
+
+S
+i
+	​
+
+→check→e
+bad
+	​
+
+→refine→S
+i+1
+	​
+
+.
+	​
+
+
+Algorithm:
+
+propose candidate schedule S
+i
+	​
+
+;
+build candidate certificate;
+run verifier;
+if accepted, output;
+
+if distance fails, get bad fault
+
+e
+bad
+	​
+
+∈kerΔ∖B;
+add a constraint forcing future schedules to:
+create a detector for e
+bad
+	​
+
+, or
+make it benign, or
+alter the measurement layer that made it invisible;
+repeat.
+
+This is stronger than pure Monte Carlo because every failure is an exact algebraic obstruction.
+
+Category G — Worked examples
+
+We now need examples that exercise the machinery.
+
+The prototype script validates the following examples exactly.
+
+G.1. Static [[5,1,3]] code reduction
+
+This is the sanity test that the framework reduces to ordinary stabilizer distance.
+
+Use Pauli order:
+
+(x
+1
+	​
+
+,…,x
+5
+	​
+
+∣z
+1
+	​
+
+,…,z
+5
+	​
+
+).
+
+The standard [[5,1,3]] stabilizer generators are:
+
+g
+1
+	​
+
+=XZZXI,
+g
+2
+	​
+
+=IXZZX,
+g
+3
+	​
+
+=XIXZZ,
+g
+4
+	​
+
+=ZXIXZ.
+
+Let
+
+S=⟨g
+1
+	​
+
+,g
+2
+	​
+
+,g
+3
+	​
+
+,g
+4
+	​
+
+⟩.
+
+The static stabilizer-distance condition is:
+
+S
+⊥
+∩W
+<3
+	​
+
+⊆S.
+
+In certificate form, take:
+
+Δp=pJ
+5
+	​
+
+S
+⊤
+,
+B=S.
+
+Then
+
+kerΔ=S
+⊥
+.
+
+So the Floquet certificate condition
+
+kerΔ∩W
+<3
+	​
+
+⊆B
+
+becomes
+
+S
+⊥
+∩W
+<3
+	​
+
+⊆S.
+
+The prototype checks:
+
+[[5,1,3]] static reduction: isotropic=True, rank=4, distance=3, ok=True
+
+This example proves that the new certificate language is not arbitrary: it reduces to the standard stabilizer quotient in the static limit.
+
+G.2. Noncommuting rank-preserving Floquet toy
+
+This example verifies the genuinely dynamical part: rank-preserving noncommuting measurements and logical-frame transport.
+
+Use n=3, with Pauli order
+
+(x
+1
+	​
+
+,x
+2
+	​
+
+,x
+3
+	​
+
+∣z
+1
+	​
+
+,z
+2
+	​
+
+,z
+3
+	​
+
+).
+
+Define:
+
+a=Z
+1
+	​
+
+Z
+2
+	​
+
+,
+b=Z
+2
+	​
+
+Z
+3
+	​
+
+,
+c=X
+1
+	​
+
+.
+
+Initial stabilizer:
+
+S
+0
+	​
+
+=⟨a,b⟩.
+
+Layer 0:
+
+M
+0
+	​
+
+=⟨c,b⟩.
+
+Then
+
+S
+1
+	​
+
+=(S
+0
+	​
+
+∩M
+0
+⊥
+	​
+
+)+M
+0
+	​
+
+=⟨c,b⟩.
+
+Layer 1:
+
+M
+1
+	​
+
+=⟨a,b⟩.
+
+Then
+
+S
+2
+	​
+
+=(S
+1
+	​
+
+∩M
+1
+⊥
+	​
+
+)+M
+1
+	​
+
+=⟨a,b⟩=S
+0
+	​
+
+.
+
+Thus the protocol is closed periodic and rank-preserving:
+
+rank(S
+0
+	​
+
+)=rank(S
+1
+	​
+
+)=rank(S
+2
+	​
+
+)=2.
+
+Since
+
+n=3,
+
+it preserves
+
+k=1
+
+logical qubit.
+
+Choose logical frame:
+
+L
+0
+	​
+
+=(X
+1
+	​
+
+X
+2
+	​
+
+X
+3
+	​
+
+, Z
+1
+	​
+
+).
+
+After layer 0, choose
+
+L
+1
+	​
+
+=(X
+2
+	​
+
+X
+3
+	​
+
+, Z
+2
+	​
+
+).
+
+After layer 1,
+
+L
+2
+	​
+
+=L
+0
+	​
+
+.
+
+The transport works as follows.
+
+For M
+0
+	​
+
+:
+
+X
+1
+	​
+
+X
+2
+	​
+
+X
+3
+	​
+
+∼X
+2
+	​
+
+X
+3
+	​
+
+(mod⟨X
+1
+	​
+
+,Z
+2
+	​
+
+Z
+3
+	​
+
+⟩),
+
+and
+
+Z
+1
+	​
+
++(Z
+1
+	​
+
+Z
+2
+	​
+
+)=Z
+2
+	​
+
+.
+
+So
+
+Z
+1
+	​
+
+↦Z
+2
+	​
+
+.
+
+For M
+1
+	​
+
+:
+
+X
+2
+	​
+
+X
+3
+	​
+
++X
+1
+	​
+
+=X
+1
+	​
+
+X
+2
+	​
+
+X
+3
+	​
+
+,
+
+and
+
+Z
+2
+	​
+
+∼Z
+1
+	​
+
+(mod⟨Z
+1
+	​
+
+Z
+2
+	​
+
+,Z
+2
+	​
+
+Z
+3
+	​
+
+⟩).
+
+Thus the period logical action is identity:
+
+A=I
+2
+	​
+
+.
+
+The prototype checks:
+
+3-qubit Floquet toy: rank(S0,S1,S2)=(2,2,2), periodic=True, transport_witnesses=True, ok=True
+
+This example exercises the core Floquet-specific mechanism:
+
+S
+t
+⊥
+	​
+
+/S
+t
+	​
+
+⟶S
+t+1
+⊥
+	​
+
+/S
+t+1
+	​
+
+.
+
+It is not a strong fault-tolerant code; it is a minimal algebraic demonstration of noncommuting rank-preserving logical transport.
+
+G.3. Restricted 3-bit repetition detector-distance example
+
+This example tests the detector-distance and counterexample machinery in a small setting.
+
+Use the 3-qubit repetition code against X-type faults with checks:
+
+Z
+1
+	​
+
+Z
+2
+	​
+
+,Z
+2
+	​
+
+Z
+3
+	​
+
+.
+
+Let elementary faults be:
+
+f
+1
+	​
+
+=X
+1
+	​
+
+,f
+2
+	​
+
+=X
+2
+	​
+
+,f
+3
+	​
+
+=X
+3
+	​
+
+.
+
+The detector syndrome matrix is
+
+Δ=(
+1
+0
+	​
+
+1
+1
+	​
+
+0
+1
+	​
+
+).
+
+Indeed:
+
+X
+1
+	​
+
+↦(1,0),
+X
+2
+	​
+
+↦(1,1),
+X
+3
+	​
+
+↦(0,1).
+
+Take
+
+B=0.
+
+Then the minimum nonzero undetected fault is
+
+e=(1,1,1),
+
+with
+
+Δe=0.
+
+Thus
+
+d=3.
+
+The prototype checks:
+
+3-bit repetition restricted X-fault detector distance: d=3, min_faults=['111']
+
+This gives an exact example of the bad-fault formula.
+
+For claimed distance d=3, the formula
+
+∃e:∣e∣<3,Δe=0,e∈
+/
+B
+
+is UNSAT.
+
+For claimed distance d=4, the formula is SAT with witness
+
+e=(1,1,1).
+
+This is exactly the CEGIS counterexample mechanism.
+
+Category H — Validation and simulation strategy
+H.1. What kind of simulation is actually needed?
+
+The first required simulation is exact symbolic verification:
+
+GF(2) stabilizer algebra+brute-force or SAT distance search.
+
+This is what the prototype implements.
+
+Monte Carlo simulation is optional and comes later. It estimates logical error rates but does not replace a distance certificate.
+
+Stim becomes useful when the protocol is compiled into an explicit stabilizer circuit and we want a fast detector error model. Stim is well-suited for large stabilizer-circuit simulation and detector-model extraction, but for this paper it should be used as an untrusted generator whose output is checked by the proof-carrying verifier.
+
+H.2. Minimal artifact for a paper
+
+A minimal artifact should implement:
+
+GF(2) row reduction,
+symplectic products,
+stabilizer update,
+logical-frame checking,
+transport witness checking,
+benign-subspace checking,
+bad-fault SAT/brute-force search.
+
+The prototype already implements the first five and a brute-force distance check for small examples.
+
+H.3. Full artifact for a strong submission
+
+A stronger artifact should add:
+
+SAT encoding and UNSAT proof verification,
+detector-definition inference from measurement records,
+Ω fault-to-record verification,
+Θ fault-to-terminal/logical verification,
+CEGIS schedule synthesis.
+
+That would turn the framework from a theorem/prototype into a genuine certifier/synthesizer.
+
+Full pipeline summary
+
+The completed end-to-end pipeline is:
+
+Input
+n,T,k,
+A=allowed local Pauli measurements,
+S
+0
+	​
+
+,
+F={f
+1
+	​
+
+,…,f
+N
+	​
+
+},
+d=target distance.
+Synthesis
+
+Find a schedule
+
+S=(M
+0
+	​
+
+,…,M
+T−1
+	​
+
+)
+
+such that
+
+M
+t
+	​
+
+⊆M
+t
+⊥
+	​
+
+,
+S
+t+1
+	​
+
+=(S
+t
+	​
+
+∩M
+t
+⊥
+	​
+
+)+M
+t
+	​
+
+,
+rank(S
+t
+	​
+
+)=n−k,
+S
+T
+	​
+
+=S
+0
+	​
+
+.
+Logical-frame certification
+
+Find
+
+L
+t
+	​
+
+
+and witnesses
+
+C
+t
+	​
+
+,Q
+t
+	​
+
+
+such that
+
+(L
+t
+	​
+
++C
+t
+	​
+
+S
+t
+	​
+
+)J
+n
+	​
+
+M
+t
+⊤
+	​
+
+=0,
+L
+t+1
+	​
+
+=L
+t
+	​
+
++C
+t
+	​
+
+S
+t
+	​
+
++Q
+t
+	​
+
+S
+t+1
+	​
+
+.
+
+Find period action
+
+A∈Sp(2k,F
+2
+	​
+
+)
+
+such that
+
+L
+T
+	​
+
+=AL
+0
+	​
+
++PS
+0
+	​
+
+.
+Inference certification
+
+Find bounded-inference witnesses:
+
+S
+t
+	​
+
+⊆I
+t
+	​
+
+(w).
+Detector/logical certification
+
+Build measurement-record space
+
+R.
+
+Build detector definition matrix
+
+D.
+
+Build or verify fault-to-record map
+
+Ω.
+
+Set
+
+Δ=DΩ.
+
+Build or verify terminal logical map
+
+Λ.
+Benign certification
+
+Build benign generator matrix
+
+B.
+
+Verify
+
+ΔB
+⊤
+=0,
+ΛB
+⊤
+=0.
+
+Build parity-check matrix
+
+R
+B
+	​
+
+
+such that
+
+kerR
+B
+	​
+
+=B.
+Distance certification
+
+Prove UNSAT of
+
+∃e:∣e∣<d,Δe=0,R
+B
+	​
+
+e
+
+=0.
+
+Then
+
+kerΔ∩W
+<d
+	​
+
+⊆B.
+
+Therefore
+
+d
+cert
+	​
+
+≥d.
+What is now complete?
+
+At the specification/theorem level, the pipeline is complete.
+
+We now have:
+
+mathematical foundations
+	​
+
+certificate object
+	​
+
+formal soundness theorem
+	​
+
+SAT/SMT distance condition
+	​
+
+checker algorithm
+	​
+
+synthesis/CEGIS architecture
+	​
+
+worked examples
+	​
+
+minimal exact prototype
+	​
+
+
+The state-of-the-art contribution is therefore now sharply defined:
+
+proof-carrying certification of finite Floquet QEC protocols via the spacetime quotient kerΔ/B.
+	​
+
+What is still needed before final manuscript composition?
+
+Only implementation-depth and example-depth remain.
+
+For a paper-quality artifact, the next concrete steps are:
+
+upgrade the prototype into a clean package;
+implement SAT instead of brute force for the bad-fault formula;
+add an independent UNSAT proof checker if making proof-carrying claims beyond small examples;
+implement record-level detector construction D and Ω;
+implement a real Floquet example beyond the toy schedule;
+compare naive detector distance against benign-quotient distance;
+write the manuscript around the completed definitions and examples.
+
+The conceptual framework is now complete; the remaining work is artifact strengthening and nontrivial demonstration.
+
+Perfect, now make a Python script that I can download that will include hundreds and thousands of lines of code, but ideally will have a detail everything that needs to be done from scratch, all the way from beginning the prototype to having the comparison with my native data distance against the unique quantum distance and all the different aspects that are necessary to compare something with a set of events and find results. I want you therefore to do it in a way that is again fully integrated. It might not be the final code, but it will have the structure, let's say the classes, the different comments, and the things that will need to be there so that someone can then make and run the code. I will make it and run it in another environment, but I want you therefore to let exactly me know and another AI agent how exactly to write the whole full pipeline code in detail from end to end, everything possible, all the references, all the libraries, all the citations from scientific literature, where to look at for what, why, what to implement and why, and everything else should be there. Pay particular attention, be ultra rigorous and make a proper systems architect approach.
+
+I’ll turn the framework into an end-to-end Python architecture file with GF(2) algebra, certificate dataclasses, verifier interfaces, distance engines, comparison metrics, and SAT/Stim/PyMatching hooks.
+
+I’ll make it runnable for built-in exact demos, embed literature-guided architecture notes, and add record-level maps so Δ=DΩ and logical maps are not opaque assertions.
+
+Thought for 12m 9s
+
+Done. I created a full systems-architecture Python scaffold with 1,844 lines of code, plus requirements, README, test output, and a ZIP package.
+
+Files:
+
+Main script: proof_carrying_floquet_full_pipeline.py
+Requirements: proof_carrying_floquet_requirements.txt
+README: proof_carrying_floquet_README.md
+Full package ZIP: proof_carrying_floquet_pipeline_package.zip
+Test-run metadata: proof_carrying_floquet_test_run.json
+Demo results JSON: all_demo_results.json
+Demo summary CSV: summary.csv
+
+I tested the script in the current environment; it ran successfully with return code 0.
+
+What the script includes
+
+The script implements the full proof-carrying Floquet pipeline scaffold:
+
+schedule→GF(2) stabilizer verifier→logical-frame transport→fault maps→benign quotient→distance comparison→certificate acceptance/rejection.
+
+It includes exact GF(2) linear algebra, binary symplectic Pauli operators, stabilizer updates,
+
+S
+t+1
+	​
+
+=(S
+t
+	​
+
+∩M
+t
+⊥
+	​
+
+)+M
+t
+	​
+
+,
+
+logical-frame transport witnesses, detector/logical fault maps, benign-subspace verification, brute-force exact distance checks, optional z3-solver hooks, and placeholders for Stim, PyMatching, python-sat, DRAT/LRAT proof artifacts, and Lean/Coq verification.
+
+The code’s central comparison is exactly the one needed for the paper:
+
+S
+⊥
+/S⇝kerΔ/B.
+
+That is, it compares static stabilizer distance, naive detector-kernel distance, detector-logical distance, and benign-quotient/Floquet-style distance.
+
+Built-in validation demos
+
+The script currently runs four exact demos:
+
+Static [[5,1,3]] stabilizer-code reduction.
+It verifies that the proof-carrying quotient reduces to ordinary static stabilizer distance. It correctly validates distance 3.
+Noncommuting 3-qubit Floquet toy protocol.
+It checks rank-preserving stabilizer evolution and logical-frame transport for a small periodic noncommuting measurement schedule.
+3-bit repetition restricted detector-distance sanity check.
+It verifies the bad-fault formula on a small detector map.
+
+Benign-quotient comparison example.
+It shows the important phenomenon:
+
+d
+naive kernel
+	​
+
+=2,d
+benign quotient
+	​
+
+=3,d
+logical
+	​
+
+=3.
+
+This demonstrates why quotienting by benign faults matters.
+
+How to run
+pip install -r proof_carrying_floquet_requirements.txt
+python proof_carrying_floquet_full_pipeline.py --demo all --out results
+
+The minimal required dependency is numpy. The optional libraries are included for future scaling: z3-solver for SMT bad-fault checks, stim for detector-error-model generation, pymatching for MWPM decoding, and python-sat for SAT/DRAT/LRAT style certificate pipelines.
+
+Why the architecture is correct
+
+The script treats Stim and PyMatching as optional future extensions rather than trusted proof objects. That is deliberate: Stim is a high-performance stabilizer-circuit simulator and detector-model generator, while PyMatching is a fast MWPM decoder for graphlike QEC detector models; both are useful for experiments, but the proof-carrying claim should still come from independently checked algebraic/SAT certificates.
+
+The benign-quotient distance condition follows the current Floquet-distance viewpoint: Blackwell–Haah define Floquet code distance as the minimum weight of an undetectable spacetime Pauli error that is not benign, with benign errors generalizing static stabilizers.
+
+The proof-carrying design is also consistent with recent formal-QEC work: Lean-QEC uses SAT-backed machine-checked distance certificates because unverified solver-based distance claims leave a trust gap, and exact distance certification is computationally difficult in general.
+
+The script’s synthesis/optimization hooks are positioned relative to automated QEC scheduling tools such as AlphaSyndrome, PropHunt, and Auto-Stabilizer-Check, which optimize syndrome-measurement scheduling/compilation but do not provide this exact Floquet-specific certificate object with logical-frame transport and a benign spacetime quotient.
+
+What is still intentionally left as extension points
+
+The script is not pretending to be the final artifact. It is the full pipeline scaffold. The major extension points are clearly marked in the code:
+
+replace brute-force search with SAT/SMT plus UNSAT proof artifacts;
+implement record-level detector construction D;
+implement fault-to-record maps Ω;
+implement terminal Pauli/logical maps Θ,Λ;
+instantiate intrinsic Blackwell–Haah benign generators;
+integrate Stim as an untrusted generator of detector candidates;
+integrate PyMatching for Monte Carlo logical-error-rate experiments;
+add Lean/Coq or LRAT/DRAT proof checking for strong proof-carrying claims.
+
+The current scaffold is therefore suitable as the base for another AI agent or developer to continue directly into a research-code artifact.

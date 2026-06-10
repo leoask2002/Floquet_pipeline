@@ -1,0 +1,1 @@
+- [Floquet proof-carrying project](floquet-project.md) — novelty must be the proof-carrying checker + quotient certificate, NOT the Floquet distance definition (Blackwell–Haah already own that).
