@@ -32,6 +32,7 @@ meaningful one) equals the true code distance 3.
 
 from __future__ import annotations
 
+import csv
 import json
 from dataclasses import dataclass
 from typing import Any, Optional
@@ -310,6 +311,102 @@ def assemble_certificate(build: BaconShorBuild, claimed_distance: int = 3) -> Fl
     )
 
 
+def _distance_rows(result: dict[str, Any]) -> list[dict[str, Any]]:
+    """Flatten the distance comparison into one row per metric for CSV export."""
+    d = result["distances"]
+    order = [
+        ("naive_kernel", "naive_kernel"),
+        ("detector_logical", "detector_logical"),
+        ("benign_quotient_Bstab", "benign_quotient_Bstab"),
+        ("benign_quotient_Bmax", "benign_quotient_Bmax"),
+        ("bad_fault_under_claimed_Bmax", "bad_fault_under_claimed_Bmax"),
+        ("z3_bad_fault_under_claimed_Bmax", "z3_bad_fault_under_claimed_Bmax"),
+        ("bad_fault_under_claimed_Bstab", "bad_fault_under_claimed_Bstab"),
+    ]
+    rows: list[dict[str, Any]] = []
+    for label, key in order:
+        dr = d[key]
+        rows.append({
+            "metric": label,
+            "distance": dr.get("distance"),
+            "status": dr.get("status"),
+            "checked_patterns": dr.get("checked_patterns"),
+            "elapsed_sec": dr.get("elapsed_sec"),
+        })
+    return rows
+
+
+def write_csv_summary(result: dict[str, Any], csv_path: str) -> None:
+    """Write the naive-vs-quotient distance comparison as a one-row-per-metric CSV."""
+    rows = _distance_rows(result)
+    with open(csv_path, "w", newline="") as f:
+        writer = csv.DictWriter(
+            f, fieldnames=["metric", "distance", "status", "checked_patterns", "elapsed_sec"]
+        )
+        writer.writeheader()
+        for row in rows:
+            writer.writerow(row)
+
+
+def render_summary(result: dict[str, Any]) -> str:
+    """Render a short human-readable summary of the certification result."""
+    s = result["summary"]
+    d = result["distances"]
+    v = result["verifier"]
+    lines: list[str] = []
+    lines.append("=" * 70)
+    lines.append("3x3 Floquetified Bacon-Shor: proof-carrying certification summary")
+    lines.append("=" * 70)
+    lines.append(f"target            : {result['target']}")
+    lines.append(
+        f"geometry          : n={s['n']} qubits, L={s['L']} layers, "
+        f"{s['N_faults']} spacetime faults, {s['n_records']} records"
+    )
+    lines.append(
+        f"detectors         : {s['n_detectors']} (rank Delta = {s['rank_Delta']}), "
+        f"rank Lambda = {s['rank_Lambda']}"
+    )
+    lines.append(
+        f"benign subspaces  : rank(B_stab)={s['rank_B_stab']}, "
+        f"rank(B_max)={s['rank_B_max']}, B_stab==B_max: {s['B_stab_eq_B_max']}"
+    )
+    lines.append(f"ISG rank profile  : {s['rank_profile']}  (k = n - rank)")
+    lines.append("-" * 70)
+    lines.append("Distance comparison (the central phenomenon):")
+    lines.append(f"  naive kernel distance      dist(ker Delta)      = {_fmt(d['naive_kernel'])}")
+    lines.append(f"  detector-logical distance                       = {_fmt(d['detector_logical'])}")
+    lines.append(
+        f"  benign quotient (B_stab)   dist(ker Delta / B_stab) = "
+        f"{_fmt(d['benign_quotient_Bstab'])}  [structured witness; incomplete]"
+    )
+    lines.append(
+        f"  benign quotient (B_max)    dist(ker Delta / B_max)  = "
+        f"{_fmt(d['benign_quotient_Bmax'])}  [operative benign space]"
+    )
+    naive_d = d["naive_kernel"].get("distance")
+    quot_d = d["benign_quotient_Bmax"].get("distance")
+    sep = "STRICT (<)" if (naive_d is not None and quot_d is not None and naive_d < quot_d) else "NOT strict"
+    lines.append(
+        f"  => naive ({naive_d}) vs benign-quotient ({quot_d}): {sep} separation"
+    )
+    lines.append("-" * 70)
+    lines.append("Low-weight bad-fault search below claimed distance:")
+    lines.append(f"  brute force (B_max) = {_fmt(d['bad_fault_under_claimed_Bmax'])}")
+    lines.append(f"  z3        (B_max)   = {_fmt(d['z3_bad_fault_under_claimed_Bmax'])}")
+    lines.append("-" * 70)
+    lines.append(f"VERIFIER accepted : {v['accepted']}")
+    for issue in v["issues"]:
+        lines.append(f"  [{issue['severity']}] {issue['code']}: {issue['message']}")
+    lines.append("=" * 70)
+    lines.append("Reproduce: python bacon_shor_floquet.py")
+    return "\n".join(lines) + "\n"
+
+
+def write_summary(result: dict[str, Any], summary_path: str) -> None:
+    with open(summary_path, "w") as f:
+        f.write(render_summary(result))
+
+
 def run(periods: int = 2, claimed_distance: int = 3, json_path: Optional[str] = None) -> dict[str, Any]:
     build = build_bacon_shor(periods=periods)
     maps = build.maps
@@ -367,7 +464,12 @@ def _fmt(dr: dict) -> str:
 
 
 if __name__ == "__main__":
+    import os
+
+    os.makedirs("test_results", exist_ok=True)
     res = run(periods=2, claimed_distance=3, json_path="test_results/bacon_shor_floquet.json")
+    write_csv_summary(res, "test_results/bacon_shor_summary.csv")
+    write_summary(res, "test_results/bacon_shor_summary.txt")
     s = res["summary"]
     print("=" * 70)
     print("3x3 Floquetified Bacon-Shor certification")

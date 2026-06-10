@@ -16,14 +16,28 @@ artifact:
 
 ## Quick start
 
+One command runs everything (tests + demos + the depth-bearing worked example)
+and regenerates all committed artifacts:
+
 ```bash
-python proof_carrying_floquet_full_pipeline.py --demo all --out results
+python run_all.py
 ```
 
-This runs exact demos and writes:
+To run pieces individually:
 
-- `results/all_demo_results.json`
-- `results/summary.csv`
+```bash
+python proof_carrying_floquet_full_pipeline.py --demo all --out results  # four demos
+python bacon_shor_floquet.py            # depth-bearing 3x3 Floquet Bacon-Shor example
+python test_floquet_spacetime.py        # Phase 1-4 intrinsic-construction tests
+python test_bacon_shor_negative.py      # negative / soundness tests
+```
+
+## Committed artifacts
+
+- `results/all_demo_results.json`, `results/summary.csv` — the four demos.
+- `test_results/bacon_shor_floquet.json` — full record for the depth-bearing example.
+- `test_results/bacon_shor_summary.csv` — naive-vs-quotient distance comparison.
+- `test_results/bacon_shor_summary.txt` — short human-readable summary.
 
 ## What it currently validates
 
@@ -34,6 +48,13 @@ This runs exact demos and writes:
    - naive kernel distance = 2,
    - benign quotient distance = 3,
    - detector logical distance = 3.
+5. **Depth-bearing worked example** — the 3x3 Floquetified Bacon-Shor schedule
+   (2 periods, L=5 layers, ideal time-boundary closure). Δ, Λ, and B are built
+   *intrinsically* from the schedule via `floquet_spacetime.build_spacetime_maps`
+   and fed to the trusted checker, which accepts at claimed distance 3. The naive
+   kernel distance `dist(ker Δ) = 2` is strictly below the benign-quotient
+   distance `dist(ker Δ / B_max) = 3`, and no bad fault of weight < 3 exists
+   (UNSAT by brute force and by z3).
 
 ## Intended extension path
 

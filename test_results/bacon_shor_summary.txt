@@ -1,0 +1,23 @@
+======================================================================
+3x3 Floquetified Bacon-Shor: proof-carrying certification summary
+======================================================================
+target            : bacon_shor_3x3_floquet
+geometry          : n=9 qubits, L=5 layers, 159 spacetime faults, 32 records
+detectors         : 16 (rank Delta = 16), rank Lambda = 2
+benign subspaces  : rank(B_stab)=40, rank(B_max)=141, B_stab==B_max: False
+ISG rank profile  : [8, 8, 8, 8, 8, 8]  (k = n - rank)
+----------------------------------------------------------------------
+Distance comparison (the central phenomenon):
+  naive kernel distance      dist(ker Delta)      = 2 (FOUND)
+  detector-logical distance                       = 3 (FOUND)
+  benign quotient (B_stab)   dist(ker Delta / B_stab) = 2 (FOUND)  [structured witness; incomplete]
+  benign quotient (B_max)    dist(ker Delta / B_max)  = 3 (FOUND)  [operative benign space]
+  => naive (2) vs benign-quotient (3): STRICT (<) separation
+----------------------------------------------------------------------
+Low-weight bad-fault search below claimed distance:
+  brute force (B_max) = 3 (UNSAT_BY_EXHAUSTION)
+  z3        (B_max)   = 3 (UNSAT)
+----------------------------------------------------------------------
+VERIFIER accepted : True
+======================================================================
+Reproduce: python bacon_shor_floquet.py

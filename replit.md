@@ -37,8 +37,12 @@ low-weight bad-fault formula).
 - Tests: `test_floquet_spacetime.py` (4 phase tests) + `test_bacon_shor_negative.py` (6 soundness
   tests: corrupt Δ / benign / transport / logical-frame, and an unsealed-boundary weight-1 fault —
   all correctly rejected; baseline accepts).
-- `test_results/bacon_shor_floquet.json` — committed certification artifact (regenerate by running
-  `python bacon_shor_floquet.py`).
+- `test_results/bacon_shor_floquet.json` + `bacon_shor_summary.csv` + `bacon_shor_summary.txt` —
+  committed certification bundle (full JSON record, naive-vs-quotient distance CSV, human-readable
+  summary). Regenerate by running `python bacon_shor_floquet.py`.
+- `run_all.py` — single-command runner: Phase 1–4 tests, negative/soundness tests, the four pipeline
+  demos, and the depth-bearing Bacon–Shor example; regenerates all artifacts and exits nonzero on any
+  failure (doubles as CI). Run with `python run_all.py`.
 - `proof_carrying_floquet_README.md`, `proof_carrying_floquet_requirements.txt`.
 - `attached_assets/Pasted-...txt` — full design transcript (Categories A–G, certificate object,
   soundness theorem, SOTA references). Authoritative source of project intent.
