@@ -38,7 +38,7 @@
           "checked_patterns": 10,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 7.939338684082031e-05,
+          "elapsed_sec": 0.00014281272888183594,
           "name": "bad_fault_under_3",
           "status": "UNSAT_BY_EXHAUSTION",
           "witness": null
@@ -47,7 +47,7 @@
           "checked_patterns": 13,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 9.202957153320312e-05,
+          "elapsed_sec": 9.131431579589844e-05,
           "name": "benign_quotient_distance",
           "status": "FOUND",
           "witness": "1011"
@@ -56,7 +56,7 @@
           "checked_patterns": 13,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 0.00012540817260742188,
+          "elapsed_sec": 9.179115295410156e-05,
           "name": "detector_logical_distance",
           "status": "FOUND",
           "witness": "1011"
@@ -65,7 +65,7 @@
           "checked_patterns": 5,
           "details": {},
           "distance": 2,
-          "elapsed_sec": 3.409385681152344e-05,
+          "elapsed_sec": 3.4332275390625e-05,
           "name": "naive_kernel_distance",
           "status": "FOUND",
           "witness": "1100"
@@ -111,6 +111,12 @@
         "accepted": false,
         "issues": [
           {
+            "code": "MAPS_TAKEN_ON_TRUST",
+            "details": {},
+            "message": "Delta/Lambda were taken on trust (spacetime_maps=False); they were NOT re-derived from the schedule. Acceptance is relative to the supplied maps.",
+            "severity": "WARNING"
+          },
+          {
             "code": "DISTANCE_COUNTEREXAMPLE",
             "details": {
               "weight": 1,
@@ -125,12 +131,13 @@
             "checked_patterns": 31,
             "details": {},
             "distance": 1,
-            "elapsed_sec": 0.0008609294891357422,
+            "elapsed_sec": 0.0009334087371826172,
             "name": "bad_fault_under_3",
             "status": "FOUND",
             "witness": "000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
           },
           "closed_periodic": true,
+          "maps_verified": false,
           "protocol": {
             "S0": {
               "generators": [
@@ -401,7 +408,7 @@
           "checked_patterns": 6,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 5.602836608886719e-05,
+          "elapsed_sec": 4.887580871582031e-05,
           "name": "bad_fault_under_3",
           "status": "UNSAT_BY_EXHAUSTION",
           "witness": null
@@ -410,7 +417,7 @@
           "checked_patterns": 7,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 8.535385131835938e-05,
+          "elapsed_sec": 5.269050598144531e-05,
           "name": "benign_quotient_distance",
           "status": "FOUND",
           "witness": "111"
@@ -419,7 +426,7 @@
           "checked_patterns": 7,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 5.269050598144531e-05,
+          "elapsed_sec": 5.412101745605469e-05,
           "name": "detector_logical_distance",
           "status": "FOUND",
           "witness": "111"
@@ -428,7 +435,7 @@
           "checked_patterns": 7,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 5.078315734863281e-05,
+          "elapsed_sec": 5.030632019042969e-05,
           "name": "naive_kernel_distance",
           "status": "FOUND",
           "witness": "111"
@@ -436,18 +443,26 @@
       },
       "verification": {
         "accepted": true,
-        "issues": [],
+        "issues": [
+          {
+            "code": "MAPS_TAKEN_ON_TRUST",
+            "details": {},
+            "message": "Delta/Lambda were taken on trust (spacetime_maps=False); they were NOT re-derived from the schedule. Acceptance is relative to the supplied maps.",
+            "severity": "WARNING"
+          }
+        ],
         "results": {
           "bad_fault_check": {
             "checked_patterns": 6,
             "details": {},
             "distance": 3,
-            "elapsed_sec": 4.9114227294921875e-05,
+            "elapsed_sec": 5.030632019042969e-05,
             "name": "bad_fault_under_3",
             "status": "UNSAT_BY_EXHAUSTION",
             "witness": null
           },
           "closed_periodic": true,
+          "maps_verified": false,
           "protocol": {
             "S0": {
               "generators": [

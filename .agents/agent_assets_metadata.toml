@@ -1,0 +1,26 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "mS9mkjsWoGzMVqm1D9Hrz"
+uri = "file://figures/fig1_propagation.png"
+type = "image"
+title = "Fig 1 — Undetected ≠ harmful: the two distance witnesses"
+
+[[outputs]]
+id = "3waJsWiebIStATvFV0s24"
+uri = "file://figures/fig2_spectrum.png"
+type = "image"
+title = "Fig 2 — Spacetime weight spectrum (naive 2 < certified 3)"
+
+[[outputs]]
+id = "bE7sLabI9fTpDWQHwCmag"
+uri = "file://figures/fig3_pipeline.png"
+type = "image"
+title = "Fig 3 — Proof-carrying certification: untrusted generator, trusted checker"
+
+[[outputs]]
+id = "vFMbVG__8eQJFg5m6h1Lp"
+uri = "file://figures/fig4_structure.png"
+type = "image"
+title = "Fig 4 — Certified linear-algebra objects (Δ, Λ, filtration)"

@@ -16,6 +16,8 @@ It executes, in order:
   4. The depth-bearing worked example: the 3x3 Floquetified Bacon-Shor schedule
      (bacon_shor_floquet.py), writing the committed results bundle
      test_results/bacon_shor_floquet.json (+ .csv + .txt summary).
+  5. The publication figures (figures/make_figures.py), regenerating the four
+     paper PDFs/PNGs into figures/ from the same certificate data.
 
 Usage:
     python run_all.py
@@ -113,12 +115,29 @@ def step_bacon_shor() -> None:
     )
 
 
+def step_figures() -> None:
+    from figures.make_figures import main as make_figures
+
+    rc = make_figures()
+    if rc != 0:
+        raise RuntimeError(f"make_figures returned nonzero exit code {rc}")
+    expected = [
+        "fig1_propagation", "fig2_spectrum", "fig3_pipeline", "fig4_structure",
+    ]
+    for name in expected:
+        for ext in ("pdf", "png"):
+            path = Path("figures") / f"{name}.{ext}"
+            if not path.exists():
+                raise FileNotFoundError(f"expected figure missing: {path}")
+
+
 def main() -> int:
     steps = [
         ("Phase 1-4 intrinsic-construction tests", step_phase_tests),
         ("Negative / soundness tests (Bacon-Shor checker)", step_negative_tests),
         ("Pipeline demos (four built-in examples)", step_pipeline_demos),
         ("Depth-bearing worked example: 3x3 Floquet Bacon-Shor", step_bacon_shor),
+        ("Publication figures (four paper PDFs/PNGs)", step_figures),
     ]
     results = [(title, _run_step(title, fn)) for title, fn in steps]
 

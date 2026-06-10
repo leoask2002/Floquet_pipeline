@@ -41,8 +41,19 @@ low-weight bad-fault formula).
   committed certification bundle (full JSON record, naive-vs-quotient distance CSV, human-readable
   summary). Regenerate by running `python bacon_shor_floquet.py`.
 - `run_all.py` — single-command runner: Phase 1–4 tests, negative/soundness tests, the four pipeline
-  demos, and the depth-bearing Bacon–Shor example; regenerates all artifacts and exits nonzero on any
-  failure (doubles as CI). Run with `python run_all.py`.
+  demos, the depth-bearing Bacon–Shor example, and the publication figures; regenerates all artifacts
+  and exits nonzero on any failure (doubles as CI). Run with `python run_all.py`.
+- `figures/make_figures.py` — paper figures, derived LIVE from the Bacon–Shor certificate maps
+  (distances/dims/spectrum computed at runtime; the two witness supports `[0,3]`/`[0,9,18]` are the only
+  literals and are self-asserted against the live Δ/Λ — undetected + correctly benign/harmful — so the
+  figures fail loudly rather than mislabel if the build changes), written as vector PDF + PNG into
+  `figures/`: (1) `fig1_propagation` the two
+  distance witnesses on the 3×3 grid (weight-2 benign gauge pair vs weight-3 logical X̄); (2)
+  `fig2_spectrum` the spacetime weight spectrum (undetected faults per weight, benign vs harmful —
+  benign begin at w=2, harmful first at w=3); (3) `fig3_pipeline` the untrusted-generator/trusted-
+  checker certificate flow; (4) `fig4_structure` spy plots of Δ (16×159) & Λ (2×159) + the filtration
+  𝔽₂¹⁵⁹ ⊃ kerΔ(143) ⊃ B_max(141), quotient=2. Run with `python figures/make_figures.py`. The
+  benign/harmful split uses `Λ·e` (an undetected e is benign iff Λ·e=0, since B_max=kerΔ∩kerΛ).
 - `proof_carrying_floquet_README.md`, `proof_carrying_floquet_requirements.txt`.
 - `attached_assets/Pasted-...txt` — full design transcript (Categories A–G, certificate object,
   soundness theorem, SOTA references). Authoritative source of project intent.
@@ -81,8 +92,9 @@ distance / syndrome accessibility); Derks et al. (detector error models); Gidney
 Higgott–Gidney (sparse blossom / PyMatching); Lean-QEC / Veri-QEC / VOQC (machine-checked QEC).
 
 ## Environment notes
-- Python present with `numpy` (2.4.x) and `z3-solver` installed (both used). `stim`, `pymatching`,
-  `python-sat` are DEFERRED (not installed) per locked scope. Use package-management tooling to add.
+- Python present with `numpy` (2.4.x), `z3-solver`, and `matplotlib` (3.10.x, for `figures/`) installed.
+  `stim`, `pymatching`, `python-sat` are DEFERRED (not installed) per locked scope. uv-managed
+  (pyproject.toml + uv.lock); use package-management tooling (`uv add ...`) to add more.
 - No workflow configured (these are batch scripts, not a server). Run targets directly, e.g.
   `python bacon_shor_floquet.py`, `python test_floquet_spacetime.py`, `python test_bacon_shor_negative.py`.
 
