@@ -27,7 +27,7 @@
       "witness": "100100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
       "status": "FOUND",
       "checked_patterns": 162,
-      "elapsed_sec": 0.0014111995697021484,
+      "elapsed_sec": 0.0012807846069335938,
       "details": {}
     },
     "detector_logical": {
@@ -36,7 +36,7 @@
       "witness": "100000000100000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
       "status": "FOUND",
       "checked_patterns": 13957,
-      "elapsed_sec": 0.10891985893249512,
+      "elapsed_sec": 0.10780549049377441,
       "details": {}
     },
     "benign_quotient_Bstab": {
@@ -45,7 +45,7 @@
       "witness": "100100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
       "status": "FOUND",
       "checked_patterns": 162,
-      "elapsed_sec": 0.0012328624725341797,
+      "elapsed_sec": 0.001241922378540039,
       "details": {}
     },
     "benign_quotient_Bmax": {
@@ -54,7 +54,7 @@
       "witness": "100000000100000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
       "status": "FOUND",
       "checked_patterns": 13957,
-      "elapsed_sec": 0.10777997970581055,
+      "elapsed_sec": 0.1077580451965332,
       "details": {}
     },
     "bad_fault_under_claimed_Bmax": {
@@ -63,7 +63,7 @@
       "witness": null,
       "status": "UNSAT_BY_EXHAUSTION",
       "checked_patterns": 12720,
-      "elapsed_sec": 0.11838006973266602,
+      "elapsed_sec": 0.11708259582519531,
       "details": {}
     },
     "z3_bad_fault_under_claimed_Bmax": {
@@ -72,7 +72,7 @@
       "witness": null,
       "status": "UNSAT",
       "checked_patterns": 0,
-      "elapsed_sec": 0.09643697738647461,
+      "elapsed_sec": 0.0924525260925293,
       "details": {}
     },
     "bad_fault_under_claimed_Bstab": {
@@ -81,7 +81,7 @@
       "witness": "100100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
       "status": "FOUND",
       "checked_patterns": 162,
-      "elapsed_sec": 0.0016341209411621094,
+      "elapsed_sec": 0.0016384124755859375,
       "details": {}
     }
   },
@@ -89,13 +89,14 @@
     "accepted": true,
     "issues": [],
     "results": {
+      "maps_verified": true,
       "bad_fault_check": {
         "name": "bad_fault_under_3",
         "distance": 3,
         "witness": null,
         "status": "UNSAT_BY_EXHAUSTION",
         "checked_patterns": 12720,
-        "elapsed_sec": 0.11846613883972168,
+        "elapsed_sec": 0.11756634712219238,
         "details": {}
       },
       "rank_profile": [

@@ -193,9 +193,13 @@ def build_bacon_shor(periods: int = 2, seal_boundary: bool = True) -> BaconShorB
 
     # Ideal final readout layer: measure all generators of S_final.
     layers_raw = base_layers_raw + [S_final.generators.copy()]
-    schedule = UnrolledSchedule(space=space, S_init=S_init, layers=layers_raw)
-    L = schedule.L
 
+    # Build the protocol first so its MeasurementLayers canonicalise each layer
+    # (rowspace_basis). The spacetime schedule MUST reuse these same canonical
+    # measurement matrices: the trusted checker re-derives the maps from
+    # protocol.layers, and building the schedule from the raw matrices would give
+    # a different record basis (hence different detectors Delta) that fails the
+    # schedule-recomputation check.
     protocol = FloquetProtocol(
         space=space,
         S0=S0,
@@ -205,6 +209,12 @@ def build_bacon_shor(periods: int = 2, seal_boundary: bool = True) -> BaconShorB
         ],
         name="bacon_shor_floquet",
     )
+    schedule = UnrolledSchedule(
+        space=space,
+        S_init=S0.generators,
+        layers=[layer.measurements for layer in protocol.layers],
+    )
+    L = schedule.L
 
     # Canonical stabilizer sequence + record functionals (single source of truth).
     prop = propagate_records(schedule)
@@ -285,11 +295,17 @@ def assemble_certificate(build: BaconShorBuild, claimed_distance: int = 3) -> Fl
         maps=lfm,
         benign=benign,
         claimed_distance=claimed_distance,
+        # Trust model: the checker re-derives Delta/Lambda from the schedule under
+        # this declared boundary closure and requires equality (no trusted maps).
+        spacetime_maps=True,
+        max_pauli_slot=build.L - 1,
+        ideal_readout=True,
         metadata={
             "target": "bacon_shor_3x3_floquet",
             "periods": (build.L - 1) // 2,
             "benign_space": "B_max = ker(Delta) ∩ ker(Lambda)",
             "structured_witness_rank_B_stab": int(GF2.rank(maps.B_stab)),
+            "boundary_closure": {"max_pauli_slot": build.L - 1, "ideal_readout": True},
         },
     )
 

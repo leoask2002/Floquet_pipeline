@@ -1217,6 +1217,13 @@ class FloquetCertificate:
     claimed_distance: Optional[int] = None
     period_action: Optional[np.ndarray] = None
     metadata: dict[str, Any] = field(default_factory=dict)
+    # Trust model: when True the checker re-derives the intrinsic spacetime maps
+    # (Delta, Lambda) from protocol+frames+transport and requires equality with
+    # the supplied `maps`, so generator-supplied maps are NOT taken on trust.
+    # The boundary conventions below are the declared (checked) fault-model closure.
+    spacetime_maps: bool = False
+    max_pauli_slot: Optional[int] = None
+    ideal_readout: bool = False
 
 
 @dataclass
@@ -1370,6 +1377,23 @@ class FloquetVerifier:
             if cert.fault_model is not None and cert.fault_model.N != maps.N:
                 report.fail("FAULT_MODEL_DIM_MISMATCH", "fault model size and map columns differ.")
 
+            # Trust model: do NOT trust generator-supplied Delta/Lambda. Re-derive
+            # the intrinsic spacetime maps from the (trusted) schedule + frames +
+            # transport under the declared boundary closure and require equality.
+            if cert.spacetime_maps:
+                report.results["maps_verified"] = self._check_maps_from_schedule(cert, report)
+            else:
+                # Maps were supplied but not re-derived: record that the accept (if
+                # any) rests on TRUSTING the generator's maps, so a consumer cannot
+                # mistake a trusting-accept for a checker-verified one.
+                report.results["maps_verified"] = False
+                report.warn(
+                    "MAPS_TAKEN_ON_TRUST",
+                    "Delta/Lambda were taken on trust (spacetime_maps=False); they "
+                    "were NOT re-derived from the schedule. Acceptance is relative to "
+                    "the supplied maps.",
+                )
+
             if not np.all((maps.Delta @ benign.B.T) % 2 == 0):
                 report.fail("BENIGN_DETECTED", "Some benign generator is detected by Delta.")
             if not np.all((maps.Lambda @ benign.B.T) % 2 == 0):
@@ -1397,6 +1421,105 @@ class FloquetVerifier:
         report.results["closed_periodic"] = protocol.is_closed_periodic()
         report.results["protocol"] = protocol.to_dict()
         return report
+
+    def _check_maps_from_schedule(self, cert: "FloquetCertificate", report: "VerificationReport") -> bool:
+        """Re-derive Delta/Lambda from the schedule and require equality.
+
+        Honours the "untrusted generator + trusted checker" model: the schedule
+        (cert.protocol) and the already-validated frames/transport are the trusted
+        inputs; the checker recomputes the intrinsic spacetime maps under the
+        declared boundary closure (max_pauli_slot, ideal_readout) and rejects any
+        certificate whose supplied Delta/Lambda do not match.
+
+        The declared closure fields are NOT trusted either: a closure that *shrinks*
+        the fault model (capping the Pauli slot below L-1, or declaring an ideal
+        readout the final layer does not actually implement) would let an adversary
+        certify an inflated distance even with self-consistent maps, so both are
+        validated against the schedule before the equality check is trusted.
+
+        Returns True iff the maps were re-derived and matched (no derivation/closure
+        failure was raised).
+        """
+        # Lazy import to avoid a module-load circular dependency.
+        from floquet_spacetime import build_spacetime_maps, UnrolledSchedule
+
+        protocol = cert.protocol
+        maps = cert.maps
+        try:
+            schedule = UnrolledSchedule(
+                space=protocol.space,
+                S_init=protocol.S0.generators,
+                layers=[layer.measurements for layer in protocol.layers],
+            )
+            recomputed = build_spacetime_maps(
+                schedule,
+                cert.logical_frames,
+                cert.transport_witnesses,
+                cert.k,
+                max_pauli_slot=cert.max_pauli_slot,
+                ideal_readout=cert.ideal_readout,
+            )
+        except Exception as exc:  # defensive: a malformed schedule is a rejection
+            report.fail(
+                "MAPS_RECOMPUTE_FAILED",
+                f"Could not re-derive intrinsic maps from schedule: {exc}",
+            )
+            return False
+
+        ok = True
+
+        # --- Closure soundness (declared fields are untrusted) --------------------
+        # Pauli-slot cap: a sound finite experiment must include every Pauli slot
+        # 0..L-1. None (slot L included, unsealed) only ADDS faults, so it can only
+        # lower the distance and is safe; a cap below L-1 DROPS faults and inflates
+        # the distance, so it is rejected.
+        L = schedule.L
+        if cert.max_pauli_slot is not None and cert.max_pauli_slot < L - 1:
+            ok = False
+            report.fail(
+                "CLOSURE_PAULI_SLOT_UNSOUND",
+                "Declared max_pauli_slot truncates the spacetime fault model below "
+                "slot L-1, excluding legitimate Pauli faults and inflating distance.",
+                max_pauli_slot=cert.max_pauli_slot,
+                required_min=L - 1,
+            )
+
+        # Ideal readout: declaring the final layer's records noiseless is only sound
+        # if that layer actually reads out the complete pre-readout stabilizer group
+        # (its rowspace must contain the ISG just before the readout layer).
+        if cert.ideal_readout:
+            stabs = recomputed.prop.stabs
+            readout_layer = schedule.layers[-1]
+            pre_readout = stabs[-2].generators
+            stacked = np.vstack([readout_layer, pre_readout]) if pre_readout.size else readout_layer
+            if GF2.rank(stacked) != GF2.rank(readout_layer):
+                ok = False
+                report.fail(
+                    "CLOSURE_READOUT_NOT_IDEAL",
+                    "ideal_readout=True but the final layer does not read out the full "
+                    "pre-readout stabilizer group; its records cannot be assumed noiseless.",
+                )
+
+        # --- Map equality ---------------------------------------------------------
+        rD, sD = recomputed.Delta % 2, maps.Delta % 2
+        if rD.shape != sD.shape or not np.array_equal(rD, sD):
+            ok = False
+            report.fail(
+                "DELTA_NOT_DERIVED_FROM_SCHEDULE",
+                "Supplied Delta does not match the map re-derived from the schedule.",
+                recomputed_shape=rD.shape,
+                supplied_shape=sD.shape,
+            )
+        rL, sL = recomputed.Lambda_total % 2, maps.Lambda % 2
+        if rL.shape != sL.shape or not np.array_equal(rL, sL):
+            ok = False
+            report.fail(
+                "LAMBDA_NOT_DERIVED_FROM_SCHEDULE",
+                "Supplied Lambda does not match the map re-derived from the schedule.",
+                recomputed_shape=rL.shape,
+                supplied_shape=sL.shape,
+            )
+        return ok
 
 
 # =============================================================================

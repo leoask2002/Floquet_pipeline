@@ -43,13 +43,32 @@ low-weight bad-fault formula).
 - `attached_assets/Pasted-...txt` — full design transcript (Categories A–G, certificate object,
   soundness theorem, SOTA references). Authoritative source of project intent.
 
-## Known open item (trust model)
-- `FloquetVerifier` currently trusts the generator-supplied `Delta`/`Lambda`/`B`; it does NOT yet
-  re-derive them from the schedule. To fully honour "untrusted generator + trusted checker," the
-  checker must recompute the intrinsic maps from `cert.protocol`+frames+transport and require
-  equality, and record `max_pauli_slot`/`ideal_readout` as checked fields. See
-  `.agents/memory/floquet-project.md`. The current artifact is still correct because the same
-  trusted in-process code both builds and certifies.
+## Trust model (closed)
+- `FloquetVerifier` now honours "untrusted generator + trusted checker": when a certificate sets
+  `spacetime_maps=True`, the checker re-derives `Delta`/`Lambda` (incl. `Theta`) from
+  `cert.protocol` + frames + transport via `build_spacetime_maps` under the certificate's declared
+  boundary closure and requires *exact* GF(2) equality, failing `DELTA_NOT_DERIVED_FROM_SCHEDULE` /
+  `LAMBDA_NOT_DERIVED_FROM_SCHEDULE` on mismatch. The Bacon–Shor certificate sets these fields.
+- The declared closure fields are themselves UNTRUSTED and validated against the schedule (a closure
+  that *shrinks* the fault model could certify an inflated distance even with self-consistent maps):
+  `max_pauli_slot < L-1` is rejected (`CLOSURE_PAULI_SLOT_UNSOUND`; `None`/≥`L-1` only add faults so
+  are safe), and `ideal_readout=True` requires the final layer's rowspace to contain the pre-readout
+  ISG else `CLOSURE_READOUT_NOT_IDEAL`.
+- Recomputation is gated on `spacetime_maps` so the static `FaultModel`-based demos (which do not use
+  the spacetime builder) are unaffected. The report records `results["maps_verified"]`; when maps are
+  supplied WITHOUT `spacetime_maps=True` the checker emits warning `MAPS_TAKEN_ON_TRUST` and sets
+  `maps_verified=False`, so a trusting-accept is never mistaken for a checker-verified one.
+- Negative tests: `test_fabricated_maps_rejected_by_recomputation` (self-consistent fabricated
+  `Lambda=0` + `B=ker(Delta)`: accepted when map-trusting, rejected `LAMBDA_NOT_DERIVED_FROM_SCHEDULE`
+  when trusted) and `test_truncated_pauli_slot_closure_rejected` (honest maps under a truncated
+  `max_pauli_slot=0` closure: rejected `CLOSURE_PAULI_SLOT_UNSOUND`).
+- SINGLE-SOURCE-OF-TRUTH requirement: the schedule that builds the maps must use the *canonicalised*
+  `protocol.layers[t].measurements` (not raw matrices), since `MeasurementLayer` re-bases each layer
+  and detectors are record-basis-dependent. (Side effect: canonicalisation forbids redundant
+  measurement rows per layer; moot for Bacon–Shor where all layers are independent.)
+- CAVEAT: a certificate with `claimed_distance=None` runs NO distance check, and `accepted=True`
+  then carries no distance claim — read `results["maps_verified"]` and the presence of a
+  `bad_fault_check` result, not bare `accepted`, before treating an accept as a certified distance.
 
 ## Key references (literature basis)
 Hastings–Haah (dynamically generated logical qubits); Blackwell–Haah (Floquet code distance via

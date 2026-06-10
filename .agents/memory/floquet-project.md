@@ -55,17 +55,35 @@ measflip → spurious weight-2 logical fault. Without (2), a post-readout logica
 the negative test (weight-1 `DISTANCE_COUNTEREXAMPLE`). The certified distance is therefore
 *conditional on ideal time-boundary closure* — scope it that way.
 
-## KNOWN trust-model gap (checker trusts supplied maps)
-**Rule:** `FloquetVerifier` currently takes `cert.maps` (Δ, Λ) and `cert.benign` on trust; it checks
-everything *relative to* those supplied maps. To honour "untrusted generator + trusted checker," the
-checker must independently recompute Ω, Δ, Θ, Λ from `cert.protocol` + frames + transport (via
-`build_spacetime_maps`) and require equality, and record the boundary conventions
-(`max_pauli_slot`, `ideal_readout`) as *checked* certificate fields.
+## Trust-model gap CLOSED (checker re-derives maps from schedule)
+**Rule:** A certificate that sets `spacetime_maps=True` triggers the checker to independently
+recompute Δ, Θ, Λ from `cert.protocol` + frames + transport (via `build_spacetime_maps`) under the
+certificate's declared boundary closure (`max_pauli_slot`, `ideal_readout` are now *checked*
+fields) and require *exact* GF(2) equality (fails `DELTA_/LAMBDA_NOT_DERIVED_FROM_SCHEDULE`).
+Recomputation is GATED on `spacetime_maps` so static `FaultModel`-based demos (no spacetime builder)
+stay valid. Only Δ/Λ need recomputing — frames/transport are already validated and the schedule
+(`cert.protocol`) is the trusted input; `B` need not be recomputed.
 
-**Why:** Otherwise an adversarial generator can supply fabricated Δ/Λ (e.g. Δ=identity) with a
-matching `B` and pass every check on a distance-1 schedule. In the current artifact the same trusted
-in-process code both builds and certifies, so results are correct — but that silently enlarges the
-trusted base and is not enforced by the checker.
+**Why:** Otherwise an adversarial generator supplies fabricated Δ/Λ (e.g. Λ=0) with a matching
+`B=ker(Δ)` and passes every map-relative check on a low-distance schedule. Covered by
+`test_fabricated_maps_rejected_by_recomputation` (accepted when map-trusting, rejected when trusted).
 
-**How to apply:** Before claiming the trust model in the manuscript, close this gap and add a
-negative test feeding a fabricated-but-self-consistent Δ/Λ/B certificate.
+**Closure fields are ALSO untrusted.** Re-deriving Δ/Λ is not enough: the generator-declared
+boundary closure (`max_pauli_slot`, `ideal_readout`) can SHRINK the fault model so honest maps under
+that shrunk model certify an inflated distance. The checker must validate the closure against the
+schedule: reject `max_pauli_slot < L-1` (`CLOSURE_PAULI_SLOT_UNSOUND` — None/≥L-1 only ADD faults so
+are safe; <L-1 drops real faults), and require the final layer's rowspace ⊇ pre-readout ISG when
+`ideal_readout=True` (`CLOSURE_READOUT_NOT_IDEAL`). Soundness asymmetry: a closure that enlarges the
+fault set can only LOWER distance (safe); one that shrinks it can INFLATE distance (must reject).
+Covered by `test_truncated_pauli_slot_closure_rejected`.
+
+**Verified-vs-trusted signal.** Gating on `spacetime_maps` is itself generator-controlled, so an
+accept must say WHICH it is: the report sets `results["maps_verified"]`, and when maps are supplied
+without `spacetime_maps=True` it warns `MAPS_TAKEN_ON_TRUST` (warning, not failure — static demos
+still accept). Never read a bare `accepted=True` as "maps verified"; check `maps_verified`.
+
+**How to apply (pitfall):** The maps and the checker's recomputation MUST share ONE source of
+truth for the measurement matrices. `MeasurementLayer.__post_init__` canonicalises each layer via
+`rowspace_basis`, and detectors are *record-basis-dependent* — so build the spacetime schedule from
+`protocol.layers[t].measurements` (canonical), NOT from the raw matrices. Building from raw matrices
+gives a different record basis → different Δ rowspace → spurious `DELTA_NOT_DERIVED_FROM_SCHEDULE`.
