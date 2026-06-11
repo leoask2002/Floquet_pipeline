@@ -16,6 +16,9 @@ It executes, in order:
   4. DRAT proof-carrying tests for the bad-fault UNSAT certificate
      (test_drat_artifact.py) -- skipped with a notice if cadical/drat-trim
      are not on PATH.
+  4b. The independent soundness audit harness (audit_soundness_checks.py):
+     21 checks that re-derive the spacetime maps and confirm the checker
+     enforces exactly ker(Delta) cap W_{<d} subseteq B.
   5. The four built-in pipeline demos (proof_carrying_floquet_full_pipeline.py),
      writing results/all_demo_results.json and results/summary.csv.
   6. The depth-bearing worked example: the 3x3 Floquetified Bacon-Shor schedule
@@ -106,6 +109,16 @@ def step_drat_tests() -> None:
     t.test_wrong_distance_proof_rejected()
     t.test_overclaim_sat_counterexample()
     print("  all 5 DRAT proof-carrying tests passed")
+
+
+def step_audit_soundness() -> None:
+    from audit_soundness_checks import main as audit_main
+
+    rc = audit_main()
+    if rc != 0:
+        raise RuntimeError(
+            f"audit_soundness_checks reported failures (exit code {rc})"
+        )
 
 
 def step_pipeline_demos() -> None:
@@ -223,6 +236,7 @@ def main() -> int:
         ("Negative / soundness tests (Bacon-Shor checker)", step_negative_tests),
         ("Theta negative / soundness tests (time-dependent example)", step_theta_negative),
         ("DRAT proof-carrying tests (bad-fault UNSAT certificate)", step_drat_tests),
+        ("Independent soundness audit harness (21 checks)", step_audit_soundness),
         ("Pipeline demos (four built-in examples)", step_pipeline_demos),
         ("Depth-bearing worked example: 3x3 Floquet Bacon-Shor", step_bacon_shor),
         ("Time-dependent (Theta) worked example: n=4 [[4,1,2]]", step_theta_example),

@@ -38,7 +38,7 @@
           "checked_patterns": 10,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 7.963180541992188e-05,
+          "elapsed_sec": 0.00013637542724609375,
           "name": "bad_fault_under_3",
           "status": "UNSAT_BY_EXHAUSTION",
           "witness": null
@@ -47,7 +47,7 @@
           "checked_patterns": 13,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 9.1552734375e-05,
+          "elapsed_sec": 0.0001609325408935547,
           "name": "benign_quotient_distance",
           "status": "FOUND",
           "witness": "1011"
@@ -56,7 +56,7 @@
           "checked_patterns": 13,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 9.131431579589844e-05,
+          "elapsed_sec": 0.00011444091796875,
           "name": "detector_logical_distance",
           "status": "FOUND",
           "witness": "1011"
@@ -65,7 +65,7 @@
           "checked_patterns": 5,
           "details": {},
           "distance": 2,
-          "elapsed_sec": 3.409385681152344e-05,
+          "elapsed_sec": 4.291534423828125e-05,
           "name": "naive_kernel_distance",
           "status": "FOUND",
           "witness": "1100"
@@ -131,7 +131,7 @@
             "checked_patterns": 31,
             "details": {},
             "distance": 1,
-            "elapsed_sec": 0.0009448528289794922,
+            "elapsed_sec": 0.0011873245239257812,
             "name": "bad_fault_under_3",
             "status": "FOUND",
             "witness": "000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
@@ -408,7 +408,7 @@
           "checked_patterns": 6,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 5.0067901611328125e-05,
+          "elapsed_sec": 6.508827209472656e-05,
           "name": "bad_fault_under_3",
           "status": "UNSAT_BY_EXHAUSTION",
           "witness": null
@@ -417,7 +417,7 @@
           "checked_patterns": 7,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 5.030632019042969e-05,
+          "elapsed_sec": 6.341934204101562e-05,
           "name": "benign_quotient_distance",
           "status": "FOUND",
           "witness": "111"
@@ -426,7 +426,7 @@
           "checked_patterns": 7,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 5.412101745605469e-05,
+          "elapsed_sec": 6.628036499023438e-05,
           "name": "detector_logical_distance",
           "status": "FOUND",
           "witness": "111"
@@ -435,7 +435,7 @@
           "checked_patterns": 7,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 0.00013065338134765625,
+          "elapsed_sec": 6.508827209472656e-05,
           "name": "naive_kernel_distance",
           "status": "FOUND",
           "witness": "111"
@@ -456,7 +456,7 @@
             "checked_patterns": 6,
             "details": {},
             "distance": 3,
-            "elapsed_sec": 7.271766662597656e-05,
+            "elapsed_sec": 6.389617919921875e-05,
             "name": "bad_fault_under_3",
             "status": "UNSAT_BY_EXHAUSTION",
             "witness": null

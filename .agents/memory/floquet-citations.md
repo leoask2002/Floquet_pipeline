@@ -24,8 +24,9 @@ project's novelty must NOT overlap rows marked NOT-NOVEL in `sota_novelty_audit.
   Sharpest comparison — SAT-backed machine-checked distance certs for STATIC stabilizer codes;
   motivates the "trust gap." Our delta = lifting this to the spacetime quotient ker Δ / B.
 - **Veri-QEC**, "Efficient Formal Verification of Quantum Error Correcting Programs," arXiv:2504.07732.
-- **Rodatz–Peham–Kissinger**, "Fault Tolerance by Construction," arXiv:2506.17181 (2026). Adjacent —
+- **Rodatz–Poór–Kissinger**, "Fault Tolerance by Construction," arXiv:2506.17181 (2025). Adjacent —
   ZX/rewrite "by construction" vs. our algebraic proof-carrying certificate. MUST be contrasted.
+  (NB: third author is Boldizsár **Poór**, NOT Peham — easy to misattribute; first arXiv = 2025.)
 
 **Headline contribution (defensible):** proof-carrying bridge — lift SAT-backed machine-checked
 distance certification from static S⊥/S (Lean-QEC) to the Floquet spacetime quotient ker Δ / B

@@ -1,6 +1,5 @@
 % Bibliography for "Proof-Carrying Certification of Fault-Tolerant Floquet QEC Protocols"
-% IDs and venues sourced from sota_novelty_audit.md (verified against arXiv during that audit).
-% NOTE: a few venue/year fields are best-effort and flagged in paper/notes.md; verify at submission.
+% Author lists and arXiv identifiers verified against arXiv/journal sources.
 
 @article{HastingsHaah2021,
   author  = {Hastings, Matthew B. and Haah, Jeongwan},
@@ -16,8 +15,8 @@
 }
 
 @misc{BlackwellHaah2025,
-  author = {Blackwell, (TODO) and Haah, Jeongwan},
-  title  = {The code distance of Floquet codes},
+  author = {Blackwell, Keller and Haah, Jeongwan},
+  title  = {The Code Distance of Floquet Codes},
   year   = {2025},
   eprint = {2510.05549},
   archivePrefix = {arXiv},
@@ -27,23 +26,26 @@
             subspace generalizing stabilizers.}
 }
 
-@article{FuGottesman2025,
-  author  = {Fu, (TODO) and Gottesman, Daniel},
+@misc{FuGottesman2025,
+  author  = {Fu, Esther Xiaozhen and Gottesman, Daniel},
   title   = {Error Correction in Dynamical Codes},
-  journal = {Quantum},
-  year    = {2025},
+  year    = {2024},
   eprint  = {2403.04163},
   archivePrefix = {arXiv},
-  primaryClass  = {quant-ph}
+  primaryClass  = {quant-ph},
+  note    = {Dynamical-code distance depends on syndrome accessibility through the
+             measurement sequence (bounded inference).}
 }
 
 @article{Derks2025DEM,
-  author  = {Derks, (TODO) and Townsend-Teague, (TODO) and Burchards, (TODO) and Eisert, Jens},
-  title   = {Designing fault-tolerant circuits using detector error models},
+  author  = {Derks, Peter-Jan H. S. and Townsend-Teague, Alex and
+             Burchards, Ansgar G. and Eisert, Jens},
+  title   = {Designing Fault-Tolerant Circuits Using Detector Error Models},
   journal = {Quantum},
   volume  = {9},
   pages   = {1905},
   year    = {2025},
+  doi     = {10.22331/q-2025-11-06-1905},
   eprint  = {2407.13826},
   archivePrefix = {arXiv},
   primaryClass  = {quant-ph}
@@ -73,40 +75,45 @@
 }
 
 @misc{LeanQEC2026,
-  author = {{Lean-QEC authors (TODO)}},
-  title  = {Lean-QEC: machine-checked stabilizer-code distance certificates in Lean~4},
+  author = {Ehatamm, Mattias and others},
+  title  = {End-to-End Formalization of Quantum Error Correction},
   year   = {2026},
   eprint = {2605.16523},
   archivePrefix = {arXiv},
   primaryClass  = {quant-ph},
-  note   = {SAT-backed, machine-checked distance certificates for static stabilizer codes;
-            the conceptual template lifted here to the Floquet setting.}
+  note   = {Lean~4 formalization of stabilizer-code theory with SAT-backed,
+            machine-checked distance certificates; the conceptual template lifted
+            here to the Floquet setting.}
 }
 
-@misc{VeriQEC2025,
-  author = {{Veri-QEC authors (TODO)}},
-  title  = {Veri-QEC: efficient formal verification of quantum error-correcting programs},
-  year   = {2025},
-  eprint = {2504.07732},
+@article{VeriQEC2025,
+  author  = {Huang, Qifan and Zhou, Li and Fang, Wang and Zhao, Mengyu and Ying, Mingsheng},
+  title   = {Efficient Formal Verification of Quantum Error Correcting Programs},
+  journal = {Proc. ACM Program. Lang.},
+  year    = {2025},
+  doi     = {10.1145/3729293},
+  eprint  = {2504.07732},
   archivePrefix = {arXiv},
-  primaryClass  = {quant-ph}
+  primaryClass  = {cs.PL},
+  note    = {PLDI 2025.}
 }
 
 @inproceedings{VOQC2021,
   author    = {Hietala, Kesha and Rand, Robert and Hung, Shih-Han and Wu, Xiaodi and
                Hicks, Michael},
-  title     = {A verified optimizer for Quantum circuits},
+  title     = {A Verified Optimizer for Quantum Circuits},
   booktitle = {Proc. ACM Program. Lang. (POPL)},
   year      = {2021},
+  doi       = {10.1145/3434318},
   eprint    = {1912.02250},
   archivePrefix = {arXiv},
   primaryClass  = {quant-ph}
 }
 
 @misc{Rodatz2026FTbyConstruction,
-  author = {Rodatz, (TODO) and Peham, (TODO) and Kissinger, Aleks},
+  author = {Rodatz, Benjamin and Po{\'o}r, Boldizs{\'a}r and Kissinger, Aleks},
   title  = {Fault Tolerance by Construction},
-  year   = {2026},
+  year   = {2025},
   eprint = {2506.17181},
   archivePrefix = {arXiv},
   primaryClass  = {quant-ph},

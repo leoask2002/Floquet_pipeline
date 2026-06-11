@@ -1,4 +1,4 @@
-# Proof-Carrying Synthesis of Fault-Tolerant Floquet QEC Protocols
+# Proof-Carrying Certification of Fault-Tolerant Floquet QEC Protocols
 
 ## Project overview
 Research artifact for a manuscript on **proof-carrying certification (and, optionally, synthesis)
@@ -110,12 +110,18 @@ low-weight bad-fault formula).
   is an independent re-checkable witness, NOT a replacement for the brute-force/z3 decision.
 
 ## Manuscript (paper/)
-- `paper/main.tex` — PRX Quantum (REVTeX 4.2 `aps,prxquantum,reprint`) SKELETON: structure,
-  equations, the 4 figures (wired from `../figures/` via `\graphicspath`), and 3 tables
-  (lemma-obligation, comparison-vs-prior-art, results) are WIRED; narrative prose is STUBBED via
-  `\stub{...}`/`\TODO{...}` editorial macros. `paper/refs.bib` — 12 refs (some author/venue fields
-  marked TODO; forward-dated arXiv IDs flagged). `paper/notes.md` — Markdown companion: section→source
-  map, numbers-of-record, bib items to verify, prose fill-in priorities, and the compile caveat.
+- `paper/main.tex` — COMPLETE PRX Quantum manuscript (REVTeX 4.2 `aps,prxquantum,reprint`): full
+  rigorous prose with NO `\stub`/`\TODO` macros (removed). Contains the Soundness Theorem with its
+  lemma-chain proof (D.2–D.9 grounded in actual checker rejection codes), Prop. `B_max` agreement
+  with Blackwell–Haah (largest admissibly-benign space; conservative `B'⊆B_max` under-counts;
+  identity with the BH benign space → certified distance = BH Floquet distance restricted to F),
+  Prop. static reduction (`ker Δ/B_max ≅ S^perp/S`, `d_cert = d(S)`), the two validated boundary
+  closures, a verifier-complexity subsection with REAL CNF sizes (Bacon–Shor d=3 → 1449 vars/4677
+  clauses; Θ-toy d=2 → 459/1491), related-work positioning (pre-empts the obvious objections), and
+  scope/limitations/future. The 4 figures + 3 tables are wired. ONLY author/affiliation/
+  acknowledgments are bracketed placeholders for the author to fill. `paper/refs.bib` — 16 refs with
+  verified author lists + arXiv/journal IDs. `paper/notes.md` — section→source map, numbers of
+  record, compile caveat.
 - COMPILE CAVEAT: NO TeX toolchain is installed (pdflatex/tlmgr absent); main.tex ships UNCOMPILED.
   Structurally sanity-checked (balanced envs/braces, all `\ref`→`\label`, all figures present, all
   `\cite`→bib key). To build where revtex4-2 exists: `cd paper && pdflatex main && bibtex main &&

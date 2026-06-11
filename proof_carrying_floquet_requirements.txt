@@ -1,12 +1,28 @@
-# Minimal dependencies
-numpy>=1.24
+# Python dependencies for the proof-carrying Floquet QEC artifact.
+# Environment is uv-managed (pyproject.toml + uv.lock); prefer `uv add ...`.
+# These pins mirror what the artifact actually imports.
 
-# Optional exact/solver dependencies
+# Core GF(2) linear algebra and all map construction.
+numpy>=2.0
+
+# Exact independent SAT/SMT cross-check of the bad-fault decision (optional but
+# used by the demos and audit; the brute-force search is authoritative without it).
 z3-solver>=4.12
 
-# Optional circuit-level and decoding dependencies for future extensions
-stim>=1.13
-pymatching>=2.1
+# Publication figures (figures/make_figures.py). Not needed for certification.
+matplotlib>=3.8
 
-# Optional SAT tooling, depending on your preferred backend
-python-sat[pblib,aiger]>=1.8.dev0
+# ---------------------------------------------------------------------------
+# SYSTEM (non-pip) tools for the DRAT proof-carrying step:
+#   cadical    -- emits the DRAT refutation
+#   drat-trim  -- re-checks it (invoked with -I)
+# These are provided on PATH via the system package manager (nix), NOT pip.
+# drat_artifact.py degrades gracefully (reports UNAVAILABLE) if they are absent;
+# the brute-force/z3 decision still certifies.
+# ---------------------------------------------------------------------------
+
+# DEFERRED / future work (NOT installed, NOT required by any current target):
+#   stim          -- Stim as an audited untrusted detector-model generator
+#   pymatching    -- sparse-blossom MWPM for empirical logical-error-rate plots
+#   python-sat    -- alternative SAT backend
+# Install only if you pursue those extensions.

@@ -1,9 +1,11 @@
 # Manuscript notes — Proof-Carrying Floquet QEC (PRX Quantum)
 
-Companion to `paper/main.tex`. The `.tex` is a **skeleton**: structure, equations,
-tables, and figures are wired; narrative prose is **stubbed** (`\stub{...}` markers).
-This file is the section-by-section fill-in plan, the source-of-truth map for every
-number/table, and the compile caveat.
+Companion to `paper/main.tex`. The `.tex` is **complete**: full rigorous prose, the
+Soundness Theorem + lemma-chain proof, the `B_max` agreement proposition, the
+static-reduction proposition, the verifier-complexity subsection, related work, and
+scope are all written; there are **no** `\stub`/`\TODO` macros. The only remaining
+author-supplied fields are the bracketed author / affiliation / acknowledgments.
+This file is the source-of-truth map for every number/table and the compile caveat.
 
 ## Build / compile caveat
 
@@ -17,23 +19,23 @@ number/table, and the compile caveat.
   ```
 - Figures are pulled from `../figures/` via `\graphicspath`. For an arXiv/submission
   build, copy `figures/fig{1,2,3,4}_*.pdf` into `paper/figures/`.
-- Editorial macros `\stub{...}` (gray) and `\TODO{...}` (red) must be removed before
-  submission (delete the two `\newcommand` lines and resolve every marker).
+- Structurally checked here: balanced environments/braces, every `\ref`→`\label`
+  resolves, every `\cite`→bib key resolves, all four figures present.
 
 ## Section → source map
 
 | Section | Draws on | Status |
 |---|---|---|
-| Abstract, Intro | `sota_novelty_audit.md` §0, §7 (contribution + non-claims) | prose stub |
-| §II Setting | `AUDIT` Cat. A/B; `floquet_spacetime.py` (ISG update, transport) | prose stub, eq. wired |
-| §III Construction (Ω, Δ, Λ/Θ, B) | `AUDIT` §2 (object table); `floquet_spacetime.py` | prose stub, eqs. wired |
-| §IV Certificate + soundness | `AUDIT` §1.1 (lemma table), §1.3 (B_max tautology), §3.1 (closures) | Table I wired |
-| §V Pipeline (trust, CNF, DRAT) | `drat_artifact.py`; `proof_carrying_floquet_full_pipeline.py` checker | Fig. 3 wired |
-| §VI.A Bacon–Shor | `test_results/bacon_shor_summary.txt` / `.json` | Table III + Figs 1,2,4 wired |
-| §VI.B Θ-toy | `test_results/theta_toy_summary.txt` / `.json` | Table III wired |
-| §VII Related/novelty | `sota_novelty_audit.md` §2, §3, §5 | Table II wired |
-| §VIII Scope/limits | `AUDIT` §5; `sota` §6 | prose stub |
-| Data availability | repo file list + `run_all.py` | prose stub |
+| Abstract, Intro | contribution + non-claims (attribution boundary) | prose complete |
+| §II Setting | `floquet_spacetime.py` (ISG update, transport) | complete |
+| §III Construction (Ω, Δ, Λ/Θ, B) | `floquet_spacetime.py` | complete; Prop. B_max proved |
+| §IV Certificate + soundness | checker obligations (lemma table), closures | Thm + proof; Prop. static reduction |
+| §V Pipeline (trust, CNF, DRAT, complexity) | `drat_artifact.py`; checker | complete; real CNF sizes |
+| §VI.A Bacon–Shor | `test_results/bacon_shor_summary.txt` / `.json` | complete |
+| §VI.B Θ-toy | `test_results/theta_toy_summary.txt` / `.json` | complete |
+| §VII Related/novelty | positioning vs. prior art | Table II + pre-emptive prose |
+| §VIII Scope/limits | scope decisions | complete |
+| Data availability | repo file list + `run_all.py` | complete |
 
 ## Numbers of record (cite these, do not invent)
 
@@ -51,27 +53,24 @@ ISG rank profile [3,3,3,3,3,3] (time-dependent). true distance (with Θ) = **1**
 ZZII@L3): Δe*=0, Λ_pauli e*=[0,0], Λ_total e*=[0,1]. Verifier accepts d=1, rejects d=2
 (DISTANCE_COUNTEREXAMPLE).
 
-## Bib items to verify before submission (`refs.bib`)
+**Bad-fault CNF sizes (verifier-complexity subsection):** Bacon–Shor d=3 (N=159, m=16,
+rank R_B=18) → **1449 variables, 4677 clauses**. Θ-toy d=2 over-claim (N=68, m=6,
+rank R_B=8) → **459 variables, 1491 clauses**. CNF size is O(N(m+d)): m Tseitin XOR
+chains for Δe=0, rank(R_B) parity vars + one OR for e∉B, Sinz at-most-(d-1) counter.
 
-- **Author names marked `(TODO)`**: Blackwell–Haah, Fu–Gottesman, Derks et al.,
-  Rodatz–Peham–Kissinger, Lean-QEC, Veri-QEC — fill full author lists from arXiv.
-- **Forward-dated arXiv IDs** taken verbatim from `sota_novelty_audit.md`:
-  Lean-QEC `2605.16523` (2026) and the FT-by-Construction / Blackwell–Haah 2025–2026
-  entries — confirm IDs, venues, and years at submission time.
-- DOIs filled only where confidently known (Hastings–Haah, Stim, Bacon).
+## Citations (`refs.bib`) — verified
 
-## Prose fill-in priorities (highest first)
-
-1. **Intro contribution + non-claims** — the paper lives or dies on positioning
-   (`sota` R2/R3/R4/R5). Lead with the integration delta, not the distance defn.
-2. **§IV.B B_max tautology paragraph** — state plainly or a reviewer reads the
-   benign check as circular; locate the real content in the Λ/Θ derivation + UNSAT.
-3. **§V.C DRAT** — this is what makes "proof-carrying" literal (closes R7).
-4. **§VI.B Θ example** — the load-bearing time-dependent example (closes R6).
-5. **§IV.C closures + §VIII scope** — distance is conditional; say it, don't bury it.
+All 16 entries have real author lists and arXiv/journal identifiers confirmed against
+source. Notable corrections from the earlier draft: Blackwell = **Keller** Blackwell;
+Fu = **Esther Xiaozhen** Fu; Derks et al. = Derks, Townsend-Teague, Burchards, Eisert
+(Quantum 9:1905, 2025); Lean-QEC real title "End-to-End Formalization of Quantum Error
+Correction" (Ehatamm et al., 2605.16523); Veri-QEC = Huang, Zhou, Fang, Zhao, Ying
+(PLDI 2025, doi 10.1145/3729293); FT-by-Construction third author = **Boldizsár Poór**
+(not Peham), Rodatz–Poór–Kissinger (2506.17181). Fu–Gottesman dated 2024 (arXiv v1).
 
 ## Open (non-blocking) items deferred from the artifact
 
-Period action `A` and bounded-inference witnesses `η_t` are not checked for
-Bacon–Shor; decoder corollary D.12 not realized; completeness vs. Blackwell–Haah
-`B_BH` open; not scaled. All are listed in §VIII and in `AUDIT_soundness_and_gap.md` §5.
+Period action `A` and bounded-inference witnesses `η_t` are checked only when supplied
+(not exercised by the two examples); decoder corollary D.12 is a mathematical corollary,
+not a realized object; a coded static-reduction example (Prop. static reduction is
+proved) is future work; honeycomb / scaling deferred. All are stated in §VIII.
