@@ -1,8 +1,8 @@
 metric,distance,status,checked_patterns,elapsed_sec
-naive_kernel,2,FOUND,162,0.00159454345703125
-detector_logical,3,FOUND,13957,0.13507604598999023
-benign_quotient_Bstab,2,FOUND,162,0.0015408992767333984
-benign_quotient_Bmax,3,FOUND,13957,0.1416456699371338
-bad_fault_under_claimed_Bmax,3,UNSAT_BY_EXHAUSTION,12720,0.15266847610473633
-z3_bad_fault_under_claimed_Bmax,3,UNSAT,0,0.15427923202514648
-bad_fault_under_claimed_Bstab,2,FOUND,162,0.002293825149536133
+naive_kernel,2,FOUND,162,0.001688241958618164
+detector_logical,3,FOUND,13957,0.1369023323059082
+benign_quotient_Bstab,2,FOUND,162,0.0015552043914794922
+benign_quotient_Bmax,3,FOUND,13957,0.14007163047790527
+bad_fault_under_claimed_Bmax,3,UNSAT_BY_EXHAUSTION,12720,0.21059226989746094
+z3_bad_fault_under_claimed_Bmax,3,UNSAT,0,0.11770033836364746
+bad_fault_under_claimed_Bstab,2,FOUND,162,0.0021238327026367188

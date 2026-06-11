@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 from dataclasses import dataclass
 from typing import Any, Optional
 
@@ -393,6 +394,14 @@ def render_summary(result: dict[str, Any]) -> str:
     lines.append("Low-weight bad-fault search below claimed distance:")
     lines.append(f"  brute force (B_max) = {_fmt(d['bad_fault_under_claimed_Bmax'])}")
     lines.append(f"  z3        (B_max)   = {_fmt(d['z3_bad_fault_under_claimed_Bmax'])}")
+    drat = v.get("results", {}).get("bad_fault_drat")
+    if drat is not None:
+        lines.append(
+            f"  DRAT proof pi_d     = {drat.get('status')} "
+            f"(re-emitted CNF re-checked by drat-trim)"
+        )
+    else:
+        lines.append("  DRAT proof pi_d     = not attached (cadical/drat-trim absent)")
     lines.append("-" * 70)
     lines.append(f"VERIFIER accepted : {v['accepted']}")
     for issue in v["issues"]:
@@ -426,8 +435,20 @@ def run(periods: int = 2, claimed_distance: int = 3, json_path: Optional[str] = 
     bad_z3 = DistanceEngine.bad_fault_z3_optional(lfm, benign_max, claimed_distance)
     bad_stab = DistanceEngine.bad_fault_for_claimed_distance(lfm, benign_stab, claimed_distance)
 
-    # Verifier on the full certificate.
+    # Verifier on the full certificate. Make the certificate proof-carrying: when
+    # the cadical/drat-trim toolchain is present, generate an exportable DRAT UNSAT
+    # proof pi_d for the bad-fault formula and attach it, so the trusted checker
+    # re-emits its own CNF and re-verifies the refutation (recording
+    # UNSAT_DRAT_VERIFIED). The proof is an independent re-checkable witness, not a
+    # replacement for the authoritative brute-force/z3 decision.
     cert = assemble_certificate(build, claimed_distance=claimed_distance)
+    from drat_artifact import tools_available, generate_drat_proof
+    pi_d_proof: Optional[str] = None
+    if tools_available():
+        gen = generate_drat_proof(lfm, benign_max, claimed_distance)
+        if gen["status"] == "UNSAT" and gen["proof_drat"]:
+            pi_d_proof = gen["proof_drat"]
+            cert.pi_d = pi_d_proof
     report = FloquetVerifier().verify(cert, exhaustive_distance=True)
 
     summary = maps.summary()
@@ -453,6 +474,13 @@ def run(periods: int = 2, claimed_distance: int = 3, json_path: Optional[str] = 
     if json_path:
         with open(json_path, "w") as f:
             json.dump(result, f, indent=2)
+        # Archive the exportable DRAT refutation next to the JSON so the
+        # proof-carrying claim is reproducible by an external re-checker
+        # (drat-trim -I <cnf> <proof>). Absent the toolchain no proof is written.
+        if pi_d_proof is not None:
+            drat_path = os.path.splitext(json_path)[0] + "_bad_fault.drat"
+            with open(drat_path, "w") as f:
+                f.write(pi_d_proof)
 
     return result
 
@@ -464,8 +492,6 @@ def _fmt(dr: dict) -> str:
 
 
 if __name__ == "__main__":
-    import os
-
     os.makedirs("test_results", exist_ok=True)
     res = run(periods=2, claimed_distance=3, json_path="test_results/bacon_shor_floquet.json")
     write_csv_summary(res, "test_results/bacon_shor_summary.csv")

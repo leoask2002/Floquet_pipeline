@@ -511,7 +511,10 @@ def _demo_maps() -> list[tuple[str, LinearFaultMaps, BenignSubspace, list[int]]]
 
     # Pipeline demos.
     cert5, _ = make_five_qubit_static_example()
-    cases.append(("five_qubit_static", cert5.maps, cert5.benign, [1, 2, 3]))
+    # [[5,1,3]]: bad-fault formula is UNSAT for d in {1,2,3} (no undetectable
+    # non-benign Pauli of weight < 3) and SAT at d=4 (a weight-3 logical), so the
+    # cross-check exercises both branches and confirms the static distance is 3.
+    cases.append(("five_qubit_static", cert5.maps, cert5.benign, [1, 2, 3, 4]))
     certrep, _ = make_repetition_detector_example(claimed_distance=3)
     cases.append(("repetition_detector", certrep.maps, certrep.benign, [1, 2, 3, 4]))
     mapsb, benignb, _ = make_benign_quotient_comparison_example(claimed_distance=3)

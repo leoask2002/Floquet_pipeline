@@ -1,0 +1,579 @@
+I inspected the public repository contents and committed artifacts through GitHub. I did not independently clone/run the full repo in this environment, so the assessment below is based on the repository structure, source files, committed summaries, audit notes, manuscript draft, and raw result files currently visible online.
+
+Executive assessment
+
+The repository has moved the project from a conceptual framework to a credible artifact-backed manuscript candidate. It now contains a full proof-carrying certification architecture, a main manuscript draft, reproducibility scripts, result summaries, figures, audit documents, and two strong technical demonstrations: the 3×3 Floquetified Bacon–Shor example and the Θ-load-bearing time-dependent toy example. The repo’s README states the central move exactly as we formulated it: replace the static quotient S
+⊥
+/S by the Floquet spacetime quotient ker(Δ)/B, with a trust model of “untrusted generator + trusted checker.”
+
+The strongest manuscript claim is now not merely a proposal. It can become:
+
+Proof-carrying certification of finite Floquet QEC protocols via the spacetime quotient kerΔ/B.
+	​
+
+
+However, I would be careful with the word “synthesis.” The repository currently supports “proof-carrying certification” much more strongly than “synthesis,” unless there is a real schedule-generation loop beyond verification. The README and manuscript use “certification,” which is the safer and more defensible title direction.
+
+1. What the repository already contains
+
+The repository is public, has 10 commits, and contains source folders/files for code, results, figures, manuscript, tests, audit files, and scripts. The main directory includes figures, paper, results, scripts, test_results, floquet_spacetime.py, bacon_shor_floquet.py, theta_toy_floquet.py, drat_artifact.py, audit_soundness_checks.py, run_all.py, test files, and the proof-carrying pipeline scaffold.
+
+The README says python run_all.py runs the full test suite, independent soundness audit, demos, worked examples, DRAT cross-check, and figure regeneration; it also lists individual commands for the pipeline demo, Bacon–Shor target, Theta toy, DRAT artifact, soundness audit, and figure generation.
+
+The README describes the source files in a way that maps almost exactly to the manuscript pipeline: proof_carrying_floquet_full_pipeline.py is the core GF(2)/stabilizer/certificate scaffold; floquet_spacetime.py builds Ω, Δ=DΩ, Λ
+total
+	​
+
+, Θ, B
+stab
+	​
+
+, and B
+max
+	​
+
+; bacon_shor_floquet.py is the 3×3 Bacon–Shor demonstration; theta_toy_floquet.py is the genuinely time-dependent [[4,1,2]] example; drat_artifact.py exports/checks DRAT bad-fault certificates; and audit_soundness_checks.py is the independent soundness harness.
+
+The repo also contains a manuscript draft in paper/main.tex, references, notes, committed result artifacts, four figure files in both PDF/PNG form, and a compile caveat that no TeX toolchain was installed in the repo environment.
+
+2. What has been achieved mathematically
+2.1 The central theory is now implemented as a certificate architecture
+
+The paper draft’s abstract states the exact intended contribution: lifting certified distance from the static stabilizer quotient S
+⊥
+/S to the Floquet spacetime quotient kerΔ/B, where Δ is the detector error model and B is a certified benign-fault subspace. It also states that the checker re-derives Δ, the record-dependent logical map Λ, and Θ from the schedule, and checks a proof that no low-weight detector-invisible non-benign fault exists.
+
+This matches the external theory. Blackwell–Haah define Floquet distance as the minimum weight of an undetectable spacetime Pauli error that is not benign, with benign errors forming a binary vector subspace generalizing stabilizers of static Pauli stabilizer codes. Detector error models are also an established circuit-level formalism; Derks et al. explicitly describe detector error models as capturing fault tolerance at the circuit level and applying them to syndrome extraction, measurement schedules, and fault-tolerant procedures.
+
+So the repo’s mathematical contribution is not inventing the distance definition or detector models. The contribution is the proof-carrying bridge: a verifier architecture that promotes kerΔ/B into an explicit checkable object.
+
+2.2 The trust gap around Δ,Λ appears to be addressed
+
+Earlier, the biggest gap was that the theorem was only sound relative to supplied maps Δ,Λ. The audit now says this gap is closed when spacetime_maps=True: the verifier independently recomputes Δ,Θ,Λ from the protocol, frames, and transport using build_spacetime_maps, and rejects fabricated maps with DELTA_NOT_DERIVED_FROM_SCHEDULE / LAMBDA_NOT_DERIVED_FROM_SCHEDULE.
+
+This is extremely important. It upgrades the artifact from “trust the supplied detector/logical maps” to “the checker re-derives the maps.” That is one of the main things reviewers would demand.
+
+2.3 Θ is no longer just theoretical
+
+The audit explicitly states that Θ is rank-zero in the Bacon–Shor target, so that target does not exercise the record-dependent logical branch; but the toy example has nonzero Θ, ΘΩ
+
+=0, and Λ
+total
+	​
+
+ differs from the Pauli-only map on 9 fault columns. The audit also says dropping Θ would be unsound.
+
+The Theta toy summary makes this sharper: for the n=4, L=5 time-dependent [[4,1,2]] example, the true Θ-aware distance is 1, while the Θ-blind Pauli-only distance is 2; a single undetected measurement flip has Δe
+⋆
+=0, Λ
+pauli
+	​
+
+e
+⋆
+=0, but Λ
+total
+	​
+
+e
+⋆
+=[0,1], and the verifier accepts d=1 but rejects the inflated d=2.
+
+This is a strong result because it demonstrates a real mathematical risk: if the logical map ignores record-dependent logical-frame transport, it can over-certify distance.
+
+2.4 The Bacon–Shor example provides the central positive payoff
+
+The 3×3 Floquetified Bacon–Shor script describes a measurement-only Floquet schedule alternating horizontal XX and vertical ZZ gauge layers; the instantaneous stabilizer group alternates between an even and odd stabilizer structure, each of rank n−k=8, encoding k=1 logical qubit.
+
+The committed Bacon–Shor summary reports:
+
+n=9,L=5,N=159 spacetime faults,32 records,16 detectors.
+
+It reports rank Δ=16, rank Λ=2, rank B
+stab
+	​
+
+=40, rank B
+max
+	​
+
+=141, and B
+stab
+	​
+
+
+=B
+max
+	​
+
+. Most importantly, it reports:
+
+d
+naive
+	​
+
+=2,d
+detector-logical
+	​
+
+=3,d
+kerΔ/B
+max
+	​
+
+	​
+
+=3.
+
+It also reports that the low-weight bad-fault search below claimed distance 3 is UNSAT by brute force and by Z3, and that the verifier accepts.
+
+This is the strongest “paper result” currently in the repo. It shows:
+
+dist(kerΔ)=2<dist(kerΔ/B
+max
+	​
+
+)=3.
+
+That is exactly the phenomenon the paper needs: naive detector-kernel distance is too pessimistic because it counts benign undetected faults, while the benign quotient recovers the physically meaningful harmful-fault distance.
+
+2.5 DRAT proof-carrying machinery is present
+
+The DRAT artifact file states that if the bad-fault formula is UNSAT, then every fault of weight <d is detected or benign, and it uses CaDiCaL to emit a DRAT refutation and drat-trim to re-check it clause-by-clause. It explicitly treats the CNF+DRAT pair as a transferable certificate that does not require trusting CaDiCaL, the generator, or the code.
+
+The DRAT cross-check function compares DRAT results against brute-force bad-fault search and expects brute-force UNSAT to match UNSAT_VERIFIED, and brute-force SAT to match a decoded SAT witness.
+
+This is very important for the “proof-carrying” claim. However, the README notes that cadical and drat-trim are system tools and that the DRAT step self-skips if they are absent. Therefore, in the paper, every claim about “DRAT-verified” should be tied to an environment where those tools were actually available, not merely to the code path.
+
+3. What has not been achieved or must be scoped carefully
+3.1 This is certification, not general synthesis
+
+The repository has a strong verifier/certifier story. I do not yet see evidence of a general schedule synthesis loop that produces new schedules from constraints. The README does not present a CEGIS or SAT synthesis engine as a completed artifact; it presents verification, examples, audits, and proof artifacts.
+
+Therefore the final manuscript should be titled and claimed as Proof-Carrying Certification, not Proof-Carrying Synthesis, unless you add a real synthesis algorithm with generated schedules and a synthesis benchmark.
+
+Suggested final title:
+
+Proof-Carrying Certification of Fault-Tolerant Floquet Quantum Error-Correcting Protocols
+	​
+
+
+This matches the repository README and manuscript draft.
+
+3.2 Be careful with the claim B
+max
+	​
+
+= Blackwell–Haah benign space
+
+The paper draft currently says B
+max
+	​
+
+=kerΔ∩kerΛ
+total
+	​
+
+ is exactly the Blackwell–Haah benign space and that the certified distance is the true Floquet distance within the finite fault model.
+
+This is potentially defensible only under explicit assumptions: correct Δ, correct Λ
+total
+	​
+
+, correct time-boundary closure, bounded inference, and a finite fault model F that spans the relevant spacetime Pauli faults. Blackwell–Haah’s result describes benign errors structurally as products of measurement insertions and sandwich pairs, and their theorem applies to bounded-inference dynamical codes.
+
+I would soften the manuscript language from:
+
+“B
+max
+	​
+
+ is exactly the Blackwell–Haah benign space”
+
+to:
+
+“Within the finite fault model and the certified detector/logical semantics, B
+max
+	​
+
+=kerΔ∩kerΛ
+total
+	​
+
+ is the maximal admissibly benign subspace. When the finite model and time-boundary closure faithfully instantiate the Blackwell–Haah steady-stage setting, this quotient agrees with the Blackwell–Haah distance restricted to the chosen fault set.”
+
+That avoids overclaiming and still preserves the contribution.
+
+3.3 The static [[5,1,3]] committed demo artifact is inconsistent
+
+The committed results/summary.csv reports five_qubit_static as accepted=False, with bad_fault_status=FOUND, while also reporting direct static distance 3. The raw all_demo_results.json confirms the issue: five_qubit_static has accepted=false and a DISTANCE_COUNTEREXAMPLE of weight 1, even though metadata reports direct static distance 3.
+
+This looks like a stale or earlier-bug artifact, not a fundamental theory problem, because the Bacon–Shor and Theta results use the later spacetime machinery. But it is dangerous for a paper artifact: reviewers will open results/summary.csv and see a failed static sanity test.
+
+Action required:
+
+Rerun/fix the generic demos and recommit clean results/summary.csv before manuscript synthesis.
+	​
+
+
+Until fixed, do not cite the generic results/summary.csv as evidence. Use test_results/bacon_shor_summary.* and theta_toy_summary.* instead.
+
+3.4 Some proof obligations are still optional or partial
+
+The soundness audit says the logical period action A∈Sp(2k) is only partially enforced: transport witnesses are enforced, but A is checked only if supplied; Bacon–Shor supplies no A. The manuscript draft also says optional fields A,η
+t
+	​
+
+ and the decoder corollary are scoped as future work.
+
+This is acceptable, but the paper must not claim more than the checker enforces. In particular:
+
+If A is not supplied, say the examples certify memory/logical-fault distance, not a certified logical gate action.
+If η
+t
+	​
+
+ bounded-inference witnesses are not exercised, state that bounded inference is assumed/structurally argued for the examples, or include a specific check.
+If the decoder corollary is not implemented, keep it as a theorem, not an artifact result.
+3.5 Time-boundary closures are load-bearing and must be foregrounded
+
+The audit says closure fields max_pauli_slot and ideal_readout are validated because a closure that shrinks the fault model could inflate distance. The Theta toy metadata explicitly uses a terminal Pauli slot closure and keeps the final measurement layer noisy, causing terminal logical readout to depend on a free record through Θ.
+
+Therefore the paper must not hide boundary closures as implementation detail. They belong in the mathematical model and examples section.
+
+Recommended paper language:
+
+All certified distances are finite-experiment distances relative to the declared time-boundary closure. The checker records and validates the closure fields; changing the closure changes the fault model and may change the certified distance.
+
+3.6 No threshold, no arbitrary CPTP noise, no decoder-performance claim
+
+The repo does not claim these, and the final paper should not either. The artifact certifies finite Pauli spacetime-fault distance. It does not prove a threshold, logical error-rate scaling, arbitrary coherent-noise robustness, or decoder optimality beyond the finite bad-fault certificate.
+
+This is consistent with the broader state of the art: exact distance certification is hard, and Lean-QEC frames SAT-backed machine-checked distance certificates as a way to close a trust gap rather than as a universal efficient solver.
+
+4. What each repository component should become in the paper
+Repository component	What it contributes	Where it fits in the paper	Use status
+proof_carrying_floquet_README.md	Project overview, trust model, quick start, file map	Artifact/reproducibility appendix	Use after verifying current commands still pass
+proof_carrying_floquet_full_pipeline.py	GF(2), stabilizer updates, logical transport, verifier scaffold	Implementation section	Use as core artifact, but not as sole evidence
+floquet_spacetime.py	Ω, Δ=DΩ, Θ, Λ
+total
+	​
+
+, B
+stab
+	​
+
+, B
+max
+	​
+
+	Mathematical construction + implementation	Essential; cite as implementation of maps
+bacon_shor_floquet.py	Main positive target: d
+naive
+	​
+
+=2<d
+quotient
+	​
+
+=3	Main results section	Use heavily
+theta_toy_floquet.py	Shows Θ is load-bearing and prevents over-certification	Soundness counterexample / second result	Use heavily
+drat_artifact.py	CNF/DRAT proof-carrying machinery	SAT/DRAT section	Use if toolchain verified in final run
+audit_soundness_checks.py + audit md	Independent checks tying theorem to implementation	Artifact validation / appendix	Use as “sanity audit”
+sota_novelty_audit.md	Honest novelty boundary	Related work / claims discipline	Use to write related-work section
+figures/	Four paper figures	Results and pipeline sections	Use after confirming generated from current data
+paper/main.tex	Existing manuscript draft	Starting point, not final	Use, but revise carefully
+results/summary.csv	Generic demos	Currently problematic	Fix before use
+test_results/bacon_shor_*	Main Bacon–Shor data	Results	Use
+test_results/theta_toy_*	Main Theta toy data	Results	Use
+5. What is right and strong
+
+The strongest elements are:
+
+The claim is narrow and honest. The SOTA audit explicitly says the contribution is real but narrow: not a new distance notion, not a new fault model, but a proof-carrying bridge with kerΔ/B as an explicit certified object.
+The novelty boundary is well documented. The SOTA audit marks the Floquet distance definition, benign-error structure, detector/logical maps, and bounded-inference framing as not novel; it identifies novelty in lifting SAT-backed certification to the spacetime quotient.
+The map-trust gap appears closed in the core checker. The audit says the verifier re-derives Δ,Θ,Λ when spacetime_maps=True, and rejects fabricated supplied maps.
+The Bacon–Shor result demonstrates the quotient payoff. The repo shows a strict separation 2<3 between naive detector-kernel distance and quotient distance, with d=3 accepted.
+The Theta toy demonstrates a real unsoundness mode. Omitting Θ over-certifies distance 2 instead of the true 1, and the true checker rejects the inflated claim.
+The DRAT machinery makes “proof-carrying” literal when the toolchain is available. The code emits CNF/DRAT and re-checks the proof against the checker’s own re-emitted formula.
+6. What is wrong, risky, or incomplete
+Must fix before manuscript synthesis
+Stale failed generic result. results/summary.csv and test_results/summary.csv report five_qubit_static failed despite direct static distance 3. This must be fixed or removed.
+Do not overclaim B
+max
+	​
+
+ as automatically Blackwell–Haah benign. It is the maximal harmless subspace for the implemented finite model. Equivalence to Blackwell–Haah requires a bounded-inference and fault-model-completeness argument. The paper’s current proposition language should be softened.
+Clarify optional A and η
+t
+	​
+
+. The audit says A is partial and checked only if supplied. The paper must not imply every example certifies a period logical Clifford action unless the artifact supplies and checks A.
+Clarify DRAT availability. README says DRAT self-skips if CaDiCaL/drat-trim are absent. Only claim “DRAT-verified” for result environments where those tools actually ran and produced UNSAT_VERIFIED.
+Compile the manuscript. README says no TeX toolchain is installed and main.tex ships uncompiled. Before final synthesis, we need a compiled PDF or a TeX log from a machine with REVTeX 4.2.
+Should fix or explicitly scope
+Bacon–Shor has Θ=0. This is fine because the Theta toy handles Θ, but do not present Bacon–Shor as exercising all components. The audit already notes this.
+Theta toy distance is 1. This is not a performance result; it is a soundness counterexample showing Θ is load-bearing. It should be framed that way, not as a useful code.
+No scalable synthesis result. Keep “synthesis” out of the main claim unless there is a real generator.
+No stochastic decoder benchmark. The paper is about distance certification, not logical error-rate simulation. PyMatching/Stim are deferred. README confirms Stim/PyMatching/python-sat are not required and are future-work extensions.
+7. How this fits the manuscript structure
+
+The paper should now be structured as follows.
+
+Section 1: Introduction
+
+Use the manuscript draft’s current framing: no new distance, no new fault model, no new decoder; the contribution is the integration into a proof-carrying certificate over the dynamical quotient. The draft already states this clearly.
+
+Section 2: Setting
+
+Use the binary-symplectic setup, stabilizer update law,
+
+S
+t+1
+	​
+
+=(S
+t
+	​
+
+∩M
+t
+⊥
+	​
+
+)+M
+t
+	​
+
+,
+
+and rank-preserving logical-frame transport. The draft already introduces this.
+
+Section 3: Spacetime construction
+
+Use:
+
+Ω:faults→record flips,
+Δ=DΩ,
+Λ
+total
+	​
+
+e=λ(L
+final
+	​
+
+,P(e))+ΘΩe.
+
+The draft explains these maps and explicitly states why Θ matters.
+
+Section 4: Benign subspace
+
+Use B
+stab
+	​
+
+ and B
+max
+	​
+
+, but revise the language to avoid overclaiming. The Bacon–Shor result shows B
+stab
+	​
+
+ undercounts, while B
+max
+	​
+
+ gives the operative quotient.
+
+Section 5: Certificate and soundness theorem
+
+Use the audit’s theorem-checker correspondence. It already maps each lemma to checker enforcement.
+
+Section 6: DRAT/SAT proof artifacts
+
+Use the DRAT artifact code and cross-check logic. The section should emphasize that the checker re-emits its own CNF and checks DRAT against that formula, rather than trusting a generator-supplied CNF.
+
+Section 7: Examples/results
+
+Use:
+
+3×3 Bacon–Shor as the central positive result.
+[[4,1,2]] Theta toy as the soundness counterexample.
+Generic demos only after the stale static failure is fixed.
+
+The paper draft already has these two main examples with narrative.
+
+Section 8: Related work and novelty
+
+Use the SOTA audit’s exact framing: Blackwell–Haah own the distance definition, Derks/Stim own detector models, Lean-QEC/Veri-QEC own static SAT-backed proof methods, and this work lifts proof-carrying certification to the Floquet spacetime quotient.
+
+Section 9: Scope and limitations
+
+State:
+
+finite Pauli spacetime fault model only;
+time-boundary closure is part of the certified object;
+no threshold theorem;
+no arbitrary CPTP guarantee;
+not a synthesis engine unless synthesis is added;
+formal Lean/Coq proof checking remains future work unless implemented.
+8. Final checklist before I synthesize the paper
+A. Artifact cleanup
+Rerun python run_all.py in the intended environment.
+Replace stale results/summary.csv and test_results/summary.csv.
+Ensure five_qubit_static either passes or is removed from the “accepted demos” table.
+Save the complete terminal output of run_all.py.
+If CaDiCaL/drat-trim are present, save the DRAT verification log. If absent, the paper must state “DRAT support implemented; brute force/Z3 used for committed run.”
+B. Mathematical claim cleanup
+Replace any unconditional phrase “B
+max
+	​
+
+ is exactly the Blackwell–Haah benign space” with a conditional finite-model statement.
+
+Explicitly define the certified object:
+
+FloquetCert=(S
+t
+	​
+
+,M
+t
+	​
+
+,L
+t
+	​
+
+,Ω,D,Δ,Θ,Λ,F,B,R
+B
+	​
+
+,d,π
+d
+	​
+
+,closures).
+Add closure fields as theorem assumptions.
+Add a lemma/proposition explaining why ΘΩ is necessary for Λ
+total
+	​
+
+.
+C. Results tables
+
+Prepare three tables:
+
+Main result table
+
+n, L, N, R, m, rankΔ,rankΛ,rankB
+stab
+	​
+
+,rankB
+max
+	​
+
+,d
+naive
+	​
+
+,d
+quotient
+	​
+
+,d
+logical
+	​
+
+.
+
+Bad-fault proof table
+
+brute force status,Z3 status,DRAT status,runtime.
+
+Negative/soundness table
+
+Θ-aware distance,Θ-blind distance,witness,Δe,Λ
+pauli
+	​
+
+e,Λ
+total
+	​
+
+e.
+D. Figures
+
+Use the four existing figures if they are regenerated from current data:
+
+propagation/witness figure;
+spectrum figure;
+pipeline figure;
+structure/spy plot figure.
+
+The repo has these figures committed in PDF and PNG form.
+
+E. Manuscript technical cleanup
+Compile paper/main.tex.
+Fill author, affiliation, acknowledgments.
+Verify all BibTeX entries and arXiv IDs.
+Ensure all figures compile in REVTeX.
+Verify no table/figure refers to stale results.
+Ensure every result number in the paper appears in a JSON/CSV artifact.
+Add an artifact availability statement.
+9. What I need from you before paper synthesis
+
+To synthesize the final paper cleanly, I need your feedback on five decisions:
+
+Title: use “Certification” or “Synthesis”? I recommend Certification unless you add a real synthesis loop.
+Claim strength: should the paper claim B
+max
+	​
+
+ is the Blackwell–Haah benign space, or should it say “maximal admissibly benign subspace within the certified finite model”? I recommend the second, safer version.
+Static demo: should we fix/rerun the [[5,1,3]] generic demo or exclude it from the final result table? I recommend fixing it, because the static reduction is rhetorically useful.
+DRAT: will the final run have CaDiCaL/drat-trim installed and logs committed? If not, the paper should present DRAT support as implemented but not rely on it for the main numerical claim.
+Venue style: do you want the manuscript to remain PRX Quantum/REVTeX style, as currently in paper/main.tex, or should I reshape it into a shorter course-project report style?
+Bottom line
+
+The repository now supports a real, narrow, defensible contribution:
+
+A proof-carrying certificate architecture for finite Floquet QEC protocols, centered on kerΔ/B.
+	​
+
+
+The strongest evidence is:
+
+Bacon–Shor: d
+naive
+	​
+
+=2<d
+kerΔ/B
+max
+	​
+
+	​
+
+=3=d
+logical
+	​
+
+.
+	​
+
+
+and
+
+Theta toy: dropping Θ over-certifies d=2 instead of true d=1.
+	​
+
+
+The main corrections before manuscript synthesis are: fix stale generic result artifacts, soften the B
+max
+	​
+
+= Blackwell–Haah claim unless all hypotheses are proven, foreground boundary closures, and compile the paper. Once you confirm those choices, I can synthesize the manuscript around the repository evidence.

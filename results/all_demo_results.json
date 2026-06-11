@@ -38,7 +38,7 @@
           "checked_patterns": 10,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 0.00013637542724609375,
+          "elapsed_sec": 0.00010347366333007812,
           "name": "bad_fault_under_3",
           "status": "UNSAT_BY_EXHAUSTION",
           "witness": null
@@ -47,7 +47,7 @@
           "checked_patterns": 13,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 0.0001609325408935547,
+          "elapsed_sec": 0.00015783309936523438,
           "name": "benign_quotient_distance",
           "status": "FOUND",
           "witness": "1011"
@@ -56,7 +56,7 @@
           "checked_patterns": 13,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 0.00011444091796875,
+          "elapsed_sec": 0.00011610984802246094,
           "name": "detector_logical_distance",
           "status": "FOUND",
           "witness": "1011"
@@ -65,7 +65,7 @@
           "checked_patterns": 5,
           "details": {},
           "distance": 2,
-          "elapsed_sec": 4.291534423828125e-05,
+          "elapsed_sec": 4.4345855712890625e-05,
           "name": "naive_kernel_distance",
           "status": "FOUND",
           "witness": "1100"
@@ -108,33 +108,24 @@
         "direct_static_distance": 3
       },
       "verification": {
-        "accepted": false,
+        "accepted": true,
         "issues": [
           {
             "code": "MAPS_TAKEN_ON_TRUST",
             "details": {},
             "message": "Delta/Lambda were taken on trust (spacetime_maps=False); they were NOT re-derived from the schedule. Acceptance is relative to the supplied maps.",
             "severity": "WARNING"
-          },
-          {
-            "code": "DISTANCE_COUNTEREXAMPLE",
-            "details": {
-              "weight": 1,
-              "witness": "000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
-            },
-            "message": "Found low-weight detector-invisible non-benign fault.",
-            "severity": "ERROR"
           }
         ],
         "results": {
           "bad_fault_check": {
-            "checked_patterns": 31,
+            "checked_patterns": 120,
             "details": {},
-            "distance": 1,
-            "elapsed_sec": 0.0011873245239257812,
+            "distance": 3,
+            "elapsed_sec": 0.0012476444244384766,
             "name": "bad_fault_under_3",
-            "status": "FOUND",
-            "witness": "000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            "status": "UNSAT_BY_EXHAUSTION",
+            "witness": null
           },
           "closed_periodic": true,
           "maps_verified": false,
@@ -408,7 +399,7 @@
           "checked_patterns": 6,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 6.508827209472656e-05,
+          "elapsed_sec": 6.67572021484375e-05,
           "name": "bad_fault_under_3",
           "status": "UNSAT_BY_EXHAUSTION",
           "witness": null
@@ -417,7 +408,7 @@
           "checked_patterns": 7,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 6.341934204101562e-05,
+          "elapsed_sec": 8.7738037109375e-05,
           "name": "benign_quotient_distance",
           "status": "FOUND",
           "witness": "111"
@@ -426,7 +417,7 @@
           "checked_patterns": 7,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 6.628036499023438e-05,
+          "elapsed_sec": 6.723403930664062e-05,
           "name": "detector_logical_distance",
           "status": "FOUND",
           "witness": "111"
@@ -435,7 +426,7 @@
           "checked_patterns": 7,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 6.508827209472656e-05,
+          "elapsed_sec": 9.226799011230469e-05,
           "name": "naive_kernel_distance",
           "status": "FOUND",
           "witness": "111"
@@ -456,7 +447,7 @@
             "checked_patterns": 6,
             "details": {},
             "distance": 3,
-            "elapsed_sec": 6.389617919921875e-05,
+            "elapsed_sec": 6.29425048828125e-05,
             "name": "bad_fault_under_3",
             "status": "UNSAT_BY_EXHAUSTION",
             "witness": null

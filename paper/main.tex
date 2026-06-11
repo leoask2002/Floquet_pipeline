@@ -287,10 +287,15 @@ $\Bspace_{\max}=\ker\Delm\cap\ker\Lam_{\mathrm{total}}$. Then
   $\Bspace'\subseteq\Bspace_{\max}$, $d_{\mathrm{cert}}(\Bspace')\le
   d_{\mathrm{cert}}(\Bspace_{\max})$; a smaller benign space can only
   under-certify;
-\item[(iv)] $\Bspace_{\max}$ is exactly the Blackwell--Haah benign space
-  (undetectable and logically trivial), so $d_{\det}$ is the Blackwell--Haah
-  Floquet distance restricted to $\F$, and equals it on the nose when $\F$
-  generates the relevant spacetime Pauli errors under bounded inference.
+\item[(iv)] (conditional agreement with Blackwell--Haah) \emph{provided} that
+  $\Lam_{\mathrm{total}}$ is the true induced logical map, that the declared
+  time-boundary closure faithfully instantiates the Blackwell--Haah steady-stage
+  setting, and that $\F$ generates the relevant spacetime Pauli errors under
+  bounded inference, $\Bspace_{\max}$ coincides with the Blackwell--Haah benign
+  space (the undetectable, logically-trivial spacetime errors) and $d_{\det}$
+  equals the Blackwell--Haah Floquet distance restricted to $\F$. Absent these
+  hypotheses, (i)--(iii) still hold and $d_{\det}$ is the certified distance of the
+  finite model---a sound lower bound, never an over-estimate.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
@@ -304,17 +309,24 @@ $\Bspace'\subseteq\Bspace_{\max}$ gives
 $\{\Delm e=0,\,e\notin\Bspace_{\max}\}\subseteq\{\Delm e=0,\,e\notin\Bspace'\}$,
 and a minimum over a larger set is no larger. For (iv), the Blackwell--Haah
 benign space is by definition the undetectable, logically-trivial spacetime
-errors, i.e.\ $\ker\Delm\cap\ker\Lam_{\mathrm{total}}$; under the bounded-inference
-assumption of the statement the only remaining restriction is to the finite
-generating model $\F$, which is the memory experiment's fault set.
+errors, i.e.\ $\ker\Delm\cap\ker\Lam_{\mathrm{total}}$, \emph{once}
+$\Lam_{\mathrm{total}}$ is the true logical map and the declared closure realises
+their setting; under the stated bounded-inference hypothesis the only remaining
+restriction is to the finite generating model $\F$, the memory experiment's
+fault set.
 \end{proof}
 
-Part~(iv) is the sense in which the framework is \emph{complete}, not merely
-sound: with the correct $\Lam_{\mathrm{total}}$ the maximal benign space coincides
-with the Blackwell--Haah benign space, so the certified distance is the true
-Floquet distance (within $\F$), not a conservative under-estimate. The price is
-that correctness of $\Lam_{\mathrm{total}}$---in particular of $\Th$---must itself
-be checked, which is what the trusted checker does (Sec.~\ref{sec:cert}).
+Part~(iv) is the sense in which the framework is \emph{conditionally complete},
+not merely sound: \emph{when its hypotheses hold} the maximal benign space
+coincides with the Blackwell--Haah benign space, so the certified distance is the
+true Floquet distance (within $\F$) rather than a conservative under-estimate.
+Those hypotheses are not free: correctness of $\Lam_{\mathrm{total}}$---in
+particular of $\Th$---is verified directly by the trusted checker
+(Sec.~\ref{sec:cert}) and the time-boundary closure is validated against the
+schedule (Sec.~\ref{sec:closures}), while bounded inference is carried by the
+optional $\eta_t$ witnesses (assumed, not checked, for our examples). Without
+them the certificate still delivers the sound lower bound of (i)--(iii); only the
+identification with Blackwell--Haah is conditional, never soundness.
 
 % =====================================================================
 \section{Certificate object and soundness}\label{sec:cert}
@@ -351,7 +363,7 @@ If $\textsc{Verify}(\Stab,\mathrm{FloquetCert})=\textsc{Accept}$ for a certifica
 that declares spacetime maps---so the checker re-derives them and records
 $\texttt{maps\_verified}=\textsc{true}$---then $d_{\mathrm{cert}}(\Stab)\ge d$ in
 the finite Pauli spacetime fault model, conditional on the declared (and
-checker-validated) ideal time-boundary closures of Sec.~\ref{sec:closures}. (A
+checker-validated) time-boundary closures of Sec.~\ref{sec:closures}. (A
 certificate that supplies maps without requesting re-derivation is accepted only
 with a \texttt{MAPS\_TAKEN\_ON\_TRUST} warning and $\texttt{maps\_verified}=\textsc{false}$,
 and carries no checker-verified distance claim.)
@@ -463,9 +475,13 @@ minimum weight of an undetected non-benign fault, i.e.\ of
 $P\in\Stab^{\perp}\setminus\Stab$, which is $d(\Stab)$.
 \end{proof}
 
-A worked \emph{coded} example exercising this reduction end-to-end is left to
-future work (Sec.~\ref{sec:scope}); the statement above is the mathematical
-guarantee that nothing is lost in the static limit.
+The artifact instantiates this reduction end-to-end on the $[[5,1,3]]$ perfect
+code (the \texttt{five\_qubit\_static} demo): the generating set is the $3n$
+single-qubit Paulis $\{X_i,Y_i,Z_i\}$, $\Bspace$ is the $P$-preimage of $\Stab$,
+and the verifier accepts with $d_{\mathrm{cert}}=d(\Stab)=3$ and a bad-fault
+\textsc{unsat} below $3$ (brute force, independently DRAT-cross-checked). The
+statement above is the mathematical guarantee that nothing is lost in the static
+limit.
 
 % =====================================================================
 \section{The proof-carrying pipeline}\label{sec:pipeline}
@@ -710,8 +726,10 @@ Stim / DEM~\cite{Gidney2021Stim,Derks2025DEM}
 \section{Scope, limitations, and future work}\label{sec:scope}
 % =====================================================================
 \paragraph{Scope.} The certified quantity is a distance \emph{lower bound} in the
-finite Pauli spacetime fault model $\F$, conditional on the ideal time-boundary
-closures of Sec.~\ref{sec:closures}. We make no claim about arbitrary CPTP noise
+finite Pauli spacetime fault model $\F$, conditional on the declared,
+checker-validated time-boundary closures of Sec.~\ref{sec:closures}---which are
+part of the certified object: changing the closure changes the fault model and
+may change the certified distance. We make no claim about arbitrary CPTP noise
 or about a threshold; stating the fault model and closures explicitly is both
 honest and what makes the claim falsifiable.
 
@@ -720,19 +738,25 @@ condition is tautological; the non-trivial content is the $\Lam_{\mathrm{total}}
 derivation and the \textsc{unsat} (Sec.~\ref{sec:benign},
 Prop.~\ref{prop:bmax}). (ii) The optional period action $A$ and the
 bounded-inference witnesses $\eta_t$ are checked only when supplied and are not
-exercised by our examples; the Blackwell--Haah completeness link
+exercised by our examples; consequently the certified numbers are
+memory/logical-fault distances of the finite experiment, not certified
+logical-gate (Clifford) actions, and the Blackwell--Haah completeness link
 (Prop.~\ref{prop:bmax}(iv)) assumes bounded inference rather than checking it.
 (iii) The decoder corollary D.12 is a mathematical consequence of
 Thm.~\ref{thm:soundness}, not a realized object. (iv) The static reduction
-(Prop.~\ref{prop:static}) is proved but not yet demonstrated on a coded example.
-(v) We certify small instances; we do not scale.
+(Prop.~\ref{prop:static}) is proved and exercised on the $[[5,1,3]]$ perfect code
+in the artifact's static demo ($3n$ single-qubit Pauli fault model, $\Bspace$ the
+$P$-preimage of $\Stab$, certified $d_{\mathrm{cert}}=d(\Stab)=3$ with a
+brute-force bad-fault \textsc{unsat}, independently DRAT-cross-checked),
+but not on a larger coded family. (v) We certify small instances;
+we do not scale.
 
 \paragraph{Future work.} CEGIS-style \emph{synthesis} of schedules whose
 certificates pass (the present checker is the verification oracle such a loop
 needs); a weighted fault model $w$ for circuit-level noise; a Lean (or other
 proof-assistant) back-end for the bad-fault obligation beyond DRAT; checking the
-bounded-inference witnesses to make the completeness link unconditional; a coded
-static-reduction example; using Stim as an audited generator; and---orthogonally
+bounded-inference witnesses to make the completeness link unconditional; using
+Stim as an audited generator; and---orthogonally
 to certification---PyMatching~\cite{HiggottGidney2023} for empirical
 logical-error-rate plots.
 
@@ -745,7 +769,13 @@ repository: \texttt{bacon\_shor\_floquet.py}, \texttt{theta\_toy\_floquet.py},
 with committed records under \texttt{test\_results/} and figures regenerated by
 \texttt{figures/make\_figures.py}. A single command \texttt{python run\_all.py}
 runs the full test suite and the independent soundness audit, regenerates every
-artifact, and acts as continuous integration.
+artifact, and acts as continuous integration. The committed Bacon--Shor bundle was
+produced with \texttt{cadical} and \texttt{drat-trim} present, so its bad-fault
+\textsc{unsat} carries an archived, re-checked DRAT proof
+(\texttt{test\_results/bacon\_shor\_floquet\_bad\_fault.drat},
+status \texttt{UNSAT\_DRAT\_VERIFIED}); when those tools are absent the checker
+degrades gracefully, emitting \texttt{DRAT\_UNAVAILABLE} while the
+brute-force/z3 decision still certifies.
 
 \begin{acknowledgments}
 [Acknowledgments to be completed.]

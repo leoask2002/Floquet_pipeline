@@ -1,8 +1,8 @@
 metric,distance,status,checked_patterns,elapsed_sec
-true_naive_kernel,1,FOUND,63,0.0005035400390625
-true_detector_logical,1,FOUND,66,0.0005960464477539062
-true_benign_quotient_Bmax,1,FOUND,66,0.0005574226379394531
-true_bad_fault_at_claimed,1,UNSAT_BY_EXHAUSTION,0,7.152557373046875e-07
-true_bad_fault_at_inflated,1,FOUND,66,0.0007243156433105469
-blind_detector_logical,2,FOUND,71,0.0006327629089355469
-blind_bad_fault_at_inflated,2,UNSAT_BY_EXHAUSTION,68,0.0007188320159912109
+true_naive_kernel,1,FOUND,63,0.0005953311920166016
+true_detector_logical,1,FOUND,66,0.0005729198455810547
+true_benign_quotient_Bmax,1,FOUND,66,0.0005719661712646484
+true_bad_fault_at_claimed,1,UNSAT_BY_EXHAUSTION,0,9.5367431640625e-07
+true_bad_fault_at_inflated,1,FOUND,66,0.0007154941558837891
+blind_detector_logical,2,FOUND,71,0.0005750656127929688
+blind_bad_fault_at_inflated,2,UNSAT_BY_EXHAUSTION,68,0.00074005126953125

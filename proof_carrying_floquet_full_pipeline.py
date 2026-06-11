@@ -1603,35 +1603,51 @@ def make_five_qubit_static_example() -> tuple[FloquetCertificate, dict[str, Any]
     if W is None:
         raise RuntimeError("Could not find transport witness for static example.")
 
-    # Faults are all Pauli vectors p in V_5 excluding identity? For distance search,
-    # enumerate all 2n-bit vectors as abstract faults. This is a static-code reduction.
+    # Fault model: the 3n single-qubit Paulis (X_i, Y_i, Z_i for each qubit) ---
+    # exactly the generating fault set of the static-reduction proposition (one
+    # weight-1 fault per qubit per X, Y, Z). With this generating set the MINIMUM
+    # coordinate (Hamming) weight of a fault pattern realizing a given physical
+    # Pauli equals that Pauli's weight (each single-qubit factor is one fault), so
+    # the certified distance coincides with the static code distance d(S)=3 -- the
+    # point of the static reduction. The fault->Pauli map is NOT injective (in
+    # binary-symplectic coordinates Y_i = X_i + Z_i, so the pattern {X_i,Y_i,Z_i}
+    # applies the identity); its kernel is benign and is absorbed into B below.
+    #
+    # (Enumerating each full multi-qubit Pauli as one abstract elementary fault, as
+    # an earlier version did, instead collapses every logical operator to
+    # coordinate-weight 1 and spuriously reports d=1: a weight notion mismatch, not
+    # a soundness failure of the checker. A 2n basis (X_i, Z_i only) would charge
+    # Y_i a spurious weight 2 and can over-count for Y-rich logicals.)
     faults = []
     pauli_rows = []
-    for idx, bits in enumerate(itertools.product([0, 1], repeat=space.width)):
-        v = np.array(bits, dtype=GF2_DTYPE).reshape(1, space.width)
-        if not v.any():
-            continue
-        faults.append(ElementaryFault(label=f"P{idx}", pauli=v))
-        pauli_rows.append(v.flatten())
+    for i in range(space.n):
+        for pch in ("X", "Y", "Z"):
+            s = "".join(pch if j == i else "I" for j in range(space.n))
+            v = space.parse_pauli_string(s).reshape(1, -1).astype(GF2_DTYPE)
+            faults.append(ElementaryFault(label=f"{pch}{i + 1}", pauli=v))
+            pauli_rows.append(v.flatten())
     F = FaultModel(faults)
 
-    # Delta has one syndrome row per stabilizer generator. Delta[:,i] = p_i J S^T.
+    # P maps a fault pattern (length N=3n) to the binary-symplectic Pauli it
+    # applies (width 2n): row i is the Pauli of fault i.
     P = np.vstack(pauli_rows).astype(GF2_DTYPE)
+    N = P.shape[0]
+    # Delta has one syndrome row per stabilizer generator. Delta[:,i] = p_i J S^T.
     Delta = (P @ space.J @ S.generators.T % 2).T
 
     # Logical map: p_i commutation with logical frame. Nonzero means logical effect.
     Lambda = (P @ space.J @ L0.frame.T % 2).T
 
-    # Benign subspace B in fault-coordinate space consists of coordinate vectors
-    # whose Pauli vector lies in rowspace(S). Easier for demo: construct B_coord
-    # by selecting coordinates corresponding exactly to the stabilizer subspace vectors.
-    coord_rows = []
-    for i, p in enumerate(P):
-        if GF2.in_rowspace(p.reshape(1, -1), S.generators):
-            e = np.zeros(F.N, dtype=GF2_DTYPE)
-            e[i] = 1
-            coord_rows.append(e)
-    B_coord = np.vstack(coord_rows) if coord_rows else np.zeros((0, F.N), dtype=GF2_DTYPE)
+    # Benign subspace in fault coordinates: a pattern e is benign iff the Pauli eP
+    # it applies lies in rowspace(S). This P-preimage of rowspace(S) is obtained as
+    # the left-nullspace of [P; S] (rows [e|c] with eP + cS = 0, i.e. eP = cS in
+    # rowspace(S)) projected onto the e-coordinates. It contains ker(P) (identity-
+    # applying patterns, e.g. {X_i,Y_i,Z_i}) plus the single-coordinate preimages
+    # of the stabilizer generators, so ker(Delta)/B = S^perp/S has dimension 2k=2
+    # with a weight-3 minimum nonzero coset representative (the static distance).
+    M = np.vstack([P, S.generators]).astype(GF2_DTYPE)
+    left_null = GF2.nullspace(M.T)  # rows [e|c] with eP = cS
+    B_coord = GF2.rowspace_basis(left_null[:, :N], width=N).astype(GF2_DTYPE)
 
     maps = LinearFaultMaps(Delta=Delta, Lambda=Lambda)
     benign = BenignSubspace(B_coord)

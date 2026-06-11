@@ -57,7 +57,7 @@
       "witness": "00000000000000000000000000000000000000000000000000000000000000100000",
       "status": "FOUND",
       "checked_patterns": 63,
-      "elapsed_sec": 0.0005035400390625,
+      "elapsed_sec": 0.0005953311920166016,
       "details": {}
     },
     "true_detector_logical": {
@@ -66,7 +66,7 @@
       "witness": "00000000000000000000000000000000000000000000000000000000000000000100",
       "status": "FOUND",
       "checked_patterns": 66,
-      "elapsed_sec": 0.0005960464477539062,
+      "elapsed_sec": 0.0005729198455810547,
       "details": {}
     },
     "true_benign_quotient_Bmax": {
@@ -75,7 +75,7 @@
       "witness": "00000000000000000000000000000000000000000000000000000000000000000100",
       "status": "FOUND",
       "checked_patterns": 66,
-      "elapsed_sec": 0.0005574226379394531,
+      "elapsed_sec": 0.0005719661712646484,
       "details": {}
     },
     "true_bad_fault_at_claimed": {
@@ -84,7 +84,7 @@
       "witness": null,
       "status": "UNSAT_BY_EXHAUSTION",
       "checked_patterns": 0,
-      "elapsed_sec": 7.152557373046875e-07,
+      "elapsed_sec": 9.5367431640625e-07,
       "details": {}
     },
     "true_bad_fault_at_inflated": {
@@ -93,7 +93,7 @@
       "witness": "00000000000000000000000000000000000000000000000000000000000000000100",
       "status": "FOUND",
       "checked_patterns": 66,
-      "elapsed_sec": 0.0007243156433105469,
+      "elapsed_sec": 0.0007154941558837891,
       "details": {}
     },
     "blind_detector_logical": {
@@ -102,7 +102,7 @@
       "witness": "10010000000000000000000000000000000000000000000000000000000000000000",
       "status": "FOUND",
       "checked_patterns": 71,
-      "elapsed_sec": 0.0006327629089355469,
+      "elapsed_sec": 0.0005750656127929688,
       "details": {}
     },
     "blind_bad_fault_at_inflated": {
@@ -111,7 +111,7 @@
       "witness": null,
       "status": "UNSAT_BY_EXHAUSTION",
       "checked_patterns": 68,
-      "elapsed_sec": 0.0007188320159912109,
+      "elapsed_sec": 0.00074005126953125,
       "details": {}
     }
   },
@@ -128,7 +128,7 @@
           "witness": null,
           "status": "UNSAT_BY_EXHAUSTION",
           "checked_patterns": 0,
-          "elapsed_sec": 1.430511474609375e-06,
+          "elapsed_sec": 9.5367431640625e-07,
           "details": {}
         },
         "rank_profile": [
@@ -606,7 +606,7 @@
           "witness": "00000000000000000000000000000000000000000000000000000000000000000100",
           "status": "FOUND",
           "checked_patterns": 66,
-          "elapsed_sec": 0.0007236003875732422,
+          "elapsed_sec": 0.0007655620574951172,
           "details": {}
         },
         "rank_profile": [

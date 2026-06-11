@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+
+# LaTeX build artifacts (keep main.pdf and main.bbl for archival)
+paper/main.aux
+paper/main.log
+paper/main.blg
+paper/main.out
+paper/mainNotes.bib
+
+# Scratch pipeline output (canonical committed bundle lives in results/)
+floquet_pipeline_results/

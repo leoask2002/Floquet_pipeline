@@ -3,8 +3,10 @@
 **Artifact:** Proof-Carrying Certification of Fault-Tolerant Floquet QEC Protocols
 **Type:** Research code + manuscript artifact, intended for archival and external review.
 **Status as of this writing:** Code and tests **complete and green**; manuscript **complete in
-prose** (only author/affiliation/acknowledgments are placeholders); **no TeX toolchain installed**
-so `paper/main.tex` ships uncompiled by design. Reproduce everything with `python run_all.py`.
+prose** (only author/affiliation/acknowledgments are placeholders) and **compiled** with the
+installed TeX toolchain (REVTeX 4.2 `aps,prxquantum`) to a clean **9-page `paper/main.pdf`** (no
+undefined references, no errors). Reproduce everything with `python run_all.py`; rebuild the PDF with
+`cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main`.
 
 This is the **single entry point** for anyone reading the whole codespace. It is deliberately
 self-contained: it says what the project is, what was built, what succeeded, what did not, how it
@@ -167,13 +169,16 @@ and figure regeneration. The two DRAT steps self-skip (reported OK) if cadical/d
    the checker's *own* re-emitted CNF.
 5. **Two worked examples** establishing the two distinct phenomena: quotient tightness (Bacon–Shor)
    and Θ load-bearingness (Θ-toy).
-6. **A complete manuscript** with rigorous proofs, real CNF sizes, verified citations, and four
-   live-derived figures.
+6. **Static-reduction demonstrated** on the `[[5,1,3]]` perfect code (pipeline `five_qubit_static`
+   demo): the `3n` single-qubit Pauli fault model `{X_i,Y_i,Z_i}`, `B` the `P`-preimage of `S`,
+   verifier accepts with `d_cert = d(S) = 3` and a brute-force bad-fault UNSAT (independently
+   DRAT-cross-checked) — the `ker Δ / B ≅ S⊥/S` reduction (Prop. static) is now exercised, not merely
+   proved.
+7. **A complete, compiled manuscript** (REVTeX 4.2 `aps,prxquantum`, clean 9-page `paper/main.pdf`)
+   with rigorous proofs, real CNF sizes, verified citations, and four live-derived figures.
 
 ### 4.2 Did not succeed / not done (honest)
 
-- **No compiled PDF.** No TeX toolchain in this environment; `main.tex` is validated only
-  structurally (balanced envs/braces, all `\ref`/`\cite` resolve, figures present, zero stubs).
 - **`Θ` is not exercised by the *flagship* (Bacon–Shor)** example — it is `≡0` there. Θ
   load-bearingness is demonstrated only by the smaller Θ-toy. This is a deliberate two-example split,
   not a single example doing both.
@@ -265,7 +270,8 @@ committed JSON/CSV/TXT bundles, the four figures, and the manuscript prose + ref
 
 - [ ] **Fill the bracketed fields in `paper/main.tex`:** author list, affiliations, acknowledgments.
       These are the *only* placeholders; there are no `\stub`/`\TODO` macros anywhere.
-- [ ] **Compile the manuscript** where REVTeX 4.2 exists:
+- [x] **Compile the manuscript** — done in-environment (TeX Live full / REVTeX 4.2): clean 9-page
+      `paper/main.pdf`, no undefined references, no errors. Rebuild with
       `cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main`
       (copy `figures/fig{1,2,3,4}_*.pdf` into `paper/figures/` for an arXiv/submission build).
 - [ ] **(Optional) Verify the figures render** in the compiled PDF at the intended size.
@@ -339,8 +345,9 @@ addressed or convincingly argued to be sufficient. There is no soundness hole I 
    to encode; cite the CNF sizes; say what is and is not stress-tested, and name the next code
    (honeycomb) as the scaling target.
 4. **Keep the tautology disclosure prominent (W5).** Already present; do not let copy-editing demote it.
-5. **(Strengthening, optional) A Lean or LRAT object** beyond DRAT, or a coded static-reduction
-   example, would convert two "future work" bullets into evidence and materially raise significance.
+5. **(Strengthening, optional) A Lean or LRAT object** beyond DRAT would convert a "future work"
+   bullet into evidence and materially raise significance. (The coded static-reduction example is
+   now done — the `[[5,1,3]]` `five_qubit_static` demo.)
 
 ### 9.5 Recommendation and scorecard
 
@@ -371,8 +378,9 @@ it is a careful, honest, reproducible bridge.
 - [x] Cruft removed; environment pinned (`pyproject.toml` + `uv.lock`); post-merge `uv sync` script.
 - [x] Honest limitations, non-claims, and a strict referee assessment recorded (this file, §7 + §9).
 - [ ] Author/affiliation/acknowledgments filled in `paper/main.tex` (**author action**).
-- [ ] Manuscript compiled to PDF where a TeX toolchain exists (**author action**).
+- [x] Manuscript compiled to PDF in-environment (TeX Live full / REVTeX 4.2): clean 9-page
+      `paper/main.pdf`.
 
 **Bottom line for an archivist or external reader:** the codespace is internally complete,
-self-documenting, reproducible, and honestly assessed. The only work that cannot be done inside this
-environment is filling the author metadata and compiling the LaTeX — both flagged above.
+self-documenting, reproducible, honestly assessed, and the manuscript is compiled to a committed PDF.
+The only work that cannot be done inside this environment is filling the author metadata.

@@ -128,10 +128,12 @@ remaining action items. The deep audits are `AUDIT_soundness_and_gap.md` (soundn
   acknowledgments are bracketed placeholders for the author to fill. `paper/refs.bib` — 16 refs with
   verified author lists + arXiv/journal IDs. `paper/notes.md` — section→source map, numbers of
   record, compile caveat.
-- COMPILE CAVEAT: NO TeX toolchain is installed (pdflatex/tlmgr absent); main.tex ships UNCOMPILED.
-  Structurally sanity-checked (balanced envs/braces, all `\ref`→`\label`, all figures present, all
-  `\cite`→bib key). To build where revtex4-2 exists: `cd paper && pdflatex main && bibtex main &&
-  pdflatex main && pdflatex main`.
+- COMPILE STATUS: TeX Live full is installed (REVTeX 4.2 with `aps,prxquantum`); `main.tex` COMPILES
+  cleanly to a 9-page `paper/main.pdf` (no undefined references, no errors). Also structurally
+  sanity-checked (balanced envs/braces, all `\ref`→`\label`, all figures present, all `\cite`→bib
+  key). Rebuild: `cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main`. The
+  committed PDF is the archival build; LaTeX intermediates (`.aux/.log/.blg/.out/mainNotes.bib`) are
+  gitignored.
 
 ## Key references (literature basis)
 Hastings–Haah (dynamically generated logical qubits); Blackwell–Haah (Floquet code distance via
@@ -145,7 +147,10 @@ Higgott–Gidney (sparse blossom / PyMatching); Lean-QEC / Veri-QEC / VOQC (mach
   (pyproject.toml + uv.lock); use package-management tooling (`uv add ...`) to add more.
 - SAT/DRAT toolchain on PATH: `cadical` (2.1.3, emits DRAT) + `drat-trim` (re-checks, `-I` flag),
   installed via nix package-management. `drat_artifact.py` degrades gracefully (`UNAVAILABLE`) if
-  absent. NO TeX toolchain (pdflatex/tlmgr absent) — `paper/main.tex` ships uncompiled by design.
+  absent. The committed Bacon–Shor bundle is generated WITH these tools present, so its bad-fault
+  UNSAT carries an archived `UNSAT_DRAT_VERIFIED` proof (`test_results/bacon_shor_floquet_bad_fault.drat`).
+- TeX toolchain: TeX Live full installed via nix package-management (pdflatex + REVTeX 4.2);
+  `paper/main.tex` compiles to the committed `paper/main.pdf`.
 - No workflow configured (these are batch scripts, not a server). Run targets directly, e.g.
   `python bacon_shor_floquet.py`, `python theta_toy_floquet.py`, `python drat_artifact.py`,
   `python test_floquet_spacetime.py`, `python test_bacon_shor_negative.py`,

@@ -17,6 +17,7 @@ Distance comparison (the central phenomenon):
 Low-weight bad-fault search below claimed distance:
   brute force (B_max) = 3 (UNSAT_BY_EXHAUSTION)
   z3        (B_max)   = 3 (UNSAT)
+  DRAT proof pi_d     = UNSAT_DRAT_VERIFIED (re-emitted CNF re-checked by drat-trim)
 ----------------------------------------------------------------------
 VERIFIER accepted : True
 ======================================================================
