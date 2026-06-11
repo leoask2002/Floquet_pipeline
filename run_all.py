@@ -30,8 +30,9 @@ It executes, in order:
   8. The DRAT cross-check self-test (drat_artifact.py): SAT/UNSAT decisions
      cross-checked vs brute force with drat-trim VERIFIED -- skipped with a
      notice if cadical/drat-trim are not on PATH.
-  9. The publication figures (figures/make_figures.py), regenerating the four
-     paper PDFs/PNGs into figures/ from the same certificate data.
+  9. The publication figures (figures/make_figures.py), regenerating the seven
+     paper PDFs/PNGs plus the two console panels into figures/ from the same
+     certificate data.
 
 Usage:
     python run_all.py
@@ -220,30 +221,42 @@ def step_figures() -> None:
     rc = make_figures()
     if rc != 0:
         raise RuntimeError(f"make_figures returned nonzero exit code {rc}")
-    expected = [
+    # Vector PDF + PNG figures (paper) ...
+    figures = [
         "fig1_propagation", "fig2_spectrum", "fig3_pipeline", "fig4_structure",
+        "fig5_theta", "fig6_schedule", "fig7_static",
     ]
-    for name in expected:
+    for name in figures:
         for ext in ("pdf", "png"):
             path = Path("figures") / f"{name}.{ext}"
             if not path.exists():
                 raise FileNotFoundError(f"expected figure missing: {path}")
+    # ... plus the rendered repo-only console panels (PNG only).
+    for name in ("panel_ci", "panel_verify"):
+        path = Path("figures") / f"{name}.png"
+        if not path.exists():
+            raise FileNotFoundError(f"expected panel missing: {path}")
+
+
+# Single source of truth for the ordered step list: main() runs it, and
+# figures/make_figures.py:panel_ci imports STEPS so the rendered CI panel can
+# never drift from the actual suite.
+STEPS = [
+    ("Phase 1-4 intrinsic-construction tests", step_phase_tests),
+    ("Negative / soundness tests (Bacon-Shor checker)", step_negative_tests),
+    ("Theta negative / soundness tests (time-dependent example)", step_theta_negative),
+    ("DRAT proof-carrying tests (bad-fault UNSAT certificate)", step_drat_tests),
+    ("Independent soundness audit harness (21 checks)", step_audit_soundness),
+    ("Pipeline demos (four built-in examples)", step_pipeline_demos),
+    ("Depth-bearing worked example: 3x3 Floquet Bacon-Shor", step_bacon_shor),
+    ("Time-dependent (Theta) worked example: n=4 [[4,1,2]]", step_theta_example),
+    ("DRAT cross-check self-test (vs brute force, drat-trim VERIFIED)", step_drat_crosscheck),
+    ("Publication figures (seven paper PDFs/PNGs + two console panels)", step_figures),
+]
 
 
 def main() -> int:
-    steps = [
-        ("Phase 1-4 intrinsic-construction tests", step_phase_tests),
-        ("Negative / soundness tests (Bacon-Shor checker)", step_negative_tests),
-        ("Theta negative / soundness tests (time-dependent example)", step_theta_negative),
-        ("DRAT proof-carrying tests (bad-fault UNSAT certificate)", step_drat_tests),
-        ("Independent soundness audit harness (21 checks)", step_audit_soundness),
-        ("Pipeline demos (four built-in examples)", step_pipeline_demos),
-        ("Depth-bearing worked example: 3x3 Floquet Bacon-Shor", step_bacon_shor),
-        ("Time-dependent (Theta) worked example: n=4 [[4,1,2]]", step_theta_example),
-        ("DRAT cross-check self-test (vs brute force, drat-trim VERIFIED)", step_drat_crosscheck),
-        ("Publication figures (four paper PDFs/PNGs)", step_figures),
-    ]
-    results = [(title, _run_step(title, fn)) for title, fn in steps]
+    results = [(title, _run_step(title, fn)) for title, fn in STEPS]
 
     _banner("SUMMARY")
     all_ok = True

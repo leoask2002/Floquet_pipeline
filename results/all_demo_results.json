@@ -38,7 +38,7 @@
           "checked_patterns": 10,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 0.00010347366333007812,
+          "elapsed_sec": 0.00010228157043457031,
           "name": "bad_fault_under_3",
           "status": "UNSAT_BY_EXHAUSTION",
           "witness": null
@@ -47,7 +47,7 @@
           "checked_patterns": 13,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 0.00015783309936523438,
+          "elapsed_sec": 0.00012040138244628906,
           "name": "benign_quotient_distance",
           "status": "FOUND",
           "witness": "1011"
@@ -56,7 +56,7 @@
           "checked_patterns": 13,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 0.00011610984802246094,
+          "elapsed_sec": 0.00011467933654785156,
           "name": "detector_logical_distance",
           "status": "FOUND",
           "witness": "1011"
@@ -65,7 +65,7 @@
           "checked_patterns": 5,
           "details": {},
           "distance": 2,
-          "elapsed_sec": 4.4345855712890625e-05,
+          "elapsed_sec": 4.5299530029296875e-05,
           "name": "naive_kernel_distance",
           "status": "FOUND",
           "witness": "1100"
@@ -122,7 +122,7 @@
             "checked_patterns": 120,
             "details": {},
             "distance": 3,
-            "elapsed_sec": 0.0012476444244384766,
+            "elapsed_sec": 0.001234292984008789,
             "name": "bad_fault_under_3",
             "status": "UNSAT_BY_EXHAUSTION",
             "witness": null
@@ -399,7 +399,7 @@
           "checked_patterns": 6,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 6.67572021484375e-05,
+          "elapsed_sec": 6.389617919921875e-05,
           "name": "bad_fault_under_3",
           "status": "UNSAT_BY_EXHAUSTION",
           "witness": null
@@ -408,7 +408,7 @@
           "checked_patterns": 7,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 8.7738037109375e-05,
+          "elapsed_sec": 9.5367431640625e-05,
           "name": "benign_quotient_distance",
           "status": "FOUND",
           "witness": "111"
@@ -417,7 +417,7 @@
           "checked_patterns": 7,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 6.723403930664062e-05,
+          "elapsed_sec": 6.628036499023438e-05,
           "name": "detector_logical_distance",
           "status": "FOUND",
           "witness": "111"
@@ -426,7 +426,7 @@
           "checked_patterns": 7,
           "details": {},
           "distance": 3,
-          "elapsed_sec": 9.226799011230469e-05,
+          "elapsed_sec": 8.058547973632812e-05,
           "name": "naive_kernel_distance",
           "status": "FOUND",
           "witness": "111"
@@ -447,7 +447,7 @@
             "checked_patterns": 6,
             "details": {},
             "distance": 3,
-            "elapsed_sec": 6.29425048828125e-05,
+            "elapsed_sec": 8.153915405273438e-05,
             "name": "bad_fault_under_3",
             "status": "UNSAT_BY_EXHAUSTION",
             "witness": null

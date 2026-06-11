@@ -2,4 +2,5 @@
 - [Floquet citations](floquet-citations.md) — verified arXiv IDs/authors for the SOTA the novelty claim is positioned against.
 - [Theta-load-bearing construction](theta-load-bearing-construction.md) — minimal Floquet example where omitting Theta over-certifies distance; obstructions + n=4 [[4,1,2]] fix.
 - [DRAT proof-carrying](drat-proof-carrying.md) — cadical/drat-trim facts + which DRAT "corruptions" actually fail (append/drop-empty-clause don't); checker must re-emit its own CNF.
+- [Floquet paper figures](floquet-figures.md) — live-derived/self-asserting figure rules + gotchas (dual sys.path, mathtext `\_`, benign REVTeX "float stuck" — don't re-fix).
 - [Floquet artifact build & repro](floquet-artifact-build.md) — committed demos live in `results/` (only run_all.py writes it), texliveFull (not Medium) has revtex, single-qubit fault-basis convention.
