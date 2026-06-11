@@ -7,6 +7,13 @@ spacetime quotient `ker(Δ)/B`, verified by a trusted GF(2) checker proving
 `ker(Δ) ∩ W_{<d} ⊆ B` — a genuine, defensible contribution, or a repackaging of existing
 results? And exactly where is it novel vs. not?
 
+> **Status update (written after this audit).** All three conditions flagged below as not-yet-met —
+> §0's (a) the checker re-deriving the maps, (b) a machine-checkable proof artifact, and (c) a
+> genuinely time-dependent example — together with risk **R1** in §5, have since been **CLOSED**.
+> See `AUDIT_soundness_and_gap.md` §1.3 (trust-model re-derivation) and risks **R6/R7** below
+> (already marked [CLOSED]). The positioning analysis below is preserved as the original audit;
+> read it together with that closure (and with `PROJECT_STATUS.md` for the consolidated status).
+
 ---
 
 ## 0. Executive verdict
@@ -31,8 +38,8 @@ certification from the static stabilizer quotient `S⊥/S` to the **Floquet spac
 maps) and demonstrates on a real code that the quotient is *materially* tighter than the naive
 detector kernel (`naive ker Δ` distance 2 vs. `ker Δ / B` distance 3 on Floquetified Bacon–Shor).
 
-**Strength of the claim is conditional on three things the manuscript does not yet fully have**
-(see §6): (a) the checker independently re-deriving the maps (currently it trusts them — a hole in
+**Strength of the claim was originally conditional on three things** (all since **CLOSED** — see the
+status update at the top of this file) (see §6): (a) the checker independently re-deriving the maps (currently it trusts them — a hole in
 the very trust model being sold), (b) an actual machine-checkable proof artifact (DRAT/LRAT/Lean),
 not just an in-process brute-force/z3 `UNSAT`, and (c) at least one example beyond a Floquetified
 static code that exercises genuinely time-dependent stabilizer flow. Without (a)–(c), a reviewer can
@@ -150,9 +157,9 @@ and the justification.
 | 4 | Dynamical-code distance depends on syndrome accessibility / bounded inference | Fu–Gottesman 2403.04163 | **NOT-NOVEL** | Their framing; we adopt it as an assumption. |
 | 5 | SAT/SMT-checked distance lower bound with proof artifact | Lean-QEC 2605.16523; Veri-QEC | **PARTIAL** | The *technique* (SAT-backed, machine-checked distance) is theirs for **static** codes. Novelty only in lifting the encoded predicate to the spacetime quotient (rows 6–8). |
 | 6 | The spacetime quotient `ker Δ / B` as the *certified* harmful-fault object (replacing `S⊥/S`) | Blackwell–Haah (defines distance); Lean-QEC (certifies `S⊥/S`) | **NOVEL (integration)** | Neither side does both: BH define the quotient but do not build a proof-carrying certificate over it; Lean-QEC builds certificates but only over the *static* `S⊥/S`. Promoting `ker Δ / B` to an explicit certificate field is the new object. |
-| 7 | Untrusted-generator + trusted-checker architecture for **Floquet measurement protocols**, checker re-deriving `Δ,Λ,B` from the schedule | Lean-QEC (trust-gap motivation, static); Stim (untrusted gen) | **NOVEL (integration), conditional** | The proof-carrying split applied to dynamical schedules is new — **but only realized once the checker actually recomputes the maps** (today it trusts them; see §6 risk R1). |
+| 7 | Untrusted-generator + trusted-checker architecture for **Floquet measurement protocols**, checker re-deriving `Δ,Λ,B` from the schedule | Lean-QEC (trust-gap motivation, static); Stim (untrusted gen) | **NOVEL (integration), conditional** | The proof-carrying split applied to dynamical schedules is new — **realized now that the checker recomputes the maps from the schedule** (R1 closed; see `AUDIT_soundness_and_gap.md` §1.3). |
 | 8 | UNSAT proof of `∃e:|e|<d, Δe=0, R_B e≠0` as the soundness witness, with the `Θ` record-dependent logical term derived intrinsically | Lean-QEC (UNSAT-for-distance, static); BH (benign defn) | **PARTIAL→NOVEL** | The bad-fault formula's *form* mirrors static SAT distance; novelty is the spacetime instantiation incl. correctly deriving `Θ` (omitting it misclassifies harmful measflip faults as benign) and the two time-boundary closures. |
-| 9 | Demonstration that `ker Δ / B` is materially tighter than naive `ker Δ` on a real code | — (empirical) | **NOVEL (evidence), pending** | The Bacon–Shor result `naive 2 < quotient 3` is the concrete payoff; it is the evidence that the quotient *matters*, not just that it is definable. Needs the checker-rederivation hole closed to count. |
+| 9 | Demonstration that `ker Δ / B` is materially tighter than naive `ker Δ` on a real code | — (empirical) | **NOVEL (evidence)** | The Bacon–Shor result `naive 2 < quotient 3` is the concrete payoff; it is the evidence that the quotient *matters*, not just that it is definable. The checker-rederivation hole (R1) is now closed, so this counts. |
 | 10 | CEGIS-style *synthesis* of schedules whose certificates pass | "Fault Tolerance by Construction" (different route); SAT synthesis | **PARTIAL / aspirational** | Synthesis-by-search-then-verify is generic; ZX "by construction" is a different and arguably stronger constructive route. Only mildly novel and not yet built — keep as optional, do not headline. |
 
 ---
@@ -182,12 +189,14 @@ to one of these:
 
 ## 5. Positioning risks
 
-- **R1 — The trust model isn't (yet) honoured by the checker.** The `FloquetVerifier` currently
-  trusts generator-supplied `Δ/Λ/B` and checks everything *relative to them*; an adversarial
-  generator can supply fabricated-but-self-consistent maps (e.g. `Δ = I`) and pass on a distance-1
-  schedule. The headline ("untrusted generator + trusted checker") is the paper's main selling point,
-  so this gap is *the* existential risk to the contribution. (Addressed by the Soundness & Gap task,
-  not here — but the novelty claim depends on it.)
+- **R1 — The trust model isn't (yet) honoured by the checker. [CLOSED]** The `FloquetVerifier`
+  *originally* trusted generator-supplied `Δ/Λ/B` and checked everything *relative to them*; an
+  adversarial generator could supply fabricated-but-self-consistent maps (e.g. `Δ = I`) and pass on a
+  distance-1 schedule. The headline ("untrusted generator + trusted checker") is the paper's main
+  selling point, so this gap *was* the existential risk to the contribution. **Closed:** when a
+  certificate sets `spacetime_maps=True` the checker now re-derives `Ω, Δ, Θ, Λ` from the schedule
+  and validates the closure fields, rejecting a fabricated certificate
+  (`DELTA_/LAMBDA_NOT_DERIVED_FROM_SCHEDULE`, `CLOSURE_*`); see `AUDIT_soundness_and_gap.md` §1.3.
 - **R2 — "Just Lean-QEC for Floquet codes."** The single sharpest reviewer objection. Mitigation:
   foreground rows 6–8 (the static `S⊥/S` → spacetime `ker Δ / B` lift, the `Θ` term, the two
   time-boundary closures) — these are genuinely absent from the static setting.
@@ -226,7 +235,7 @@ to one of these:
 Targets for the downstream Soundness & Gap and End-to-End Prototype tasks — listed here so they can
 aim at the novelty, not duplicated work:
 
-1. **Close the checker-rederivation hole (R1).** The trusted checker must recompute `Ω, Δ, Θ, Λ, B`
+1. **Close the checker-rederivation hole (R1). [DONE]** The trusted checker must recompute `Ω, Δ, Θ, Λ, B`
    from `cert.protocol + frames + transport` and require equality, recording `max_pauli_slot` /
    `ideal_readout` as *checked* fields. Add a negative test feeding a fabricated-but-self-consistent
    `Δ/Λ/B` on a distance-1 schedule and require REJECT. *This is what makes claim-rows 7–9 real.*

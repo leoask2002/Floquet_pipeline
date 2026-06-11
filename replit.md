@@ -19,6 +19,12 @@ Stim, ML, or manual) proposes a schedule + certificate; a small trusted checker 
 GF(2) obligations (stabilizer updates, logical-frame transport, benign soundness, UNSAT of the
 low-weight bad-fault formula).
 
+**Archival entry point:** `PROJECT_STATUS.md` is the single document tying everything together for
+an external reader / archivist — status, results of record, repository map, SOTA comparison,
+achievements vs. claims, limitations, a strict journal-referee assessment, and the author's
+remaining action items. The deep audits are `AUDIT_soundness_and_gap.md` (soundness/gap map) and
+`sota_novelty_audit.md` (SOTA/novelty matrix).
+
 ## Current state
 - `proof_carrying_floquet_full_pipeline.py` — core scaffold (~1800 lines): GF(2) algebra,
   binary-symplectic Pauli, stabilizer/measurement-layer updates `S' = (S ∩ M^perp) + M`,

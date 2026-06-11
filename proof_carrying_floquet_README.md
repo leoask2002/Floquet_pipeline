@@ -16,6 +16,10 @@ obligations. The certificate condition is
 ker(Delta) ∩ W_{<d} ⊆ B      i.e.   no e with |e| < d, Delta·e = 0, e ∉ B
 ```
 
+> **New here?** Start with [`PROJECT_STATUS.md`](PROJECT_STATUS.md) — the single archival entry
+> point: full status, results of record, repository map, SOTA comparison, achievements vs. claims,
+> limitations, a strict journal-referee assessment, and the author's remaining action items.
+
 ## Quick start
 
 One command runs the full test suite + the independent soundness audit, all demos and

@@ -1,5 +1,0 @@
-accepted,bad_fault_status,benign_quotient_distance,closed_periodic,demo,detector_logical_distance,direct_static_distance,naive_kernel_distance,rank_profile
-"False","FOUND","","","five_qubit_static","","3","",""
-"True","","","True","three_qubit_floquet_toy","","","","[2, 2, 2]"
-"True","UNSAT_BY_EXHAUSTION","3","","repetition_detector","","","",""
-"True","UNSAT_BY_EXHAUSTION","3","","benign_quotient_comparison","3","","2",""

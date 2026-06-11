@@ -102,6 +102,20 @@ credibility.
 **How to apply:** When building examples, don't cite Bacon-Shor as Theta evidence; use the toy or
 construct a Theta-material schedule.
 
+## Keep point-in-time audit docs consistent with later closures
+**Rule:** `sota_novelty_audit.md` and `AUDIT_soundness_and_gap.md` are written at a moment in time and
+flag open risks (R1–R7). When later work CLOSES one, reconcile that doc too — a dated status banner up
+top plus an inline `[CLOSED]`/`[DONE]` on the specific risk and any matrix rows/verdicts that asserted
+it was open.
+
+**Why:** `PROJECT_STATUS.md` §0 asserts "every document is current and consistent"; a stale audit that
+still calls a closed gap "the existential risk" directly contradicts it, and a careful referee (or the
+architect review) catches the contradiction immediately. Happened with R1 (trust-model) after it was
+closed: the SOTA audit still read "today it trusts them" / "pending".
+
+**How to apply:** After closing any flagged gap, grep the audit docs for that risk ID and for the
+phrasing that framed it as open, and update all of it — not just the headline section.
+
 ## Soundness obligation is enforced EXACTLY (audited)
 **Rule:** The verifier's `bad_fault_for_claimed_distance` is literally the contrapositive of
 `ker Delta ∩ W_{<d} ⊆ B` (Lemma D.9). On Bacon-Shor it is tight: no bad fault of weight <3 AND a
